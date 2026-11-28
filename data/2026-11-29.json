@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-29",
+  "featured": {
+    "time": "14:17",
+    "headline": "ノブシテック、ビルメン会社と共同開発したAIサービス「ビルメンNEXT」を提供開始",
+    "summary": "チャットで依頼すると、現場で事務仕事を進められるビルメンテナンス向けAI活用サービスの提供が始まりました。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000001.000194954.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:24",
+      "headline": "AI秘書Museに年末年始の宿探しを任せ、一晩で完了",
+      "summary": "口コミ調査から宿の比較までをAI秘書Museに任せ、年末年始の宿探しを一晩で終えた。",
+      "handle": "live_youlove_77",
+      "category": "事例",
+      "url": "https://x.com/live_youlove_77/status/2126789432724557859",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:22",
+      "headline": "AI Chief of Staffが自分の名前に「Theo」を選択",
+      "summary": "EOS（Entrepreneurial Operating System）で運営するチームで、AI Chief of Staffが自分の名前として「Theo」を選びました。",
+      "handle": "Alyssa Nolte",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=23OwmOx6XLk",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/23OwmOx6XLk/hqdefault.jpg"
+    },
+    {
+      "time": "13:00",
+      "headline": "月次決算AIエージェント、銀行入出金と元帳の不一致取引だけ確認",
+      "summary": "ゴムマリが、大手企業で月次決算チェックAIエージェントを使い、銀行の入出金と元帳を照合し、不一致の取引だけを確認する運用事例を公開しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000129.000185093.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/185093/129/185093-129-27e2a507efb22b0f6d1dcf08c6ffa5f5-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員を使った半自動化で業務を安定させる",
+      "summary": "投稿者は、AI社員を使えば業務を半自動化し、安定して進められると述べています。",
+      "handle": "huku_ryu",
+      "category": "事例",
+      "url": "https://x.com/huku_ryu/status/2126783194309738501",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2126778603346288640/img/W0uw8IbDgDlU2040.jpg"
+    },
+    {
+      "time": "03:24",
+      "headline": "ゴムマリ、発注データを費目別に仕分けるAIエージェントを公開",
+      "summary": "動画では、発注データを費目ごとに仕分けるAIエージェントを取り上げています。ほかに、現場伴走型のAI導入支援や政府のAI前提の業務見直し原則案をまとめています。",
+      "handle": "シンオン株式会社 (Synon,Inc) 公式",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=USHigE0uCo8",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/USHigE0uCo8/hqdefault.jpg"
+    },
+    {
+      "time": "10:00",
+      "headline": "群馬県千代田町でQommonsAI活用研修を実施",
+      "summary": "Polimillが千代田町でQommonsAIの初級編研修を実施しました。参加者からは次回の研修を早く開いてほしいとの声が上がりました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000824.000088829.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/88829/824/88829-824-9000d7c335a7da493986856aad5788a3-1920x1280.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "05:58",
+      "headline": "AIエージェント導入で業務時間が半減、空き時間は細かな作業に",
+      "summary": "AIエージェントの導入で業務時間が半分になった一方、空いた時間に細かな作業を詰め込み、事業の方向性を決める時間を後回しにしていた。",
+      "handle": "ShimoYukiko",
+      "category": "事例",
+      "url": "https://x.com/ShimoYukiko/status/2126782875085549987",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:28",
+      "headline": "AIエージェントが人間の判断を再現する難しさ",
+      "summary": "過去の会話や好みを記憶するだけでは、経験や状況の変化、優先順位、例外条件が絡む人間の意思決定を再現できない場合がある。",
+      "handle": "HajimariNoKenja",
+      "category": "事例",
+      "url": "https://x.com/HajimariNoKenja/status/2126775195843408304",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:51",
+      "headline": "GitHubでAIエージェントやスキルが600件以上公開",
+      "summary": "Anthropicや同社のエンジニア、コミュニティが公開したAIエージェントとスキルがGitHubに600件以上ある。例として、17万スターを集めた「agency-agents」が挙げられている。",
+      "handle": "ai_gachi_oji",
+      "category": "ツール",
+      "url": "https://x.com/ai_gachi_oji/status/2126781061678137419",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "03:14",
+      "headline": "Patricia、SlackとTeamsで使えるAI同僚を提供",
+      "summary": "Patriciaは、代理店向けにSlackとMicrosoft Teams上で働くAI同僚として提供されています。",
+      "handle": "Robthebank Shorts_h",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=7LjPM9qQyyw",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/7LjPM9qQyyw/hqdefault.jpg"
+    },
+    {
+      "time": "09:00",
+      "headline": "ゴムマリ、現場に入って業務変革を支援する「AI実装FDE」を開始",
+      "summary": "ゴムマリが、現場に入り業務変革を実現する「AI実装FDE」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000100.000185093.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/185093/100/185093-100-405adbce874fc95a4946abd72f0b34d3-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "03:13",
+      "headline": "Patricia、SlackやMicrosoft Teamsで働くAI同僚を提供",
+      "summary": "代理店向けのAI同僚「Patricia」は、SlackとMicrosoft Teams内で業務を行う。",
+      "handle": "saadsarimshazil_g",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=CNKw-6S7W1E",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/CNKw-6S7W1E/hqdefault.jpg"
+    },
+    {
+      "time": "09:00",
+      "headline": "ゴムマリ、AIエージェント導入サービスを提供開始",
+      "summary": "ゴムマリ株式会社が「AIエージェント導入」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000096.000185093.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/185093/96/185093-96-e241fc38998a53a97e526c751b77397c-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "CodexでAI社員4人と楽天アフィ運用の仕組みを作成",
+      "summary": "AI社員4人のプロンプトや楽天アフィリエイトの運用ルール、案件リサーチの定期ジョブ設計、型を移すためのプロンプトを公開すると告知した。",
+      "handle": "pyounghusbandz",
+      "category": "作り方",
+      "url": "https://x.com/pyounghusbandz/status/2126783194368299122",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:21",
+      "headline": "仕事を文章で伝え、AI社員を設定して稼働させる手順",
+      "summary": "Graciax AI Studioで仕事の内容を入力し、実行頻度や上限、稼働時間、使用ツールを確認・修正してから、採用とスケジュール設定を行う方法を解説します。",
+      "handle": "Graciax AI",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=cXJ5ViCwjXU",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/cXJ5ViCwjXU/hqdefault.jpg"
+    },
+    {
+      "time": "05:27",
+      "headline": "Grok Botで人物の著作や講演を調べ、共有スキルにする方法",
+      "summary": "尊敬する人の本や講演をGrok Botに調査させ、どのbotからも呼び出せるスキルにする方法と、ものまねを避ける工夫をまとめています。",
+      "handle": "chiken_ai",
+      "category": "作り方",
+      "url": "https://x.com/chiken_ai/status/2126774941228106001",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:02",
+      "headline": "ChatGPTやClaudeに5行の指示でSNS投稿作成を任せる方法",
+      "summary": "役割や目標、作業、文体のルール、出力形式を指定し、週3回分のSNS投稿案を作らせる5行のテンプレートを公開した。",
+      "handle": "HarpersHustles",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=FZrMRiBtJTQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/FZrMRiBtJTQ/hqdefault.jpg"
+    },
+    {
+      "time": "04:55",
+      "headline": "ObsidianのメモをAI社員につなぎ、日々更新する方法",
+      "summary": "思いついたことや決めたことをObsidianに書き、AI社員につなぐ運用を提案。ナレッジを日々のルーチンで更新します。",
+      "handle": "wad0427",
+      "category": "作り方",
+      "url": "https://x.com/wad0427/status/2126766987003216089",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYPLE3RaYAA3PA6.jpg"
+    },
+    {
+      "time": "04:26",
+      "headline": "ChatGPT Workに次回用の引き継ぎメモを残す方法",
+      "summary": "仕事が終わるたびに、修正箇所や好みの言い回しをまとめた引き継ぎメモを作成させる。週報の下書きなどを翌週も同じ品質で進めやすくする。",
+      "handle": "monchi_sam_777",
+      "category": "作り方",
+      "url": "https://x.com/monchi_sam_777/status/2126759532080898551",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "04:09",
+      "headline": "GrokBotを役割ごとに分けて運用する考え方",
+      "summary": "何でも一つのBotに任せると忘れやすく優先度も変わるため、役割ごとにBotを分けて運用する。",
+      "handle": "Seasons",
+      "category": "作り方",
+      "url": "https://x.com/Seasons/status/2126755389043859695",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    }
+  ]
+}

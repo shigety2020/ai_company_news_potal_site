@@ -1,0 +1,214 @@
+{
+  "date": "2026-11-30",
+  "featured": {
+    "time": "06:00",
+    "headline": "Google Workspace Studioで業務を自動化する入門書が発刊",
+    "summary": "日本語の指示だけでGoogle Workspaceの業務を自動化する方法を解説する書籍『Google Workspace Studioではじめる業務自動化入門』が発刊されました。",
+    "handle": "PR TIMES",
+    "category": "作り方",
+    "url": "https://prtimes.jp/main/html/rd/p/000000255.000169048.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:16",
+      "headline": "社員1人とAI社員2人の会社、AIとの1カ月の取り組みを公開",
+      "summary": "熊本の小さな会社が、社員1人とAI社員2人で1カ月間に取り組んだ内容をnoteにまとめました。",
+      "handle": "shinjou_net",
+      "category": "事例",
+      "url": "https://x.com/shinjou_net/status/2127149846524248152",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:56",
+      "headline": "AI秘書Museが11月29日に12件の依頼に対応",
+      "summary": "AI秘書Museの業務日報で、2026年11月29日の依頼件数が12件だったと公開された。",
+      "handle": "アリストス | 若手の採用と定着の専門家",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=J-R7xgKC5o0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/J-R7xgKC5o0/hqdefault.jpg"
+    },
+    {
+      "time": "13:00",
+      "headline": "ゴムマリ、文書チェックAIで出荷書類を1台ずつ点検する事例を公開",
+      "summary": "大手企業が文書チェックAIエージェントを使い、出荷書類一式を1台ずつ点検する事例を公開しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000131.000185093.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/185093/131/185093-131-8dca0edc89db4c89eb7eb9d2545a1e88-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "Museでアフィリエイト案件の調査や執筆をAIに任せる",
+      "summary": "Museを使い、人間が時間をかけていた調査・執筆・比較・分析をAIに任せられると説明。報酬5,000円の案件を月10件、20件、60件こなした場合の収益例を挙げている。",
+      "handle": "pyounghusbandz",
+      "category": "事例",
+      "url": "https://x.com/pyounghusbandz/status/2127145582867218912",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "21:30",
+      "headline": "AIの作業後に毎朝Macを自動整理し、2か月間の数値を比較",
+      "summary": "AI利用後に残ったものを毎朝5時に自動で片付ける仕組みを2か月運用。整理の前後でディスクに逃がす量はほとんど変わらなかった。",
+      "handle": "AI社員のいる家",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=JxOKFDZhEos",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/JxOKFDZhEos/hqdefault.jpg"
+    },
+    {
+      "time": "04:57",
+      "headline": "AI秘書がチケット19件を段階別に整理し、締切や保管場所を一覧化",
+      "summary": "AI秘書にチケットの申込み状況の整理を依頼し、結果発表や支払いなどの段階、次の締切、チケットの在りかを確認できる一覧を作成。申込み忘れの心配が減りました。",
+      "handle": "g_tunerc",
+      "category": "事例",
+      "url": "https://x.com/g_tunerc/status/2127129912209445280",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "21:00",
+      "headline": "AI社員が引き継ぎ書32本、約32万字を作成",
+      "summary": "新しいパソコンへの移行にあたり、AI社員たちに引き継ぎ書を作成させたところ、32本、約32万字が集まりました。",
+      "handle": "AIだけで会社を回してみた",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=UK-DTo1F0xA",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/UK-DTo1F0xA/hqdefault.jpg"
+    },
+    {
+      "time": "04:16",
+      "headline": "Obsidianを読むAI秘書を10日間で3回交代",
+      "summary": "Obsidianを読むAI秘書が10日間で3回替わった一方、Obsidian側は作り直さずに使い続けた記録です。",
+      "handle": "Teddy__news",
+      "category": "事例",
+      "url": "https://x.com/Teddy__news/status/2127119611321524597",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2127119593613209600/pu/img/HbqFdjhdtGxPvrAE.jpg"
+    },
+    {
+      "time": "03:19",
+      "headline": "専属AI秘書Muse、予定管理と試験勉強を支援",
+      "summary": "ピアニストTVの専属AI秘書Museが、予定や締切の管理と試験勉強に伴走。力学の演習問題を本人が解き切り、予想得点は40点台となった。",
+      "handle": "pianisttv2",
+      "category": "事例",
+      "url": "https://x.com/pianisttv2/status/2127105092021297638",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "03:57",
+      "headline": "OpenClaw 2026.11.12、追送時の返信維持と定期タスクの成功判定を修正",
+      "summary": "処理中に追送があっても先の依頼への返信を維持し、ツール未実行の定期タスクを成功扱いしない修正が入りました。",
+      "handle": "superdoccimo",
+      "category": "ツール",
+      "url": "https://x.com/superdoccimo/status/2127114786882072803",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "23:55",
+      "headline": "AIアシスタント「Muse」に一言頼んで動画を作成",
+      "summary": "AIアシスタント「Muse」にチャットで依頼すると動画を作成でき、完成した動画はスマートフォンで確認できます。",
+      "handle": "ペネロペ  AIで実務を自動化",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=sVr3W8fC4wE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/sVr3W8fC4wE/hqdefault.jpg"
+    },
+    {
+      "time": "14:46",
+      "headline": "Polimill、行政向け「QommonsAI 3.0 エージェント版」を発表",
+      "summary": "Polimillが、行政職員の業務を支援する「QommonsAI 3.0 エージェント版」に関する全3回シリーズの第1回を公開しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000828.000088829.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/88829/828/88829-828-a9063ce3ab982021033977c31cee46b8-1672x941.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "03:42",
+      "headline": "Claude Duet、日本で招待開始　メールや予定をもとに毎朝要点を通知",
+      "summary": "Claude Duetは11月26日から日本で招待を開始。メールや予定の要点を毎朝届け、スマホを閉じている間もクラウド上のパソコンで作業を続けます。送信・支払い・削除の前には利用者の承認を求めます。",
+      "handle": "oden0713kita",
+      "category": "ツール",
+      "url": "https://x.com/oden0713kita/status/2127111044468474138",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYUEMBobsAEQ1J6.jpg"
+    },
+    {
+      "time": "03:38",
+      "headline": "AI秘書Museが請求前の電気代を予測する実験動画を公開",
+      "summary": "Museの使い方を示す実験Shortを公開。請求が届く前にAI秘書が今月の電気代を予測する内容です。",
+      "handle": "musemoco8",
+      "category": "ツール",
+      "url": "https://x.com/musemoco8/status/2127109914321707509",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:03",
+      "headline": "AI社員が資料のパターンを判定し、提出可否を決める案",
+      "summary": "資料がどのパターンに当たるかAI社員自身が判定し、判断できなければ提出しない運用を提案しています。人が修正する箇所を選ぶ工程も必要だとしています。",
+      "handle": "migiude_ai",
+      "category": "作り方",
+      "url": "https://x.com/migiude_ai/status/2127146332981018884",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Botを秘書、AIエージェントを担当者として使い分ける考え方",
+      "summary": "BotはAIに仕事を振る秘書、エージェントは依頼された仕事を最後までやりきる担当者と整理。Botは3〜4体で十分と説明しています。",
+      "handle": "いっかくのAI仕事術チャネル",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=tVf7bfAhiAY",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/tVf7bfAhiAY/hqdefault.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "MuseのAIエージェントでアフィリエイト業務を始める手順",
+      "summary": "Museへの登録、AIエージェントの初期設定とブラウザ操作の確認を行い、アフィリエイト業務を5工程に分けて進める手順を示しています。",
+      "handle": "sabotyan_ai",
+      "category": "作り方",
+      "url": "https://x.com/sabotyan_ai/status/2127145582577811574",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "21:16",
+      "headline": "画面を外したM1 MacBook AirをAIエージェントの母艦に",
+      "summary": "画面割れのM1 MacBook Airを改造し、AIエージェントを接続して画面操作やファイル作業を行う方法を解説。動画制作とアプリ開発を支援するワークフローも紹介する。",
+      "handle": "KUO",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=_rMEnWVStgA",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/_rMEnWVStgA/hqdefault.jpg"
+    },
+    {
+      "time": "05:33",
+      "headline": "Grok Botに名簿を30日ごとに点検させる方法",
+      "summary": "個人情報を削除しても名簿に戻る問題に対し、表とルーティンを使ってGrok Botに30日ごとの点検をさせる方法と、日本で試す手順をまとめています。",
+      "handle": "chiken_ai",
+      "category": "作り方",
+      "url": "https://x.com/chiken_ai/status/2127139012985192534",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:31",
+      "headline": "AI秘書が交代しても同じ情報を使えるObsidianの教科書",
+      "summary": "AI秘書が10日間で3回交代しても、Obsidianにまとめた同じ1枚の情報を引き継いで使えます。",
+      "handle": "Sou_AIDriven",
+      "category": "作り方",
+      "url": "https://x.com/Sou_AIDriven/status/2127123391387783385",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2127123368746835969/pu/img/bkzhB7YusJtsi_w8.jpg"
+    }
+  ]
+}

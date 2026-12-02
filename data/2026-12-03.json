@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-03",
+  "featured": {
+    "time": "21:30",
+    "headline": "TANKA、AIアシスタントに電話で進捗確認や指示ができる機能を提供",
+    "summary": "MoreClickが、チーム向けAIエージェント「TANKA」で、AIアシスタントに電話で進捗を確認し、指示を出せる新機能「アシスタント通話」を提供開始しました。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000007.000193094.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "00:08",
+      "headline": "SNSを連投した翌朝、AI社員に投稿頻度を注意される",
+      "summary": "アルゴリズムを気にせずSNSを頻繁に更新したところ、翌朝、AI社員から連投しすぎだと注意された。",
+      "handle": "Seasons",
+      "category": "事例",
+      "url": "https://x.com/Seasons/status/2128144343014027337",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "21:14",
+      "headline": "AIエージェントが「作業中」を17回返し、仕事を終えられず",
+      "summary": "AIエージェントに仕事を任せたところ、「まだ途中です」と17回返答し、作業枠を使い切っても完了しませんでした。",
+      "handle": "Nakagawa Structural OS",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=J_1d8i_cAw4",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/J_1d8i_cAw4/hqdefault.jpg"
+    },
+    {
+      "time": "12:00",
+      "headline": "佐渡汽船、AI電話対応で累計3.2万件に応答し営業時間外の問い合わせ5割を解決",
+      "summary": "佐渡汽船が「AI電話対応さくらさん」を導入し、累計3.2万件の電話に対応。営業時間外の問い合わせの5割を自動解決し、繁忙期の電話混雑を緩和しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000220.000060004.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/60004/220/60004-220-20cec25b44f4a3b8534c911f07e0ef8a-640x427.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "00:07",
+      "headline": "深夜にAI社員を動かし、クラウドワークス開始の準備",
+      "summary": "投稿者は夜間にAI社員を動かして作業し、クラウドワークスを始める準備を進めている。娘の泣き声を受けて、その日の作業を切り上げた。",
+      "handle": "delio_AI",
+      "category": "事例",
+      "url": "https://x.com/delio_AI/status/2128144064323457422",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2128144006169473024/img/IuW7nKNxIHccVYXz.jpg"
+    },
+    {
+      "time": "21:00",
+      "headline": "AI社員が働くAIオフィスを作った制作者が必要性を語る",
+      "summary": "AI社員が働くAIオフィスを作った制作者が、AIオフィスはそれほど必要ないと考える理由を語る動画です。",
+      "handle": "IROHA_aiチャンネル",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=OwmMg75iPbI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/OwmMg75iPbI/hqdefault.jpg"
+    },
+    {
+      "time": "23:45",
+      "headline": "MUSEに1人10役を担わせる運用例",
+      "summary": "MUSEに約10役を担わせていると投稿した。",
+      "handle": "murabitoA_ai",
+      "category": "事例",
+      "url": "https://x.com/murabitoA_ai/status/2128138615436067067",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "20:56",
+      "headline": "社員5000人にAI利用ノルマを課した企業を研究者らが分析",
+      "summary": "香港大学の研究者らが、社員に社内AIを月200回使わせ、未達時に罰金を科す制度を扱った論文を発表した。",
+      "handle": "ずんだ豆知識-ZundaExplains",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=3UPsaZRhH3Y",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/3UPsaZRhH3Y/hqdefault.jpg"
+    },
+    {
+      "time": "00:56",
+      "headline": "AWS Continuum、主要クラウド上のAIエージェントを一覧化",
+      "summary": "AWS Continuumが限定プレビューを開始。AWS・Azure・Google Cloudで未登録のエージェントも検出し、ID・権限・モデル・ツールを根拠とともに一覧化する。",
+      "handle": "humanhackerai",
+      "category": "ツール",
+      "url": "https://x.com/humanhackerai/status/2128156378200158340",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "22:05",
+      "headline": "AWS Greenlight、AIエージェントの業務ルールを数学的に検証",
+      "summary": "AWSが、自然言語で作成したルールを自動推論で検証し、違反するツール呼び出しを実行前にブロックするサービスを発表。送金や予約、顧客データの取り扱いなどを想定する。",
+      "handle": "Canonニュース",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=oEiXbUr3YwQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/oEiXbUr3YwQ/hqdefault.jpg"
+    },
+    {
+      "time": "17:53",
+      "headline": "労務専門AIエージェント「HRbase PRO」がAI業務革新賞を受賞",
+      "summary": "社労士が開発した労務専門AIエージェント「HRbase PRO」が、「日本サブスクリプションビジネス大賞2026」でAI業務革新賞を受賞しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000047.000053139.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/53139/47/53139-47-aa8c2c1c99616436b95bbc7ed6eb9836-1920x1080.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "00:54",
+      "headline": "OpenAIが継続作業を担う「dots」を世界提供",
+      "summary": "OpenAIは、継続作業を担う「dots」をChatGPT Plusなどに世界提供し、Enterpriseでは既定で有効化しました。投稿は日本の利用者向けの注意点も扱っています。",
+      "handle": "superdoccimo",
+      "category": "ツール",
+      "url": "https://x.com/superdoccimo/status/2128155805681594833",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "15:00",
+      "headline": "エージェント型AIに対応する組織設計の書籍が発刊",
+      "summary": "フォーティエンスコンサルティングが翻訳・解説に参画した『ヒューマン・エージェント・オーケストレーター』が発刊されました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000138.000043765.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/43765/138/43765-138-ee8792efc31974b891afff7fc1b94166-1312x1912.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "00:12",
+      "headline": "AI秘書「dots」がChatGPT Plusでも利用可能に",
+      "summary": "ProとBusiness Premium向けに始まった、依頼される前に動く個人向けAI秘書「dots」が、ChatGPT Plusでも全世界で使えるようになりました。",
+      "handle": "renkon40",
+      "category": "ツール",
+      "url": "https://x.com/renkon40/status/2128145200589791258",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:00",
+      "headline": "イマクリエ、自治体職員向けAIエージェント「ジチタスク」のβ版を提供",
+      "summary": "イマクリエが自治体職員向け業務用AIエージェント「ジチタスク」を開発し、10業務でβ版の先行提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000210.000047071.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/47071/210/47071-210-6affda1d9847352606c8ef3a56e4175b-3900x2080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "00:39",
+      "headline": "AIと提案書や報告資料を骨組みから作る4つの依頼文",
+      "summary": "提案書・報告資料・スライドを白紙から書くのではなく、AIに骨組みを作らせて進めるための4つの依頼文を扱っています。",
+      "handle": "danzo2019",
+      "category": "作り方",
+      "url": "https://x.com/danzo2019/status/2128152010927362225",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "21:00",
+      "headline": "ChatGPT・Dot・Claude CodeでAI制作チームの役割を設計",
+      "summary": "相談をChatGPT、管理をDot、実行をClaude Codeに任せるAI制作チームの組織設計に挑戦。社長は監修と声入れを担う構想です。",
+      "handle": "常夏社長TV",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=65VARpBTxNw",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/65VARpBTxNw/hqdefault.jpg"
+    },
+    {
+      "time": "14:00",
+      "headline": "ゴムマリ、AIエージェント導入の稟議ガイドを公開",
+      "summary": "ゴムマリが、AIエージェント導入の稟議を起案する担当者向けホワイトペーパーを公開しました。",
+      "handle": "PR TIMES",
+      "category": "作り方",
+      "url": "https://prtimes.jp/main/html/rd/p/000000138.000185093.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/185093/138/185093-138-02c226d8045d5686e85a840b046605a8-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "00:37",
+      "headline": "LINEで返信するAI秘書を月額0円で自作",
+      "summary": "LINEから話しかけると返信するAI秘書の仕組みを月額0円で構築し、設定手順とつまずきポイントを公開しました。",
+      "handle": "wagaya_ai_lab",
+      "category": "作り方",
+      "url": "https://x.com/wagaya_ai_lab/status/2128151601697447973",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "20:27",
+      "headline": "AIエージェントMuseを使ったSNS動画副業を解説",
+      "summary": "AIでサムネイルや動画を編集し、AIエージェントMuseやAntigravityをSNS運用に活用する方法を解説する動画です。",
+      "handle": "AI収益化ラボ",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=wH7oe767rhI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/wH7oe767rhI/hqdefault.jpg"
+    },
+    {
+      "time": "00:23",
+      "headline": "ココナラ副業動画で「AI社員」の仕組みを解説",
+      "summary": "50分超の動画で、ココナラの「待てるストック型」の副業と、後半の「AI社員」の仕組みを取り上げています。",
+      "handle": "usual9631",
+      "category": "作り方",
+      "url": "https://x.com/usual9631/status/2128147941991023057",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    }
+  ]
+}

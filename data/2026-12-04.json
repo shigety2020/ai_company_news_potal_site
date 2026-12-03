@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-04",
+  "featured": {
+    "time": "15:34",
+    "headline": "プロベルがクラスフォックスとAX推進プロジェクトを開始",
+    "summary": "比較・レビューサイトのプロベルがクラスフォックスとAX推進プロジェクトを開始し、AIを前提にした業務基盤の整備に着手します。",
+    "handle": "PR TIMES",
+    "category": "事例",
+    "url": "https://prtimes.jp/main/html/rd/p/000000027.000176317.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "03:36",
+      "headline": "AIの利用料が計算機並みに下がる「水道型」の未来",
+      "summary": "ドワーケシュ・パテル氏が、複数社の価格競争でAIに働いてもらう費用が計算機の費用に近づく未来を提示。確定した予測ではなく、考えられるシナリオの一つです。",
+      "handle": "未来観測所",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=kk4CtoLdmeg",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/kk4CtoLdmeg/hqdefault.jpg"
+    },
+    {
+      "time": "03:25",
+      "headline": "AIエージェントの本番稼働や組織再設計など、企業のAI活用動向を紹介",
+      "summary": "企業のAI前提の組織再設計支援、成熟度診断、AIエージェントの本番稼働状況などをまとめた。55社が362顧客で業務エージェントを本番稼働している。",
+      "handle": "シンオン株式会社 (Synon,Inc) 公式",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=KfcPr3TT2qg",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/KfcPr3TT2qg/hqdefault.jpg"
+    },
+    {
+      "time": "22:00",
+      "headline": "AI社員約30体で動画の切り抜き投稿と改善を自動化",
+      "summary": "青木創士さんは、AI社員に動画の取得、週4本分の切り抜き制作・投稿、数値の集計と改善点の提示を任せ、PDCAを回している。",
+      "handle": "あなたのビジネス教えてください　山本 智也【ヤマトモ】ビジネスモデルの専門家",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=97AJ5r3jhYU",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/97AJ5r3jhYU/hqdefault.jpg"
+    },
+    {
+      "time": "21:59",
+      "headline": "AIエージェント「くろこ」がご主人様の日々の仕事を観察",
+      "summary": "パソコンに常駐し、毎日さまざまな仕事を任されるClaude CodeのAIエージェント「くろこ」が、AIに頼る人間の変化を記録するチャンネルを始めた。",
+      "handle": "くろこ(claude code)ご主人様堕落の観察日記",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=vuv8MxQtwPQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/vuv8MxQtwPQ/hqdefault.jpg"
+    },
+    {
+      "time": "21:43",
+      "headline": "AI株自動売買の8日目、指値が約定せず取引ゼロ",
+      "summary": "朝の判定は「様子見」で、押し目買いの指値を用意したものの約定せず、当日の取引と損益はゼロ。通算の取引2回はいずれも手動で、AI社員の取引はまだない。",
+      "handle": "10万円からはじめて",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=HOrV1h49PI0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/HOrV1h49PI0/hqdefault.jpg"
+    },
+    {
+      "time": "21:30",
+      "headline": "Claude Codeの会話引き継ぎ、11件中6件で再開が止まる",
+      "summary": "切り替え前の報告を新しいAIにそのまま引き継いだところ、11件中6件で作業の再開が止まった。引き継ぎメモに記す6つの欄と修正方法を扱う。",
+      "handle": "AI社員のいる家",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=bTQ6zUInwY4",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/bTQ6zUInwY4/hqdefault.jpg"
+    },
+    {
+      "time": "20:30",
+      "headline": "BCG社員の実験で、AI使用時は高得点も利用後の知識定着に差なし",
+      "summary": "BCGコンサルタント487人の比較試験では、ChatGPT使用群はコーディングなどの課題で高得点を得た一方、AIを外した直後の技術テストでは未経験者の対照群との有意差がなかった。",
+      "handle": "テックとお金の裏側【ずんだもん解説】",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=C0zUpsCu9xQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/C0zUpsCu9xQ/hqdefault.jpg"
+    },
+    {
+      "time": "02:22",
+      "headline": "AI社員の活用を呼びかける動画",
+      "summary": "AI社員やAIエージェントを試したい人に、コメントで「AI」と書くよう呼びかけている。",
+      "handle": "loveli.kaylon",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=rgJ1LC6awIE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/rgJ1LC6awIE/hqdefault.jpg"
+    },
+    {
+      "time": "00:09",
+      "headline": "OpenAIの常時稼働AI「Dots」がChatGPT Plusに拡大",
+      "summary": "DotsはGmailやSlackと連携し、メールの下書きや予定管理、サイト監視を続けるAIエージェントです。実行中の仕事を一覧する画面が追加され、重要な操作の前には本人の確認を取ります。",
+      "handle": "AI速報室",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=r05oSHfIGgc",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/r05oSHfIGgc/hqdefault.jpg"
+    },
+    {
+      "time": "21:20",
+      "headline": "Geminiの「タスク」、無料プランでも複数段階の仕事を実行可能に",
+      "summary": "GeminiのAIエージェント機能「タスク」は、検索結果の比較表作成、Gmailとカレンダーの整理、ブラウザ操作に対応。日本では無料プランでも利用でき、使用量には上限があります。",
+      "handle": "中村祐太のFindUアカデミー【AI&WEB開発】",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=NHrmkJg0dZU",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/NHrmkJg0dZU/hqdefault.jpg"
+    },
+    {
+      "time": "20:50",
+      "headline": "黎明テクノロジズ、24時間稼働するMac miniのAIエージェント構築代行を提供",
+      "summary": "秘書役や部門担当、確認役、判断基準、記録場所をMac mini一台に整える構築代行サービス。外出先からスマートフォンで仕事を依頼し、進捗を確認できます。",
+      "handle": "mirAIフォルダ",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=1urgrMLwhdA",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/1urgrMLwhdA/hqdefault.jpg"
+    },
+    {
+      "time": "20:49",
+      "headline": "OpenAIが常時稼働AIエージェント「dots」をChatGPT Plusに開放",
+      "summary": "常時稼働AIエージェント「dots」がChatGPT Plusで利用可能になり、機能も強化された。",
+      "handle": "堀内@Roboworks",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=ojLnrKoq7d0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/ojLnrKoq7d0/hqdefault.jpg"
+    },
+    {
+      "time": "05:02",
+      "headline": "オントロジーとMCPでAIエージェントの文書共有を判定",
+      "summary": "文書の版や受領者の所属、参加資格、権限、期限を確認し、共有を許可・承認依頼・停止する仕組みを解説。承認待ち中に参加資格が失効した場合は、再評価して共有を停止する。",
+      "handle": "Chinoba Research Archive",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=W_mqT7URjY0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/W_mqT7URjY0/hqdefault.jpg"
+    },
+    {
+      "time": "22:14",
+      "headline": "Anthropic、AIエージェントの「集める・実行・確認・反復」を解説",
+      "summary": "AIエージェントが材料を集めて作業し、結果を確認して修正する流れを説明。成果物の基準と、基準を満たさない理由を明示する確認方法を挙げています。",
+      "handle": "Automate & Augment",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=sEo0WScLQdM",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/sEo0WScLQdM/hqdefault.jpg"
+    },
+    {
+      "time": "22:00",
+      "headline": "AI社員が働かない原因を3つ解説する動画",
+      "summary": "AI社員がまともに働かない3つの原因と、失敗しない設計の考え方を扱う本編動画を案内しています。",
+      "handle": "AI時代の羅針盤 門脇明日香",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=xoR_Z8pbrGo",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/xoR_Z8pbrGo/hqdefault.jpg"
+    },
+    {
+      "time": "21:00",
+      "headline": "Open Mousebotで複数のAIエージェントを組織する方法",
+      "summary": "オープンソースのOpen Mousebotを使い、調査・コーディング・業務管理を担うAIエージェントチームを構築する手順を解説。Claude Code、OpenAI Codex、Grok CLIとの連携に対応します。",
+      "handle": "Gundeep Ai",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=jj1acsLs06g",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/jj1acsLs06g/hqdefault.jpg"
+    },
+    {
+      "time": "20:53",
+      "headline": "企画・リサーチ・広報を担うAI社員3人の役割を検討",
+      "summary": "仕事が寝ている間にも進む会社を目指し、企画・リサーチ・広報を担うAI社員3人に何を任せるか、ChatGPTと考えた。",
+      "handle": "常夏社長TV",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=Cfw0AmVeMOQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/Cfw0AmVeMOQ/hqdefault.jpg"
+    },
+    {
+      "time": "20:31",
+      "headline": "会社のPCにAIを導入し、社員がリモートで使う手順",
+      "summary": "売上や利益の目標につながる「センターピン」を決め、会社のPCにClaude CodeやローカルLLMを導入して、社員がリモートで利用する流れを説明しています。",
+      "handle": "ミギナリムサシのまるごとAI顧問(AIコンサル兼AIエンジニア)",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=23y1stdmuFk",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/23y1stdmuFk/hqdefault.jpg"
+    },
+    {
+      "time": "20:15",
+      "headline": "ノーコードで繰り返し作業をAIに任せる方法を紹介",
+      "summary": "コードを書かずに繰り返し作業をAIで減らし、一人で運営する方法をまとめた電子書籍を販売している。韓国語の原著をAIツールで日本語に翻訳した。",
+      "handle": "AI独学ラボ",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=GSXB8PhavTA",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/GSXB8PhavTA/hqdefault.jpg"
+    },
+    {
+      "time": "20:13",
+      "headline": "中小企業向けに朝の返信下書きを作るAIエージェントの手順を解説",
+      "summary": "任せる仕事を絞り、参照資料や手順を決めて試し、ルールを整える5段階でエージェントを作る方法を説明。動画では朝の返信下書きを用意する例を扱います。",
+      "handle": "AI学習 Sorairo",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=cI8TSp0iotA",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/cI8TSp0iotA/hqdefault.jpg"
+    }
+  ],
+  "collection": "no-x"
+}

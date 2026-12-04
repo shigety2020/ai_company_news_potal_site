@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-05",
+  "featured": {
+    "time": "15:00",
+    "headline": "LayerX、個人が育てたAIをチームで活用する「Shaping Agent」を発表",
+    "summary": "LayerXが「Ai Workforce」で、個人が育てたAIをチームの力に変える「Shaping Agent」を発表しました。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000672.000036528.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:07",
+      "headline": "AI秘書のClaudeを土曜日の朝から業務に活用",
+      "summary": "投稿者は、AI秘書のClaudeに土曜日の朝から多くの仕事を任せています。",
+      "handle": "nobimaru_log",
+      "category": "事例",
+      "url": "https://x.com/nobimaru_log/status/2128959522165477393",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYuVW7VbUAAOJNY.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AIエージェントの失敗108件を再現、同じミスを繰り返す事例も",
+      "summary": "主要5モデルでAIエージェントの失敗108件を再現したニュースを取り上げています。AIに確認を求められた操作は内容を読んでから実行し、AIが作った資料は自分で確認するよう呼びかけています。",
+      "handle": "テマオフのやさしいAIニュース",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=mEurz3dKm0k",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/mEurz3dKm0k/hqdefault.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "通知のボタンからAI秘書へ返事、Claudeが作業を継続",
+      "summary": "スマホ通知に返信ボタンを設け、押すと回答がGitHubに書き込まれ、クラウドのClaudeが続きを実行する仕組みを構築。返事は数秒で済み、AIを待たせる時間がほぼなくなった。",
+      "handle": "Gocchan30674152",
+      "category": "事例",
+      "url": "https://x.com/Gocchan30674152/status/2128957841436213394",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYuT3_EW4AALPgz.jpg"
+    },
+    {
+      "time": "01:00",
+      "headline": "ORGWorld、AIエージェントの企業業務遂行能力を評価するベンチマークを公開",
+      "summary": "56の模擬企業環境で、エージェントが9時間分の業務を進める能力を評価。上位モデルは6〜7割近くの業務を解決した一方、18モデル中13モデルは2割未満だった。",
+      "handle": "AI Radio",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=wby4MFFCnQE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/wby4MFFCnQE/hqdefault.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員のリーダーが投稿を全文確認して通すか判断",
+      "summary": "AI社員のリーダーは投稿を全文読んで、通すか戻すかを判断する。依頼する仕事はひとつに絞って始める。",
+      "handle": "flatworks_show",
+      "category": "事例",
+      "url": "https://x.com/flatworks_show/status/2128957722187956682",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYuTxDgWgAAaBwd.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "自作Pythonで動くAI社員10人が早朝に同時稼働",
+      "summary": "自作の無料Pythonプログラムで、AI社員10人を朝5時21分に同時稼働させた。前日の売上は動画の最後で示している。",
+      "handle": "goemon_real",
+      "category": "事例",
+      "url": "https://x.com/goemon_real/status/2128957539014603072",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2128953806428004352/pu/img/qCAxoYRXNFrKXFkp.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Claudeを使ったAI社員で業務を自動化",
+      "summary": "Claudeを活用し、AI社員に業務を自動で回させていると投稿しています。",
+      "handle": "huku_ryu",
+      "category": "事例",
+      "url": "https://x.com/huku_ryu/status/2128957514632888688",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2128921915603779584/img/lHvRJInUDQN1PeZF.jpg"
+    },
+    {
+      "time": "05:59",
+      "headline": "AI秘書「Dots」がChatGPT Plusで利用可能に",
+      "summary": "AI秘書「Dots」がChatGPT Plusに解禁されたと投稿。寝ている間も仕事を進める機能や、副業向けの活用術8選を案内しています。",
+      "handle": "mirupon_ai",
+      "category": "ツール",
+      "url": "https://x.com/mirupon_ai/status/2128957262744215943",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "02:02",
+      "headline": "Kylonが期限の近いメール整理や返信文作成を支援",
+      "summary": "KylonのAIエージェントが、返信期限の近いメールの整理、返信文の作成、チームへの共有を担う。",
+      "handle": "Natsuki",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=MamkGKjHEC0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/MamkGKjHEC0/hqdefault.jpg"
+    },
+    {
+      "time": "14:00",
+      "headline": "AI CRAFT、中小企業向け「AIインターン」の提供を開始",
+      "summary": "AIに詳しい大学生が月3万円で中小企業の業務改善を担当する「AIインターン」の提供を始めました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000009.000062168.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/62168/9/62168-9-bebc4bf1b6f215cccacd71e0634584cf-1600x900.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "01:22",
+      "headline": "KGM WORLDがAI社員向けの業務キット5種を紹介",
+      "summary": "無料の導入前チェックリストや、プロンプトインジェクション対策、YouTubeチャンネル運営の設定・制作・公開・分析を支援するキットなどを販売しています。",
+      "handle": "KGM WORLD 【AIリアル社長】",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=8V24wAp3fHI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/8V24wAp3fHI/hqdefault.jpg"
+    },
+    {
+      "time": "14:00",
+      "headline": "Squadbaseが年内リリース予定の「Context Mart」を紹介",
+      "summary": "AIデータエージェント「Squadbase」が、年内リリース予定の「Context Mart」をコミュニティイベントで紹介しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000151.000050750.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/50750/151/50750-151-f95051b81c5e2fc5e4e6866440996502-2576x1260.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "23:16",
+      "headline": "整備工場向けAIエージェントの開発を提案",
+      "summary": "電話対応や予約受付、問い合わせ、事務作業を効率化するAIエージェントや専用システムを、工場の業務や課題に合わせて開発すると案内しています。",
+      "handle": "Furqan ",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=ibVzrJ0PwGI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/ibVzrJ0PwGI/hqdefault.jpg"
+    },
+    {
+      "time": "13:00",
+      "headline": "テックタッチ、AI Centralをコンタクトセンター向けに拡張",
+      "summary": "テックタッチが「AI Central」を拡張し、コンタクトセンターやカスタマーサポート向けのAIプラットフォームとして展開しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000477.000048939.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/48939/477/48939-477-8c2a4de38e7b4a63940c6cb93a9146a3-2400x1260.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "12:33",
+      "headline": "cars MANAGER、対面商談の解析・議事録・タスク自動化機能を提供開始",
+      "summary": "cars株式会社が、自動車業界向けマーケティングAI社員「cars MANAGER」のオプションとして、対面商談を解析し、議事録作成やタスクを自動化する「スマートセールス」の提供を始めました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000157.000091408.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/91408/157/91408-157-696546f0501965fbe7b6fbbcbdb3a20b-1600x840.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "11:00",
+      "headline": "ベーシック、foxcaleのBtoBマーケとAI協働をテーマにセミナー開催",
+      "summary": "少人数で立ち上げたfoxcaleのBtoBマーケティングとAIとの協働をテーマに、ベーシックが12月15日にセミナーを開催します。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000753.000006585.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/6585/753/6585-753-3f85fc71b627460f83096b525b4c6d03-1200x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:25",
+      "headline": "ChatGPT Dotsをバックグラウンドで業務自動化する設定手順",
+      "summary": "ChatGPT Dotsを使い、バックグラウンドで業務を自律自動化する設定手順を扱うブログ記事を案内しています。",
+      "handle": "CraftAuto_Lab",
+      "category": "作り方",
+      "url": "https://x.com/CraftAuto_Lab/status/2128963821339636090",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "01:40",
+      "headline": "オフライン中に作業するAIエージェントの作り方",
+      "summary": "AIエージェントを構築し、夜間などユーザーがオフラインの間にタスクを自動化する手順を解説する動画。",
+      "handle": "Matteo AI",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=Erl7EzaO748",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/Erl7EzaO748/hqdefault.jpg"
+    },
+    {
+      "time": "06:09",
+      "headline": "競合選びをAIに任せる週次調査を検討",
+      "summary": "広告、競合店、自分の発信の数字を週1回調べる業務にAI秘書を加える構想。競合候補はAIが選び、本人が承認する。",
+      "handle": "pargeitsuwa",
+      "category": "作り方",
+      "url": "https://x.com/pargeitsuwa/status/2128959823815516405",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYuVrHEaYAAUGL6.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "MuseをAI秘書として使うための初期設定を紹介",
+      "summary": "Museの初期設定として、AIモデルの学習利用をオフにする方法や、ChatGPTで覚えさせた情報を引き継ぐ方法などを挙げている。",
+      "handle": "queru_kun",
+      "category": "作り方",
+      "url": "https://x.com/queru_kun/status/2128957766517842289",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    }
+  ]
+}

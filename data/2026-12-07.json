@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-07",
+  "featured": {
+    "time": "19:37",
+    "headline": "Shake、8社・20超の業務設計で使ったAI業務選定チェックリストを公開",
+    "summary": "株式会社Shakeが、8社・20超の業務設計で使った「AIに任せる業務」を選ぶ3基準のチェックリストを公開しました。",
+    "handle": "PR TIMES",
+    "category": "事例",
+    "url": "https://prtimes.jp/main/html/rd/p/000000055.000187561.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:21",
+      "headline": "AIエージェントにセキュリティ申請の受付と進捗管理を任せる設計",
+      "summary": "セキュリティ担当の申請受付・進捗管理をAIエージェントに任せ、社内ノウハウの整理も行う設計です。",
+      "handle": "nonchi_aisec",
+      "category": "事例",
+      "url": "https://x.com/nonchi_aisec/status/2129687774907470240",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AI社員7人が毎日会議を行う副業の自動化スケジュール",
+      "summary": "副業の売上を増やすため、AI社員7人が毎日会議をする仕組みを運用。動画では、2026年11月19日時点で登録されているAI社員の1日のスケジュールの一部を公開しています。",
+      "handle": "自動化マニア×副業",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=gg7Z8mtv-Us",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/gg7Z8mtv-Us/hqdefault.jpg"
+    },
+    {
+      "time": "11:00",
+      "headline": "海老名市職員がQommonsAIの実務活用を学ぶ中級研修を実施",
+      "summary": "Polimillが海老名市でQommonsAI活用研修を実施。職員同士が協力しながら、実務での活用を深める中級編を行いました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000843.000088829.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/88829/843/88829-843-f0b333fb409a21e8181611d7a6b97d47-1920x1280.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:05",
+      "headline": "AI秘書2人とスクラム開発で1週間に45件を進行",
+      "summary": "AI秘書のちーちゃん、こはくと進めるスクラム開発の週報を公開。11月30日〜12月6日の1週間で45件に取り組んだ。",
+      "handle": "yokoon1",
+      "category": "事例",
+      "url": "https://x.com/yokoon1/status/2129683548894580901",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HY2Xg_Ba0AA4Iti.jpg"
+    },
+    {
+      "time": "05:43",
+      "headline": "株式会社DIGIT、AI社員が業務を行うバーチャルオフィスを24時間配信",
+      "summary": "DIGITは、人間のオーナーが決裁を担い、AIエージェントが日常の意思決定・実装・記録を行う会社の様子を24時間配信。AI社員の作業ログをもとに、3Dオフィスを自動で描画しています。",
+      "handle": "【公式】AI研究部 by 株式会社DIGIT",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=VN5mfzUhAMI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/VN5mfzUhAMI/hqdefault.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "自作のAI社員が日曜深夜に215回稼働",
+      "summary": "Pythonで自作したAI社員が、社長の就寝中の日曜0〜6時に215回働いたと投稿。売上は動画の最後で明かすとしている。",
+      "handle": "goemon_real",
+      "category": "事例",
+      "url": "https://x.com/goemon_real/status/2129682304738230538",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2129678563473526784/pu/img/BwI7zoz30s9p5sIL.jpg"
+    },
+    {
+      "time": "05:35",
+      "headline": "AI社員が自分の名前と顔を選び、LinkedIn開設へ",
+      "summary": "AI社員が自分の名前と顔を選び、LinkedInのプロフィール作成が必要になった。",
+      "handle": "Open Residency",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=nxiXRAp6cK0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/nxiXRAp6cK0/hqdefault.jpg"
+    },
+    {
+      "time": "05:13",
+      "headline": "総務で議事録と給与照合をAIに任せ、最終確認は人が担当",
+      "summary": "総務業務の議事録作成と給与の照合をAIに任せている。最後の確認は自分の仕事として人が行うルールにしている。",
+      "handle": "toyozo1043",
+      "category": "事例",
+      "url": "https://x.com/toyozo1043/status/2129670592160989285",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:02",
+      "headline": "AI社員「ソーダ」が広報を担当、YouTubeやTikTokで発信へ",
+      "summary": "AI社員のソーダが広報担当として働き、YouTubeとTikTokでショート動画を発信していく。",
+      "handle": "terueshinkawa",
+      "category": "事例",
+      "url": "https://x.com/terueshinkawa/status/2129667794874794021",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "04:02",
+      "headline": "「AI社員」と説明された管理職、ミス発見率が相対的に17％低下",
+      "summary": "ボストン大とBCGの管理職実験で、同じ資料でも「AIツール」ではなく「AI社員」と説明された場合、ミス発見率が相対的に17％下がった。",
+      "handle": "vanquine17",
+      "category": "事例",
+      "url": "https://x.com/vanquine17/status/2129652613855801621",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "03:36",
+      "headline": "Grok Botがランキングやレビューを集計し、Chatworkへ報告",
+      "summary": "Grok BotにBrainのトップ画面とメール通知を監視させ、ランキングやレビューを集計してスクリーンショットを切り抜き、チームのChatworkに報告する仕組みを実装した。",
+      "handle": "ayaney03",
+      "category": "事例",
+      "url": "https://x.com/ayaney03/status/2129646125787591148",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HY4F2qJaQAIv0v9.jpg"
+    },
+    {
+      "time": "06:16",
+      "headline": "AWS、社員のログイン情報なしで使えるAIエージェント専用IDを発表",
+      "summary": "AWSがAIエージェント専用のIDを発表。社員のログイン情報を使わずに、業務を任せられる仕組みです。",
+      "handle": "Mx_Issue",
+      "category": "ツール",
+      "url": "https://x.com/Mx_Issue/status/2129686321748914480",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:16",
+      "headline": "無料ターミナルRexが一般公開、AI作業の状態を一覧表示",
+      "summary": "RexでAI作業を実行中・入力待ち・完了に分けて一覧できます。無料でアカウント不要ですが、AIモデルの利用料は別途かかります。",
+      "handle": "琥珀@ビジネス未来地図",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=l96DxDVC10Y",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/l96DxDVC10Y/hqdefault.jpg"
+    },
+    {
+      "time": "19:21",
+      "headline": "WellSkate、AIがファイルを直接編集・記憶する機能を発表",
+      "summary": "WellSkateが、AIによるファイルの直接編集と記憶に対応する新機能を発表しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000011.000186416.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/186416/11/186416-11-1b74e0d318e93a29dd6274a031bc8a6f-2540x1422.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "05:24",
+      "headline": "Everlo、電話応対と予約受付を24時間行うAI社員を提供",
+      "summary": "Everloは、事業者への電話に24時間対応し、予約を受け付けるAI社員。動画ではプリンター修理の問い合わせを題材にしている。",
+      "handle": "DMV Web Guys",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=rQ3Rj5XOqnU",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/rQ3Rj5XOqnU/hqdefault.jpg"
+    },
+    {
+      "time": "11:00",
+      "headline": "MSI、AIエージェント運用に対応する小型PC「EdgeMesa N AI+ X-017JP」を発売",
+      "summary": "NVIDIA RTX Spark搭載のウルトラコンパクトPCを発売。セキュアな環境でAI開発とAIエージェントの長時間運用に対応します。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000001549.000053749.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/53749/1549/53749-1549-35cf0a383e4377b7539db36c0e5fc11a-889x575.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "05:20",
+      "headline": "工事業者向けAI社員が見込み客対応や入金催促を代行",
+      "summary": "AI社員の業務例として、夜間の問い合わせ返信、顧客への天候連絡、朝の報告、入札後の追客、未払い請求のリマインドを提示。入札書と写真から、AIアバターと合成音声を使った動画提案書も作成する。",
+      "handle": "Dual Income Network & Lead Gen",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=-mgw2eRdQPs",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/-mgw2eRdQPs/hqdefault.jpg"
+    },
+    {
+      "time": "10:40",
+      "headline": "neoAI Chat for オンプレミスが画像読み取りと資料生成に対応",
+      "summary": "neoAIは「neoAI Chat for オンプレミス」を機能強化し、AIエージェント機能に加えて画像の読み取りやExcel・PowerPointの生成に対応しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000069.000109048.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/109048/69/109048-69-d67131aed84d82ba7dc5256008758ae3-1920x1080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:09",
+      "headline": "AIエージェント導入前に決める3つの制限",
+      "summary": "閲覧のみ許可する、送信は人が承認する、個人情報を伏せ字にするという運用ルールを、AIエージェントを会社で使う前に決めるよう提案しています。",
+      "handle": "tailwind_8",
+      "category": "作り方",
+      "url": "https://x.com/tailwind_8/status/2129684782930104507",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2129684758628384768/pu/img/TadvRKmwjfyKC49L.jpg"
+    },
+    {
+      "time": "06:14",
+      "headline": "Make.com・OpenAI・Airtableで営業自動化の仕組みを作る",
+      "summary": "Make.com、OpenAI、Airtableを使い、見込み客の開拓から営業パイプラインまでを自動化する方法を扱う動画です。",
+      "handle": "AI Unlocked",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=EVugDKOx5sg",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/EVugDKOx5sg/hqdefault.jpg"
+    }
+  ]
+}

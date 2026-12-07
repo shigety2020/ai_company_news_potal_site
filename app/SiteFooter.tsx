@@ -1,13 +1,11 @@
 import CopyrightYear from "./CopyrightYear";
+import { mangaFeature } from "../lib/mangaFeature";
 
 const FOOTER_LINKS = [
   { href: "https://x.com/ai_talent_dev", label: "運営者について" },
   { href: "https://forms.gle/NVbmhuNRRy4SsyrF8", label: "お問い合わせ" },
   { href: "https://ai-talent-development.org/lp/", label: "相談窓口" },
-  {
-    href: "https://chapro.jp/store/user/shigety-ai-talent-dev",
-    label: "マンガ",
-  },
+  { href: mangaFeature.current.workUrl, label: "マンガ" },
 ] as const;
 
 export default function SiteFooter() {

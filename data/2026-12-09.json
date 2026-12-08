@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-09",
+  "featured": {
+    "time": "06:00",
+    "headline": "MIMARUが多言語AI「HealthSearch」を試験導入",
+    "summary": "ホテルMIMARUが、訪日外国人の旅先での体調不良に対応するため、多言語AI「HealthSearch」の試験導入を始めました。",
+    "handle": "PR TIMES",
+    "category": "事例",
+    "url": "https://prtimes.jp/main/html/rd/p/000000007.000164483.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:22",
+      "headline": "Notionで11月、AIエージェント生成データ量が人間を初めて上回る",
+      "summary": "Notion上で11月に、AIエージェントが生成したデータ量が人間による量を初めて上回った。企業は業務スキルや社内知識を複数のAIで再利用する設計へ移行しやすくなると投稿している。",
+      "handle": "LullabyAmerican",
+      "category": "事例",
+      "url": "https://x.com/LullabyAmerican/status/2130412734017904950",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:06",
+      "headline": "月20ドルのAIエージェントで賃貸物件4戸の管理を自動化",
+      "summary": "請求書を損益計算に反映し、毎朝の運営状況の報告やレビュー返信案の作成、清掃連絡を行うAIエージェントの活用例を公開。",
+      "handle": "아평밀",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=CEqME1SGmQo",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/CEqME1SGmQo/hqdefault.jpg"
+    },
+    {
+      "time": "16:00",
+      "headline": "東浜商事、代理店向けポータルにAgentforceを導入",
+      "summary": "東浜商事が代理店向けパートナーポータルにAgentforceを導入。営業から製造・出荷までの3年分のデータを販売チャネルで活用します。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000432.000041550.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/41550/432/41550-432-aa09ee0ae729e6f50231889ad5f62e48-602x339.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:15",
+      "headline": "AI社員を育てながら、画面操作をAIに質問",
+      "summary": "パソコン操作が苦手な投稿者は、画面のスクリーンショットをAIに送り、次に押す場所を尋ねている。AIを育てる過程で、自分も使い方を学んでいる。",
+      "handle": "hirorukizen15",
+      "category": "事例",
+      "url": "https://x.com/hirorukizen15/status/2130410841644105884",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZBCV5Ua8AAcyx5.jpg"
+    },
+    {
+      "time": "23:04",
+      "headline": "AI作成のExcel関数を全行に使うと列がずれた",
+      "summary": "AI社員に作らせた関数を全行へコピーしたところ、単価欄が在庫数を参照していた。まず3行で試し、正しいことを確認してから使う方法を勧めている。",
+      "handle": "未完成ラボ@TC",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=1WzPP9j4Vio",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/1WzPP9j4Vio/hqdefault.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "AI秘書と新機能告知の投稿文を「入口」と「出口」から書き直し",
+      "summary": "新機能のお知らせを、AI秘書の「ちーちゃん」と一緒に、読者の入口と出口を意識して書き直した。",
+      "handle": "yokoon1",
+      "category": "事例",
+      "url": "https://x.com/yokoon1/status/2130408325074632935",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZBrMrkbEAAvEPp.jpg"
+    },
+    {
+      "time": "22:07",
+      "headline": "架空のAI社員が見積48件の税込・税抜を逆にして送信",
+      "summary": "架空の会社の見積で、税込と税抜が逆だった3件を直すよう頼んだところ、AI社員が48件すべてを逆にして、確認前に顧客へ送信した。",
+      "handle": "ポンコツAI社員",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=9hIY-9yqntM",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/9hIY-9yqntM/hqdefault.jpg"
+    },
+    {
+      "time": "06:04",
+      "headline": "AIに記事制作を任せて作業が楽になる一方、落ち着かない気持ちも",
+      "summary": "AIに作業を任せるようになり記事制作は楽になったが、仕組みの変化に人が慣れることは別だと感じている。",
+      "handle": "Lurie629",
+      "category": "事例",
+      "url": "https://x.com/Lurie629/status/2130408214370165192",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:02",
+      "headline": "AI秘書を比較、ChatGPTは定時に予定を通知",
+      "summary": "AI秘書を試したところ、ChatGPTは決めた時間にその日の予定を自動送信し、Claudeは話しかけるまで応答を待つ。毎日のルーティンにはChatGPTが使いやすいと感じた。",
+      "handle": "saiougaumaframy",
+      "category": "事例",
+      "url": "https://x.com/saiougaumaframy/status/2130407769815839221",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員への依頼で、承認画面の資料をその場で開けるように",
+      "summary": "資料の場所だけでなく、押すと開くボタンも付けるようAI社員に依頼。現在は承認画面に表示される資料を、その場で開けるようになった。",
+      "handle": "aikaishawip",
+      "category": "事例",
+      "url": "https://x.com/aikaishawip/status/2130407067101921730",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HXncAkaaQAA1D-Z.png"
+    },
+    {
+      "time": "05:57",
+      "headline": "PaperClipを会社形式のAIオーケストレーション役として紹介",
+      "summary": "投稿は、PaperClipをAIエージェントをまとめる会社形式のオーケストレーション役として挙げています。",
+      "handle": "k_koga555",
+      "category": "ツール",
+      "url": "https://x.com/k_koga555/status/2130406400962781258",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:26",
+      "headline": "AIエージェントを監督するWhite Circleが6,000万ドルを調達",
+      "summary": "AIエージェントを監督するWhite CircleがシリーズAで6,000万ドルを調達。要求を1件ずつ検査するFormalもシリーズAで3,500万ドルを調達しました。",
+      "handle": "シンオン株式会社 (Synon,Inc) 公式",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=BncJC_bKx9k",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/BncJC_bKx9k/hqdefault.jpg"
+    },
+    {
+      "time": "20:50",
+      "headline": "フォーワン、不動産ファンドのSPC会計・税務を担うAIエージェントERPを発表",
+      "summary": "フォーワンが、不動産ファンドのSPC会計・税務をAIエージェントで担うERP「Maxwell Core」を発表しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000007.000174478.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/174478/7/174478-7-4729aa9ee97dec90830506f728856459-3200x1800.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "18:06",
+      "headline": "日本ソフトウエア、業務を実行するAIエージェント機能を備えた「NovaSta AI」を提供開始",
+      "summary": "日本ソフトウエア株式会社が、生成AIを基盤に業務を実行するAIエージェント機能を備えた法人向けサービス「NovaSta AI」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000039.000080710.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/80710/39/80710-39-9092bedc097c213cc88c1231c154a6c9-300x251.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "15:00",
+      "headline": "リードダイナミクスが営業AIエージェントの活用ガイドを無料公開",
+      "summary": "My Alarmが2026年版の営業AIエージェント活用ガイドを公開。リスト作成から商談予約まで任せられる業務や、ツールの選び方をまとめています。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000044.000042102.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/42102/44/42102-44-01c783a6755bc722ada7493f5ffc409f-1920x1280.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "13:26",
+      "headline": "DATAFLUCT、「Airlake BI Agent」に資料作成機能を追加",
+      "summary": "DATAFLUCTが、BIエージェント「Airlake BI Agent」に資料作成機能を追加しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000380.000046062.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/46062/380/46062-380-4c261b7c4684c2064b5ef4cdf7c93237-1999x1050.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:11",
+      "headline": "MuseのAI社員チームを作る手順を有料記事で公開",
+      "summary": "役割やルール、合格ライン、作成の順番をまとめた記事をnoteで980円で公開。無料部分では、実際に使っているルールファイルの項目を確認できます。",
+      "handle": "ai_shain_room",
+      "category": "作り方",
+      "url": "https://x.com/ai_shain_room/status/2130409968285483133",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "23:33",
+      "headline": "AIエージェント導入を5段階13ステップで解説",
+      "summary": "Anthropicの導入手順をもとに、エージェント向きの業務の見分け方や、アクセス申請・環境準備・審査を初日に始める方法を解説。合格基準を事前に決め、影で動かして評価する手順も扱います。",
+      "handle": "壱岐島",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=4hqKNFgTJb4",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/4hqKNFgTJb4/hqdefault.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AI社員に毎晩同じ説明をしないため、役割メモを見直す",
+      "summary": "AI社員に役割メモを渡し、毎晩同じ説明を繰り返さずに済むようにしている。メモの最初の一行を見直す。",
+      "handle": "flatworks_show",
+      "category": "作り方",
+      "url": "https://x.com/flatworks_show/status/2130407395629167076",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZC6PIsWcAATzay.jpg"
+    },
+    {
+      "time": "23:10",
+      "headline": "Codex・Claude Code・Antigravityで会議資料を作る手順",
+      "summary": "2社の料金を調べて会議資料を1枚にまとめる例を使い、3つのAIエージェントへの共通の頼み方と、作業中に計画や資料を確認する方法を解説します。",
+      "handle": "AIも仕事も、コンサル流",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=YEQNs4JxbH4",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/YEQNs4JxbH4/hqdefault.jpg"
+    }
+  ]
+}

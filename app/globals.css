@@ -507,7 +507,7 @@ img {
 .btn { min-height: 44px; padding: 0 16px; border: 1px solid var(--heading); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--heading); background: #fff; }
 .btn-solid { background: var(--heading); color: #fff; }
 .cat-chip:focus-visible, .btn:focus-visible, .cat-clear:focus-visible, .issue-bar-btn:focus-visible,
-.cal-nav:focus-visible, .cal-day:focus-visible, .bn-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cal-nav:focus-visible, .cal-day:focus-visible, .bn-row:focus-visible, .site-footer-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* PB5: back numbers */
 .bn-title { font-size: 24px; color: var(--heading); margin-top: 16px; }
@@ -556,4 +556,90 @@ img {
   .issue-bar-btn-list:hover { background: var(--heading); color: #fff; }
   .issue-bar .label-pc { display: inline; }
   .issue-bar .label-sp { display: none; }
+}
+
+/* #21: site-wide footer */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.site-footer {
+  margin-top: 32px;
+  padding: 0 20px 24px;
+}
+
+.site-footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.site-footer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.site-footer-item {
+  min-width: 0;
+}
+
+.site-footer-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.site-footer-ext {
+  margin-left: 0.25em;
+  font-size: 11px;
+  line-height: 1;
+}
+
+.site-footer-link:hover {
+  color: var(--accent);
+}
+
+.site-footer-copy {
+  margin-top: 8px;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+@media (min-width: 1024px) {
+  .site-footer {
+    margin-top: 48px;
+    padding: 0 48px 32px;
+  }
+
+  .site-footer-inner {
+    padding-top: 20px;
+  }
+
+  .site-footer-list {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 8px 28px;
+  }
+
+  .site-footer-copy {
+    margin-top: 12px;
+  }
 }

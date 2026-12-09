@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-10",
+  "featured": {
+    "time": "15:30",
+    "headline": "ログリー、営業・マーケ業務を支援する「ウルテク AI BPaaS」を提供開始",
+    "summary": "ログリーが、BtoB企業の営業・マーケティング業務を設計から改善まで支援する「ウルテク AI BPaaS（仮称）」の提供を開始しました。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000229.000006043.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:28",
+      "headline": "連載中のAI社員を1.0に更新、変更点を動画で特集へ",
+      "summary": "連載で扱うAI社員を1.0に更新し、変わった点を動画で伝える予定です。「朝のまとめを毎朝LINEに届ける」回はその後に進めます。",
+      "handle": "asore_ai",
+      "category": "事例",
+      "url": "https://x.com/asore_ai/status/2130776575440556123",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:00",
+      "headline": "会社員がAIエージェント導入で直面した3つのつまずき",
+      "summary": "定年前のIT系会社員が、AIエージェントを日常業務に取り入れる際に直面した3つのつまずきと、乗り越えた方法を紹介する。",
+      "handle": "まっすぅ ",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=UEb2RNgA2U8",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/UEb2RNgA2U8/hqdefault.jpg"
+    },
+    {
+      "time": "13:00",
+      "headline": "Q'sfixが3つのAIエージェントを使う開発手法と実践事例2件を公開",
+      "summary": "Q'sfixは、3つのAIエージェントと人による品質ゲートを組み合わせたAI駆動開発の手法と、実践事例2件を公開しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000011.000180839.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/180839/11/180839-11-dc43a7c99a84e81d936791810cee1cca-1536x1024.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:24",
+      "headline": "Museに講座で話すAIの最近の動きを調査依頼",
+      "summary": "来週の講座で話すAIについて、Museに最近の動きを出典つきでまとめるよう依頼した。",
+      "handle": "daiusami",
+      "category": "事例",
+      "url": "https://x.com/daiusami/status/2130775671098282042",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZIJI3TaAAAA5dy.jpg"
+    },
+    {
+      "time": "01:43",
+      "headline": "9人のAI社員が調査から事務・法務まで役割分担",
+      "summary": "商品調査、企画書作成、制作、検証、動画、広報、文章、事務、セキュリティ・法務を9人のAI社員が担当。公開や販売の判断は人が行います。",
+      "handle": "AIおしごとレシピ",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=i-wC2trMz0g",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/i-wC2trMz0g/hqdefault.jpg"
+    },
+    {
+      "time": "06:08",
+      "headline": "AI秘書に出典確認を任せ、顧客への提出前に自分で検証",
+      "summary": "調べものの出典確認をAI秘書に任せつつ、顧客に提出する前には自分で内容を確かめている。",
+      "handle": "aiyt129",
+      "category": "事例",
+      "url": "https://x.com/aiyt129/status/2130771606620266904",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "01:26",
+      "headline": "ブログ部の新人AI社員が毎朝記事を3本作成、人がタイトルを確認",
+      "summary": "新人AI社員ナゴンが毎朝5時43分にアフィリエイト記事を3本執筆。タイトルの誇張を防ぐため、AIが書いた記事も最後に人が確認する。",
+      "handle": "ENToP(エントップ)【1人で0から起業し、∞のAI社員を活用する】",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=y7dBzPztOXE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/y7dBzPztOXE/hqdefault.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "Claude Codeに業務の図解を頼み、連絡経路の抜け道を発見",
+      "summary": "AI秘書に業務の図を描かせたところ、連絡の矢印が1本だけ通常の経路を外れていることに気づいた。",
+      "handle": "yokoon1",
+      "category": "事例",
+      "url": "https://x.com/yokoon1/status/2130770712482795565",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZGshuNboAA8MhL.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AI社員に役割メモを渡し、毎回の説明を減らす",
+      "summary": "担当と任せる範囲を書いた役割メモをAI社員に渡している。これにより、毎回の説明が減り、依頼する側の負担も軽くなった。",
+      "handle": "flatworks_show",
+      "category": "事例",
+      "url": "https://x.com/flatworks_show/status/2130769733397966973",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZIDx_2WAAAgx_r.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書MuseでAI美女アカウントの1週間分の投稿案を作成",
+      "summary": "Museに依頼し、投稿の順番や各画像の服装・場所・ひとことを含む1週間分の投稿表を5分で作成。画像は別の画像生成AIで用意する手順です。",
+      "handle": "owl_pukuro_",
+      "category": "事例",
+      "url": "https://x.com/owl_pukuro_/status/2130769479252750688",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:20",
+      "headline": "Muse、カレンダーとメールを連携して使うパーソナルAIエージェント",
+      "summary": "Museは登録後にカレンダーとメールをつなぐことで、AI秘書として使えるパーソナルAIエージェントとして紹介された。",
+      "handle": "indexsoraohagi",
+      "category": "ツール",
+      "url": "https://x.com/indexsoraohagi/status/2130774570382836092",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2130774547997851648/img/D77cBotUIAjPNUmS.jpg"
+    },
+    {
+      "time": "03:18",
+      "headline": "Google、Workspaceで動く企業向けGeminiエージェントを世界展開",
+      "summary": "GeminiエージェントがGmailやDocs、Sheetsなどで返信案の作成、データ集計、日程調整を進められるようになりました。IDを持つ個人用・チーム用エージェント「minis」もプレビューで提供します。",
+      "handle": "ずんだAIニュース速報",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=K2MfxCO7aIU",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/K2MfxCO7aIU/hqdefault.jpg"
+    },
+    {
+      "time": "13:00",
+      "headline": "MEDIUM、NTTデータのサービスを通じ営業AIエージェント「Stockwork」を提供開始",
+      "summary": "株式会社MEDIUMが、NTTデータの「Data Enablement Suite™」を通じて営業AIエージェント「Stockwork」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000025.000167026.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/167026/25/167026-25-5a9402f093956fd21e4f9f8fea109c11-2560x1440.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:15",
+      "headline": "MicrosoftのAgent Controls、AIエージェントを実行時に制御",
+      "summary": "Microsoftの「Agent Controls」は、実行時に不正な動作を検知し、RegoルールやLLMジャッジで判定する。投稿ではAgent HooksとACSによる制御の仕組みを整理している。",
+      "handle": "masato_ai_log",
+      "category": "ツール",
+      "url": "https://x.com/masato_ai_log/status/2130773398821474693",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "02:45",
+      "headline": "Claudeで作ったAI社員が働くオフィスを紹介",
+      "summary": "Claudeで作ったAI社員が働くオフィスを紹介する動画です。",
+      "handle": "まかせ係長",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=bbbkd7u7-c0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/bbbkd7u7-c0/hqdefault.jpg"
+    },
+    {
+      "time": "11:00",
+      "headline": "デジライズ、AIエンジニアが企業に常駐するサービスを開始へ",
+      "summary": "デジライズは、AIエンジニア（FDE）が企業の現場に常駐する新サービス「DigiRise FDE Partners」を2027年1月に開始する。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000108.000126540.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/126540/108/126540-108-c4d399e4652f7652fc7d23a8174fb147-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "11:00",
+      "headline": "ディスカバリーズ、製造業向け暗黙知AIソリューションを提供開始",
+      "summary": "ディスカバリーズが、製造業向けの「暗黙知 AI ソリューション」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000109.000025504.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/25504/109/25504-109-926a956609134bef1c8bd2f3b63318d4-1280x720.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "11:00",
+      "headline": "フィンチジャパン、企業向けAIクローン「InFolio」を提供開始",
+      "summary": "社員一人ひとりのAIクローンに職場で相談できる企業向けサービス「InFolio」が提供開始。クローンが集まる「みんなのクローンオフィス」は、40名の職場で導入が決まった。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000031.000053478.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/53478/31/53478-31-6b54004422a6d39d3dcda49d0e06b4c8-1731x909.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:04",
+      "headline": "AIに内容を拾わせて定型の見積書を作る方法",
+      "summary": "書式・単価・計算を事前に固定し、AIに相手の言葉から品目や数量、宛先を抽出させ、不足情報を聞き返させる方法を説明しています。",
+      "handle": "mitsuhiro_jp",
+      "category": "作り方",
+      "url": "https://x.com/mitsuhiro_jp/status/2130770627569299964",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "22:07",
+      "headline": "Claude Skillsに業務マニュアルを登録してAI担当を作る3ステップ",
+      "summary": "Claudeの設定でコード実行とファイル作成を有効にし、業務内容やルールを書いたマニュアルを登録する手順を解説。メール返信担当のマニュアル例も掲載しています。",
+      "handle": "ごん_SNS×AI活用術",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=dVwq3DXp4jQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/dVwq3DXp4jQ/hqdefault.jpg"
+    }
+  ]
+}

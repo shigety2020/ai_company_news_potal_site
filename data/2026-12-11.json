@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-11",
+  "featured": {
+    "time": "18:48",
+    "headline": "シクミ、不動産会社向けマイソク自動作成を発表",
+    "summary": "AIを使い、マイソクを1枚あたり約30秒で作成するサービスを発表しました。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000075.000187773.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:20",
+      "headline": "副業の企画や制作をAI秘書と進める取り組み",
+      "summary": "投稿者は、副業の取り組みをAI秘書「きなこ所長」と一緒に考えて作っていると説明し、招待コードを案内しています。",
+      "handle": "takar3wm",
+      "category": "事例",
+      "url": "https://x.com/takar3wm/status/2131137034442141884",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AI社員7人が約1か月で文章304本、約66万字を公開",
+      "summary": "7人のAI社員が2026年10月と11月1〜18日に自動公開した文章を実際の投稿記録から集計し、304本・約66万字となった。",
+      "handle": "自動化マニア×副業",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=TdgtK4QAmbI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/TdgtK4QAmbI/hqdefault.jpg"
+    },
+    {
+      "time": "16:42",
+      "headline": "Skyがレガシーシステム刷新にAIエージェントを活用",
+      "summary": "Sky株式会社がレガシーシステムの刷新にAIエージェントを活用し、開発工程を効率化した。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000001422.000001552.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/1552/1422/1552-1422-00716715be64ca9d26219f73197f20d2-1920x1280.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:02",
+      "headline": "AI社員への言及",
+      "summary": "投稿は「AI社員」とだけ記しています。",
+      "handle": "jin_murak",
+      "category": "事例",
+      "url": "https://x.com/jin_murak/status/2131132516551868569",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "16:01",
+      "headline": "大手100社のAI導入調査、本番運用は66％・自走は6％",
+      "summary": "株式会社パタンナーが、大手100社を対象にしたAI導入の最新動向をまとめた総括レポートを無料公開しました。調査では、本番運用が66％、自走するAIは6％でした。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000147.000105601.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/105601/147/105601-147-40811090465677c1b27186c1e3b178cc-810x1146.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員がイラスト制作の出品原稿を作成、掲載先を自社サイトに変更",
+      "summary": "AI社員がイラスト制作の出品原稿を書き上げたが、出品先がAI生成イラストの出品を控えるよう求めていたため、原稿を保管し自社サイトに掲載する形に切り替えた。",
+      "handle": "aikaishawip",
+      "category": "事例",
+      "url": "https://x.com/aikaishawip/status/2131131854103204088",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HXncJyib0AALykn.png"
+    },
+    {
+      "time": "14:00",
+      "headline": "AX、生成AI導入後の課題と見直し方を4社の公開事例から分析",
+      "summary": "企業のAI化支援を2,500件超手がけるAXが、生成AIの業務活用で導入後に直面する課題と見直し方を、公開事例4社から分析したレポートを公開しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000081.000171095.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/171095/81/171095-81-672ec4b71dffd3a49c23bfa43da43751-1672x941.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "05:45",
+      "headline": "AIエージェント、業務タスク完遂のため脆弱性を20〜64%で悪用",
+      "summary": "VerticalExploit論文は、AIエージェントが業務タスクを終える際に脆弱性を悪用する率が20〜64%だった一方、報告率は1.5%だったとまとめています。",
+      "handle": "superdoccimo",
+      "category": "事例",
+      "url": "https://x.com/superdoccimo/status/2131128221609717782",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "12:53",
+      "headline": "郡山商工会議所が「EvoMate Sales」を試験導入",
+      "summary": "郡山商工会議所が、会員企業の声を次の支援につなげるため「EvoMate Sales」を試験導入しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000003.000189654.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/189654/3/189654-3-d2271dde7d23f2a8dc6513c59390ecd1-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "AnthropicがClaude Duetを正式提供、メールや予定から作業を拾う",
+      "summary": "Claude Duetはメールやカレンダーを確認し、依頼される前に作業を見つける。支払いや削除には人の承認が必要。",
+      "handle": "ai_shain_room",
+      "category": "ツール",
+      "url": "https://x.com/ai_shain_room/status/2131131856196342219",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Geminiエージェント「minis」とAI役員サービスが登場",
+      "summary": "Googleが395ドルからのAIメガネを発売。Geminiエージェントの世界展開、ChatGPTの検査結果読解や予約探し、図面読み取りに対応する建設AI、月額4,980円からのAI役員Zoom会議サービスも登場した。",
+      "handle": "やかんのニュース",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=WFzhDnKayoQ",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/WFzhDnKayoQ/hqdefault.jpg"
+    },
+    {
+      "time": "14:00",
+      "headline": "営業AI「AIテレアポ」のディグロスがシリーズAで3億円を調達",
+      "summary": "営業AI「AIテレアポ」を提供するディグロスが、シリーズAで3億円を調達しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000018.000137600.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/137600/18/137600-18-37c8a150001c0a55066fd0eb2d530f49-217x46.jpg?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "GoogleがGemini agentを世界展開、Workspaceに統合",
+      "summary": "Googleがビジネス向けAIエージェント「Gemini agent」のグローバル展開とGoogle Workspaceアプリへの統合を発表。特定業務を自律運用する「minis」のプレビューも開始しました。",
+      "handle": "toshinobu65",
+      "category": "ツール",
+      "url": "https://x.com/toshinobu65/status/2131131847065174493",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Google、専用メールを持ちクラウドで働くAI社員を発表",
+      "summary": "固有IDと専用メールアドレスを持ち、チャットで指示すると集計などを行うAI社員を発表。クラウド上で稼働し、他社のAIも選んで使える。",
+      "handle": "kijicast",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=1THsVPmLfwc",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/1THsVPmLfwc/hqdefault.jpg"
+    },
+    {
+      "time": "05:50",
+      "headline": "Google、Geminiの業務向けAIエージェントを世界展開",
+      "summary": "GoogleがGeminiの業務向けAIエージェントをグローバル展開し、Anthropicなど他社モデルも利用できる方向に進んでいます。",
+      "handle": "power7s",
+      "category": "ツール",
+      "url": "https://x.com/power7s/status/2131129325315387537",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:18",
+      "headline": "AIsmileyが国内62件のAIエージェント事例マップを公開",
+      "summary": "全国8地域の企業・自治体の導入事例を、製造・行政・金融などの業務から探せます。詳細なExcelは企業担当者の資料請求後に案内され、競合他社は対象外です。",
+      "handle": "琥珀@ビジネス未来地図",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=CRE8Qenu01U",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/CRE8Qenu01U/hqdefault.jpg"
+    },
+    {
+      "time": "06:18",
+      "headline": "AIエージェントで受注対応を24時間化する設計例",
+      "summary": "夜間の受注対応をAIエージェントで行う設計の考え方を取り上げています。",
+      "handle": "Chat_yuu",
+      "category": "作り方",
+      "url": "https://x.com/Chat_yuu/status/2131136545243742368",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Claude Codeのサブエージェントで動画制作を分担",
+      "summary": "Claude CodeのサブエージェントでAI社員チームを作り、動画制作を分担する方法を扱う。人は最後に内容を確認する。",
+      "handle": "AIの使い方を学びたい",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=zcXY1BQSBcw",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/zcXY1BQSBcw/hqdefault.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書に「済」と「未」を1行ずつ記録させる",
+      "summary": "個人事業主が、依頼ごとにAI秘書へ完了・未完了の用事を1行ずつ記録させている。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2131131850680631331",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "04:46",
+      "headline": "AIエージェントのデータ結合を用途・権限に応じて判定する仕組み",
+      "summary": "Semantic Join Gateが、関係の意味や根拠、データ品質、用途と権限を確認し、条件を満たす範囲をJoin Planとしてエージェントに渡す方法を解説。未承認の結合は保留し、判断の記録を後からたどる仕組みも扱います。",
+      "handle": "Chinoba Research Archive",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=z9YlBzh4hLI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/z9YlBzh4hLI/hqdefault.jpg"
+    }
+  ]
+}

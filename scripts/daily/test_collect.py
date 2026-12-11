@@ -909,6 +909,22 @@ class TopicKey(unittest.TestCase):
         finally:
             C.http = orig
 
+    def test_short_day_restores_dropped_to_keep_20(self):
+        # 候補ちょうど21件（特集1+目次20）のうち2件が同じ話題。除くと20件に足りないので、除いた1件を戻して号を止めない
+        cs = [cand("web", 0), cand("web", 1)] + [cand("x", i) for i in range(2, 11)] + [cand("youtube", i) for i in range(20, 30)]
+        for c in cs:
+            c["topic_key"] = None
+        cs[3]["topic_key"] = cs[4]["topic_key"] = "same-topic"
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        self.assertEqual(len(items), 20)
+        self.assertIn("Topic dedup: restored 1", err.getvalue())
+        d = C.build_issue(dt.date(2026, 10, 20), f, items, False)
+        self.assertEqual(C.validate(d, set()), [])
+
     def test_select_without_topic_key_unchanged(self):
         cs = [cand("web", 0)] + [cand("x", i) for i in range(1, 15)] + [cand("youtube", i) for i in range(20, 30)]
         f, items = C.select(cs, no_x=False)

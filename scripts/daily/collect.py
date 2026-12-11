@@ -768,7 +768,7 @@ def to_item(c):
 
 def select(cands, no_x):
     """cands は判定済み（is_ai_employee=True）・新しい順。featured 1件 + items 20件を選ぶ。
-    同じ話題（topic_key）は先に1件にそろえる。除いた分は、残りの候補から埋まる（件数は変わらない）。"""
+    同じ話題（topic_key）は先に1件にそろえる。除いた分は、残りの候補から埋まる。それでも足りない日だけ、除いた候補を具体的な順に戻す（号は止めない）。"""
     cands, dropped = dedup_topics(cands)
     if dropped:
         log("Topic dedup: dropped", len(dropped), "keys", sorted({c["topic_key"] for c in dropped}))
@@ -807,6 +807,15 @@ def select(cands, no_x):
         if (no_x and c["source"] == "x") or not ok(c):
             continue
         take(c)
+    restored = 0
+    for c in sorted(dropped, key=specificity_key, reverse=True):  # それでも20件に足りない日だけ、除いた同じ話題を戻す（号を止めない）
+        if sum(map(len, pick.values())) >= TOTAL:
+            break
+        if (no_x and c["source"] == "x") or not ok(c):
+            continue
+        take(c); restored += 1
+    if restored:
+        log("Topic dedup: restored", restored, "to keep", TOTAL, "items")
     chosen = [c for s in SRCS for c in pick[s]]
     by_cat = {k: [c for c in chosen if c["category"] == k] for k in CATS}
     items = []

@@ -2,6 +2,7 @@
 import datetime as dt, glob, io, json, os, sys, unittest, urllib.error, urllib.parse
 sys.path.insert(0, os.path.dirname(__file__))
 import collect as C
+from collections import Counter
 
 
 def cand(src, n, handle=None, cat="事例", thumb=None):
@@ -793,6 +794,195 @@ class SummaryBoilerplate(unittest.TestCase):
         C.http = self.fake_openai("別の事例が紹介されています。")
         self.assertEqual(C.polish_summary(self.cand(orig), orig, "k", "test-model"), orig)
 
+
+
+FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "topic_dedup_issues.json")
+
+
+def load_fixture(date=None):
+    with open(FIXTURE, encoding="utf8") as f:
+        fx = json.load(f)
+    return fx[date] if date else fx
+
+
+def fixture_cands(date, n_filler=8):
+    """実際の号（featured 1 + items 20）を候補に戻し、topic_key は固定の分類結果を正規化して載せる。
+    除いた分を埋める「残りの候補」として、話題が別の候補を足す。通信なし。"""
+    fx = load_fixture(date)
+    d = dt.date.fromisoformat(date)
+    out = []
+    for e in fx:
+        h, m = map(int, e["time"].split(":"))
+        c = {k: e[k] for k in ("source", "handle", "category", "headline", "summary", "url")}
+        c.update(published=dt.datetime(d.year, d.month, d.day, h, m, tzinfo=C.JST), thumbnail=None,
+                 topic_key=C.canonical_topic_key(e.get("topic_key")))
+        out.append(c)
+    for n in range(n_filler):
+        out.append({**cand(["x", "youtube", "web"][n % 3], 900 + n), "published": dt.datetime(d.year, d.month, d.day, 0, 1 + n, tzinfo=C.JST),
+                    "topic_key": f"filler-{n}"})
+    return sorted(out, key=lambda c: c["published"], reverse=True), fx
+
+
+class TopicKey(unittest.TestCase):
+    def test_long_vowel_only_key_is_empty(self):
+        self.assertIsNone(C.normalize_topic_key("ー"))
+        self.assertIsNone(C.normalize_topic_key("ーー-"))
+        self.assertEqual(C.normalize_topic_key("ーOpenAI Dotsー"), "openai-dots")
+
+    def test_aliases_top_level_list_does_not_crash(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf8") as f:
+            json.dump(["openai-dots"], f)
+        try:
+            self.assertEqual(C.load_topic_aliases(f.name), {})
+        finally:
+            os.unlink(f.name)
+
+    """#19: 話題キーの正規化・別名・「最も具体的な1件」（通信なし）。"""
+
+    def test_normalize(self):
+        n = C.normalize_topic_key
+        self.assertEqual(n("  ＯｐｅｎＡＩ　Ｄｏｔｓ "), "openai-dots")
+        self.assertEqual(n("OpenAI_dots!!"), "openai-dots")
+        self.assertEqual(n("オープンAI ドッツ"), "オープンai-ドッツ")
+        self.assertEqual(len(n("a" * 200)), C.TOPIC_KEY_MAX)
+
+    def test_empty_and_generic_keys_are_none(self):
+        for raw in (None, "", "   ", "---", "None", "unknown", "AI", "その他", 123, ["x"]):
+            self.assertIsNone(C.normalize_topic_key(raw), raw)
+
+    def test_alias_map(self):
+        a = C.load_topic_aliases()
+        self.assertEqual(C.canonical_topic_key("Dots", a), "openai-dots")
+        self.assertEqual(C.canonical_topic_key("ChatGPT_Dots", a), "openai-dots")
+        self.assertEqual(C.canonical_topic_key("openai-dots", a), "openai-dots")
+        self.assertEqual(C.canonical_topic_key("something-new", a), "something-new")
+
+    def test_alias_file_missing_or_broken_is_empty(self):
+        self.assertEqual(C.load_topic_aliases("/nonexistent/topic_aliases.json"), {})
+        self.assertEqual(C.canonical_topic_key("dots", {}), "dots")
+
+    def test_specificity_rule(self):
+        base = {**cand("x", 1), "headline": "見出し", "summary": "要約"}
+        with_num = {**cand("x", 2), "headline": "3.2万件に応答", "summary": "要約"}
+        self.assertGreater(C.specificity_key(with_num), C.specificity_key(base))  # 数字が多い方
+        web, yt, x = ({**cand(s, i), "headline": "見出し", "summary": "要約"} for i, s in ((3, "web"), (4, "youtube"), (5, "x")))
+        for a in (web, yt, x):
+            a["published"] = base["published"]
+        self.assertGreater(C.specificity_key(web), C.specificity_key(yt))  # 同点なら web > youtube > x
+        self.assertGreater(C.specificity_key(yt), C.specificity_key(x))
+        longer = {**x, "url": "https://x.com/z/status/9", "summary": "要約が長い"}
+        self.assertGreater(C.specificity_key(longer), C.specificity_key(x))  # さらに同点なら要約が長い方
+
+    def test_dedup_keeps_most_specific_and_order(self):
+        a = {**cand("x", 1), "topic_key": "t", "headline": "発表"}
+        b = {**cand("x", 2), "topic_key": "t", "headline": "100社が導入、3月に提供開始"}
+        c = {**cand("web", 3), "topic_key": "other"}
+        kept, dropped = C.dedup_topics([a, b, c])
+        self.assertEqual(kept, [b, c])
+        self.assertEqual(dropped, [a])
+
+    def test_missing_or_empty_key_is_never_dropped(self):
+        cs = [{**cand("x", i), "topic_key": None} for i in range(3)] + [cand("youtube", 5), {**cand("web", 6), "topic_key": ""}]
+        kept, dropped = C.dedup_topics(cs)
+        self.assertEqual((len(kept), dropped), (5, []))
+
+    def test_same_input_same_result(self):
+        cs = [{**cand("x", i), "topic_key": "same"} for i in range(5)]
+        self.assertEqual(C.dedup_topics(cs)[0], C.dedup_topics(list(reversed(cs)))[0])
+
+    def test_classify_returns_topic_key_and_apply_judgement_normalizes(self):
+        orig, C.OPENAI["use"] = C.http, None
+        def fake(j):
+            body = {"is_ai_employee": True, "category": "ツール", "headline": "h", "summary": "s", **j}
+            return lambda url, headers=None, data=None, timeout=30: json.dumps({"choices": [{"message": {"content": json.dumps(body)}}]})
+        c = {"source": "x", "handle": "h", "title": "t", "text": "x", "url": "https://x.com/h/status/1"}
+        try:
+            C.http = fake({"topic_key": "ChatGPT Dots"})
+            self.assertIn("topic_key", C.PROMPT)
+            c1 = dict(c); C.apply_judgement(c1, C.classify(c, "k", "gpt-4o-mini"))
+            self.assertEqual(c1["topic_key"], "openai-dots")
+            C.http = fake({})  # モデルが topic_key を返さなかった
+            c2 = dict(c); C.apply_judgement(c2, C.classify(c, "k", "gpt-4o-mini"))
+            self.assertIsNone(c2["topic_key"])
+            self.assertEqual(c2["category"], "ツール")  # 候補としては残る
+        finally:
+            C.http = orig
+
+    def test_short_day_restores_dropped_to_keep_20(self):
+        # 候補ちょうど21件（特集1+目次20）のうち2件が同じ話題。除くと20件に足りないので、除いた1件を戻して号を止めない
+        cs = [cand("web", 0), cand("web", 1)] + [cand("x", i) for i in range(2, 11)] + [cand("youtube", i) for i in range(20, 30)]
+        for c in cs:
+            c["topic_key"] = None
+        cs[3]["topic_key"] = cs[4]["topic_key"] = "same-topic"
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        self.assertEqual(len(items), 20)
+        self.assertIn("Topic dedup: restored 1", err.getvalue())
+        d = C.build_issue(dt.date(2026, 10, 20), f, items, False)
+        self.assertEqual(C.validate(d, set()), [])
+
+    def test_select_without_topic_key_unchanged(self):
+        cs = [cand("web", 0)] + [cand("x", i) for i in range(1, 15)] + [cand("youtube", i) for i in range(20, 30)]
+        f, items = C.select(cs, no_x=False)
+        self.assertEqual(len(items), 20)
+
+
+class TopicDedupFixtures(unittest.TestCase):
+    """#19 AC: 11/29・12/3・12/5 の実際の号で、同じ話題が0件・件数は 特集1+20 のまま。"""
+
+    def check(self, date, dup_urls_groups):
+        cs, fx = fixture_cands(date)
+        keys = Counter(c["topic_key"] for c in cs if c["topic_key"])
+        self.assertTrue(any(n > 1 for n in keys.values()), "固定データに同じ話題の組が無い")
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        d = C.build_issue(dt.date.fromisoformat(date), f, items, False)
+        self.assertEqual(C.validate(d, set()), [])  # 件数 20・形・重複URLなし
+        self.assertEqual(len(d["items"]), 20)
+        self.assertEqual(list(d["featured"]), C.FEATURED_KEYS)
+        by_url = {c["url"]: c for c in cs}
+        used = [by_url[u]["topic_key"] for u in [d["featured"]["url"]] + [i["url"] for i in d["items"]] if by_url[u]["topic_key"]]
+        self.assertEqual([k for k, n in Counter(used).items() if n > 1], [], "同じ話題が号に残っている")
+        self.assertIn("Topic dedup: dropped", err.getvalue())
+        shown = {d["featured"]["url"]} | {i["url"] for i in d["items"]}
+        for group in dup_urls_groups:  # 組の中で、号に載るのは最も具体的な1件だけ
+            self.assertEqual(len(shown & set(group)), 1, group)
+            self.assertIn(max((by_url[u] for u in group), key=C.specificity_key)["url"], shown)
+        return d, shown
+
+    def urls(self, date, *handles):
+        fx = load_fixture(date)
+        return [e["url"] for e in fx if e["handle"] in handles]
+
+    def test_2026_11_29_patricia(self):
+        self.check("2026-11-29", [self.urls("2026-11-29", "Robthebank Shorts_h", "saadsarimshazil_g")])
+
+    def test_2026_12_03_dots(self):
+        self.check("2026-12-03", [self.urls("2026-12-03", "superdoccimo", "renkon40")])
+
+    def test_2026_12_05_dots(self):
+        self.check("2026-12-05", [self.urls("2026-12-05", "mirupon_ai", "CraftAuto_Lab")])
+
+    def test_dropped_slot_is_backfilled_from_remaining_candidates(self):
+        d, shown = self.check("2026-12-03", [self.urls("2026-12-03", "superdoccimo", "renkon40")])
+        filler = {c["url"] for c in fixture_cands("2026-12-03")[0] if str(c["topic_key"]).startswith("filler-")}
+        self.assertEqual(len(shown & filler), 1)  # 除いた1件ぶんだけ、残りの候補から補った
+
+    def test_without_dedup_the_fixture_would_have_duplicates(self):
+        cs, _ = fixture_cands("2026-12-05")
+        cs = [{**c, "topic_key": None} for c in cs]
+        f, items = C.select(cs, no_x=False)
+        urls = [i["url"] for i in items] + [f["url"]]
+        fx = load_fixture("2026-12-05")
+        pair = {e["url"] for e in fx if e["handle"] in ("mirupon_ai", "CraftAuto_Lab")}
+        self.assertEqual(len(pair & set(urls)), 2)
 
 
 if __name__ == "__main__":

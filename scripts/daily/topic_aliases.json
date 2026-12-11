@@ -1,0 +1,6 @@
+{
+  "_comment": "話題キーの別名表。キー=正規化後の正式キー、値=同じ話題として扱う別名（正規化後の形で書く。書き方が違っても読み込み時にそろえる）。足すときは、同じ製品・発表の言い方のゆれだけにする。",
+  "openai-dots": ["dots", "dot", "chatgpt-dots", "chatgpt-dot", "openai-dot", "dots-chatgpt", "ドッツ"],
+  "muse": ["muse-ai", "ai秘書muse", "chatgpt-muse"],
+  "patricia-ai-colleague": ["patricia", "patricia-ai", "patricia-ai同僚"]
+}

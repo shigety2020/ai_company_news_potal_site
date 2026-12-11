@@ -13,7 +13,7 @@
   OPENAI_FALLBACK_MODEL  4xx のときの予備モデル。既定 gpt-4o-mini
   YOUTUBE_API_KEY  YouTube Data API v3 のキー（無ければ今までどおり検索ページを読む。ログに「YOUTUBE_API_KEY なし」）
 """
-import argparse, datetime as dt, glob, html, json, math, os, re, sys, urllib.error, urllib.parse, urllib.request
+import argparse, datetime as dt, glob, html, json, math, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -561,7 +561,8 @@ PROMPT = """あなたは「AI社員」ニュースまとめサイトの編集者
 - headline: 日本語の見出し 60字以内。何が起きたかを具体的に、煽らない
 - summary: 日本語の要約 1〜2文・120字以内。本文に無いことは書かない
 - 「〜が紹介されています」「〜が期待されます」「詳細は記載されていません」「〜と述べられています／語られています／示されています」のような言い回しは使わず、何が起きたか、何が公開・変更されたか、何ができるかを具体的に書く
-返す形: {"is_ai_employee": bool, "category": str, "headline": str, "summary": str}"""
+- topic_key: 何の話題かを表す短いキー。英小文字・数字・ハイフンだけで、会社名か製品名＋出来事を2〜4語にする（例 "openai-dots"、"layerx-shaping-agent"）。同じ製品・発表・出来事の話は、別の人の投稿でも同じキーにする。決められなければ空文字
+返す形: {"is_ai_employee": bool, "category": str, "headline": str, "summary": str, "topic_key": str}"""
 
 
 OPENAI = {"use": None}  # 4xx で予備モデルに切り替えたら、その実行の残りは予備モデルで呼ぶ
@@ -585,6 +586,73 @@ def openai_body(model, messages):
 def mask_secret(t, key):
     t = t.replace(key, "***") if key else t
     return re.sub(r"sk-[A-Za-z0-9_\-]{8,}", "sk-***", t)
+
+
+# ---------------- 話題キー（#19 号の中の同じ話題を1件にする） ----------------
+TOPIC_ALIASES_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "topic_aliases.json")
+TOPIC_KEY_MAX = 60
+TOPIC_KEY_EMPTY = {"", "none", "null", "n-a", "na", "unknown", "other", "misc", "general", "ai", "なし", "不明", "その他"}  # 決められなかった印。重複扱いにしない
+SOURCE_RANK = {"web": 2, "youtube": 1, "x": 0}  # 具体さが同じなら、発表元に近い順
+
+
+def normalize_topic_key(raw):
+    """NFKC・小文字・記号をハイフンに・前後のハイフンを除く。空・汎用語は None（=重複扱いにしない）。"""
+    if not isinstance(raw, str):
+        return None
+    k = re.sub(r"[\W_]+", "-", unicodedata.normalize("NFKC", raw).lower().strip()).strip("-ー")[:TOPIC_KEY_MAX].strip("-ー")
+    return None if k in TOPIC_KEY_EMPTY else k
+
+
+def load_topic_aliases(path=None):
+    """{別名: 正式キー}。ファイルが無い・壊れていても収集は止めない（別名なしで動く）。"""
+    try:
+        with open(path or TOPIC_ALIASES_PATH, encoding="utf8") as f:
+            raw = json.load(f)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(raw, dict):  # 一番上が配列などでも止めない
+        return {}
+    out = {}
+    for canon, names in raw.items():
+        c = normalize_topic_key(canon)
+        if c and isinstance(names, list):
+            out.update({a: c for a in (normalize_topic_key(n) for n in names) if a})
+    return out
+
+
+def canonical_topic_key(raw, aliases=None):
+    k = normalize_topic_key(raw)
+    return (aliases if aliases is not None else load_topic_aliases()).get(k, k) if k else None
+
+
+def specificity_key(c):
+    """同じ話題の中で「最も具体的な1件」を選ぶ並べ替えキー（大きいほど具体的）。モデルの点数は使わない（決まった入力なら同じ結果）。
+    ① 見出し・要約に出てくる数字の数（件数・金額・日付など、確かめられる事実が多い）
+    ② 発表元に近い出どころ（web > youtube > x）
+    ③ 要約の長さ
+    ④ 公開が新しい
+    ⑤ URL（同点でも毎回同じ結果にするため）"""
+    text = unicodedata.normalize("NFKC", f"{c.get('headline', '')} {c.get('summary', '')}")
+    return (len(re.findall(r"\d+(?:\.\d+)?", text)), SOURCE_RANK.get(c.get("source"), 0), len(c.get("summary", "")),
+            c["published"], c["url"])
+
+
+def dedup_topics(cands):
+    """話題キーごとに最も具体的な1件だけ残す（並びは元のまま）。topic_key が無い・空の候補は、必ず残す。
+    戻り値: (残した候補, 除いた候補)"""
+    best = {}
+    for c in cands:
+        k = c.get("topic_key")
+        if k and (k not in best or specificity_key(c) > specificity_key(best[k])):
+            best[k] = c
+    keep = [not c.get("topic_key") or best[c["topic_key"]] is c for c in cands]
+    return [c for c, k in zip(cands, keep) if k], [c for c, k in zip(cands, keep) if not k]
+
+
+def apply_judgement(c, j, aliases=None):
+    """判定結果を候補に載せる。topic_key が無くても候補は落とさない。"""
+    c.update(category=j["category"], headline=j["headline"].strip(), summary=j["summary"].strip(),
+             topic_key=canonical_topic_key(j.get("topic_key"), aliases))
 
 
 def classify(c, key, model):
@@ -699,7 +767,11 @@ def to_item(c):
 
 
 def select(cands, no_x):
-    """cands は判定済み（is_ai_employee=True）・新しい順。featured 1件 + items 20件を選ぶ。"""
+    """cands は判定済み（is_ai_employee=True）・新しい順。featured 1件 + items 20件を選ぶ。
+    同じ話題（topic_key）は先に1件にそろえる。除いた分は、残りの候補から埋まる。それでも足りない日だけ、除いた候補を具体的な順に戻す（号は止めない）。"""
+    cands, dropped = dedup_topics(cands)
+    if dropped:
+        log("Topic dedup: dropped", len(dropped), "keys", sorted({c["topic_key"] for c in dropped}))
     used_handles, used_urls = set(), set()
     pick = {s: [] for s in SRCS}
     target = dict(TARGET)
@@ -735,6 +807,15 @@ def select(cands, no_x):
         if (no_x and c["source"] == "x") or not ok(c):
             continue
         take(c)
+    restored = 0
+    for c in sorted(dropped, key=specificity_key, reverse=True):  # それでも20件に足りない日だけ、除いた同じ話題を戻す（号を止めない）
+        if sum(map(len, pick.values())) >= TOTAL:
+            break
+        if (no_x and c["source"] == "x") or not ok(c):
+            continue
+        take(c); restored += 1
+    if restored:
+        log("Topic dedup: restored", restored, "to keep", TOTAL, "items")
     chosen = [c for s in SRCS for c in pick[s]]
     by_cat = {k: [c for c in chosen if c["category"] == k] for k in CATS}
     items = []
@@ -843,6 +924,7 @@ def main():
     stage_keys = ("fetched", "seen", "no_date", "00:00", "window", "classify_err", "judged_false", "ok")
     stages = {s: dict.fromkeys(stage_keys, 0) for s in ("x", "youtube", "web")}
     drop = stages["web"]
+    aliases = load_topic_aliases()
     for c in raw:
         w = True
         drop = stages.setdefault(c["source"], dict.fromkeys(stage_keys, 0))
@@ -866,7 +948,7 @@ def main():
             if w: drop["judged_false"] += 1
             continue
         if w: drop["ok"] += 1
-        c.update(category=j["category"], headline=j["headline"].strip(), summary=j["summary"].strip())
+        apply_judgement(c, j, aliases)
         cands.append(c); pub[c["url"]] = p
     log(f"OpenAI model used: {OPENAI['use'] or model} (fallback: {'yes' if OPENAI['use'] and OPENAI['use'] != model else 'no'})")
     web_drop = {k: v for k, v in stages["web"].items() if k != "fetched"}

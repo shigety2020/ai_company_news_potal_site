@@ -599,7 +599,7 @@ def normalize_topic_key(raw):
     """NFKC・小文字・記号をハイフンに・前後のハイフンを除く。空・汎用語は None（=重複扱いにしない）。"""
     if not isinstance(raw, str):
         return None
-    k = re.sub(r"[\W_]+", "-", unicodedata.normalize("NFKC", raw).lower().strip()).strip("-")[:TOPIC_KEY_MAX].strip("-")
+    k = re.sub(r"[\W_]+", "-", unicodedata.normalize("NFKC", raw).lower().strip()).strip("-ー")[:TOPIC_KEY_MAX].strip("-ー")
     return None if k in TOPIC_KEY_EMPTY else k
 
 
@@ -609,6 +609,8 @@ def load_topic_aliases(path=None):
         with open(path or TOPIC_ALIASES_PATH, encoding="utf8") as f:
             raw = json.load(f)
     except (OSError, ValueError):
+        return {}
+    if not isinstance(raw, dict):  # 一番上が配列などでも止めない
         return {}
     out = {}
     for canon, names in raw.items():

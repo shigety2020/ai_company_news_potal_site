@@ -824,6 +824,20 @@ def fixture_cands(date, n_filler=8):
 
 
 class TopicKey(unittest.TestCase):
+    def test_long_vowel_only_key_is_empty(self):
+        self.assertIsNone(C.normalize_topic_key("ー"))
+        self.assertIsNone(C.normalize_topic_key("ーー-"))
+        self.assertEqual(C.normalize_topic_key("ーOpenAI Dotsー"), "openai-dots")
+
+    def test_aliases_top_level_list_does_not_crash(self):
+        import tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf8") as f:
+            json.dump(["openai-dots"], f)
+        try:
+            self.assertEqual(C.load_topic_aliases(f.name), {})
+        finally:
+            os.unlink(f.name)
+
     """#19: 話題キーの正規化・別名・「最も具体的な1件」（通信なし）。"""
 
     def test_normalize(self):

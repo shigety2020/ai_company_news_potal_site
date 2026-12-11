@@ -141,6 +141,14 @@ img {
   overflow: hidden;
 }
 
+/* 360px 横スクロール修正: SP では「今日の特集」の枠を画面幅まで縮める（PC は変えない） */
+@media (max-width: 1023px) {
+  .featured > .photo,
+  .featured > .featured-body {
+    min-width: 0;
+  }
+}
+
 .kicker-row {
   display: flex;
   align-items: baseline;

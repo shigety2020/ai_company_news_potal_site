@@ -14,11 +14,14 @@ function isPositiveInteger(value: unknown): value is number {
   return typeof value === "number" && Number.isInteger(value) && value >= 1;
 }
 
+/** マンガの公開先。第5話から ai-studio.chapro.jp に移った。これ以外のホストは通さない。 */
+const ALLOWED_HOSTS = new Set(["chapro.jp", "ai-studio.chapro.jp"]);
+
 function isChaproHttpsUrl(value: unknown): value is string {
   if (typeof value !== "string") return false;
   try {
     const url = new URL(value);
-    return url.protocol === "https:" && url.hostname === "chapro.jp";
+    return url.protocol === "https:" && ALLOWED_HOSTS.has(url.hostname);
   } catch {
     return false;
   }
@@ -44,7 +47,7 @@ function loadMangaFeature(data: unknown): MangaFeatureConfig {
   }
   if (!isChaproHttpsUrl(workUrl)) {
     throw new Error(
-      "config/manga-feature.json: current.workUrl は chapro.jp の https URL である必要があります",
+      "config/manga-feature.json: current.workUrl は chapro.jp か ai-studio.chapro.jp の https URL である必要があります",
     );
   }
 

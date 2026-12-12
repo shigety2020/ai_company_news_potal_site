@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-13",
+  "featured": {
+    "time": "10:00",
+    "headline": "Allganize、AI World大阪で企業向け生成AIのデモを展示",
+    "summary": "Allganizeが12月16〜18日の「AI World 2026 冬 大阪」に出展。社内情報からの回答生成や、業務アプリ・AIエージェントの自動作成を展示する。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000114.000034106.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:24",
+      "headline": "対話を重ねてAI社員の仕事の質が向上",
+      "summary": "AI社員と何度も対話を重ねた結果、よい仕事をするようになった。",
+      "handle": "Lairejacc",
+      "category": "事例",
+      "url": "https://x.com/Lairejacc/status/2131862720865800537",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "22:26",
+      "headline": "MuseでAI社員6人によるココナラ販売の仕組みを実演",
+      "summary": "リサーチ、商品開発、営業、制作・納品、SNS集客、経理をAIに任せ、ココナラ案件の調査から商品企画、画像制作、出品文、集客、顧客対応まで実演した。",
+      "handle": "【Niko】AIマネタイズ仕組み化のプロ",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=MD1W98kyxbs",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/MD1W98kyxbs/hqdefault.jpg"
+    },
+    {
+      "time": "06:09",
+      "headline": "AI秘書が情報収集・下書き・週次集計を担い、人は承認",
+      "summary": "朝の情報収集、夜の下書き、週次の集計をAI秘書が行い、人間は承認する運用の実例を投稿した。",
+      "handle": "NZzlOCwQC5Giyxk",
+      "category": "事例",
+      "url": "https://x.com/NZzlOCwQC5Giyxk/status/2131858953982369967",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員7人が深夜に同時稼働、土曜の売上も公開",
+      "summary": "自作の無料Pythonツールで動かすAI社員7人が、土曜の深夜1時すぎに同時稼働。土曜の売上は動画の最後で公開しています。",
+      "handle": "goemon_real",
+      "category": "事例",
+      "url": "https://x.com/goemon_real/status/2131856650046951895",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2131852888570011648/pu/img/I4kR7gbhmyWnuHs6.jpg"
+    },
+    {
+      "time": "05:37",
+      "headline": "AI秘書で残業が減った業務、メール仕分けや朝の確認などを公開",
+      "summary": "残業削減につながった仕事として、メールの仕分け、台帳の転記・集計、朝のまとめと期限の先回り確認を挙げています。",
+      "handle": "ai_hisho_shiri",
+      "category": "事例",
+      "url": "https://x.com/ai_hisho_shiri/status/2131850883046756369",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2131850162549268480/img/HWVb7GBVDQsl3nnT.jpg"
+    },
+    {
+      "time": "05:29",
+      "headline": "ComposioがAIエージェント群による企業運営とセキュリティ対策を解説",
+      "summary": "ComposioのKaran Vaidyaが、AIエージェント群で企業を24時間365日運営する取り組みと、セキュリティ対策をまとめています。",
+      "handle": "k_koga555",
+      "category": "事例",
+      "url": "https://x.com/k_koga555/status/2131848986156036120",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:52",
+      "headline": "役職ごとにAI社員を配置し、担当範囲を明文化",
+      "summary": "役職ごとにAI社員を配置して担当範囲を定めている。最初の設計に最も時間をかけた。",
+      "handle": "yasu_president",
+      "category": "事例",
+      "url": "https://x.com/yasu_president/status/2131839642886660151",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "04:02",
+      "headline": "AI秘書に仕事を任せることへの不安に共感",
+      "summary": "AI秘書に仕事を任せることを、少し怖いと感じる気持ちに共感しています。",
+      "handle": "touri_sns1",
+      "category": "事例",
+      "url": "https://x.com/touri_sns1/status/2131827022909550857",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "03:34",
+      "headline": "AI社員で回せる仕事では採用しない方針",
+      "summary": "選考を早める一方、AI社員で回せる仕事のための採用は行わないとする投稿です。",
+      "handle": "ddd89414",
+      "category": "事例",
+      "url": "https://x.com/ddd89414/status/2131820049031659949",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "03:09",
+      "headline": "慌てたときにAI秘書が役立つ",
+      "summary": "投稿者は、慌てた場面でAI秘書が頼りになったと振り返っています。",
+      "handle": "kobutsu_buppan",
+      "category": "事例",
+      "url": "https://x.com/kobutsu_buppan/status/2131813601581429012",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:21",
+      "headline": "ゲーム制作の曖昧な症状を数値入り指示に変えるAI秘書スキル",
+      "summary": "ゲーム制作の概念39個と症状辞書30項目をスキル化し、「動きが硬い」「熱い・重い」といった曖昧な表現から、当てはまる概念を探して数値入りの指示に変換します。",
+      "handle": "rabbit_diy",
+      "category": "ツール",
+      "url": "https://x.com/rabbit_diy/status/2131862095243452471",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZXlP7hboAA3e3a.jpg"
+    },
+    {
+      "time": "00:28",
+      "headline": "Re-BIRTH、自社業務を回すAIエージェントシステムを解説",
+      "summary": "Re-BIRTHが自社業務で開発した「リバクロAIエージェントシステム」の構成や導入手順を解説。実稼働量をもとに、AI費用を約93％削減する試算も示しています。",
+      "handle": "松本大輔 / AIエージェントで1人経営",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=BuEu0Ebr4Cg",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/BuEu0Ebr4Cg/hqdefault.jpg"
+    },
+    {
+      "time": "10:00",
+      "headline": "イグニション・ポイントがM&A向けAIエージェント「BDD Agent」を提供開始",
+      "summary": "イグニション・ポイントが、M&Aを支援するAIエージェント「BDD Agent」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000189.000012744.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/12744/189/12744-189-8a7cbb397d2352347c64af5fc57f5617-1912x1077.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "Museの未知の課題を調査・学習する機能を紹介",
+      "summary": "Museが未知の課題に直面した際、解決方法や新しいスキルを調査し、作業手順をスキルとして蓄積する使い方を説明しています。",
+      "handle": "ai_march39",
+      "category": "ツール",
+      "url": "https://x.com/ai_march39/status/2131856620862980550",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "04:12",
+      "headline": "AI社員の導入を呼びかける投稿",
+      "summary": "AI社員を導入して、さらに地獄へ行こうと呼びかけています。",
+      "handle": "enban56",
+      "category": "ツール",
+      "url": "https://x.com/enban56/status/2131829673923662104",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "04:44",
+      "headline": "SEO担当AI社員を2時間で導入するブログ設計教材",
+      "summary": "AIを使ったSEOとブログデザインの教科書を公開し、SEO担当AI社員を2時間で導入する方法を掲げています。",
+      "handle": "copy38828",
+      "category": "作り方",
+      "url": "https://x.com/copy38828/status/2131837605583159615",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:07",
+      "headline": "Copilot Chatで毎朝報告する「AI部下」を作る方法",
+      "summary": "Copilot Chatに役割や判断基準、業務知識を設定し、Work IQで社内情報を参照させる手順を解説。スケジュール機能で毎朝の報告や夕方のフォロー案作成を自動化します。",
+      "handle": "AI時代の3分研修室",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=CPZgX1LX510",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/CPZgX1LX510/hqdefault.jpg"
+    },
+    {
+      "time": "05:12",
+      "headline": "ChatGPTでSNS投稿を自動化するWorldprofitのAIエージェント",
+      "summary": "Worldprofit Social Post SystemをChatGPT内で設定し、複数のSNSに販促投稿を行う手順を解説。アフィリエイト施策の投稿を効率化する方法を扱っています。",
+      "handle": "George Kosch",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=pDBsSQLJ51w",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/pDBsSQLJ51w/hqdefault.jpg"
+    },
+    {
+      "time": "04:07",
+      "headline": "AIエージェントの確認指示を残す・外す判断基準を解説",
+      "summary": "玩具的なサポートデスク用ベンチマークで確認指示が費用に与えた影響を比較し、指示や設定を見直す手順を解説。安全上必要な確認は削らないよう注意しています。",
+      "handle": "AIラボ解説室",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=JEOgdjRYyAo",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/JEOgdjRYyAo/hqdefault.jpg"
+    },
+    {
+      "time": "01:30",
+      "headline": "SNS運用を企画・制作・確認のAI社員5人に分担",
+      "summary": "企画、台本、画像、動画、チェックをAI社員5人に分け、担当ごとにルールを設定する方法を示す。チェック係は100点になるまで作り直させる。",
+      "handle": "Yn",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=ooS-icuCsd0",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/ooS-icuCsd0/hqdefault.jpg"
+    }
+  ]
+}

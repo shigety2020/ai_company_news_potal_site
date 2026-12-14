@@ -1401,5 +1401,123 @@ class XErrorReason(unittest.TestCase):
         self.assertNotIn("Bearer", buf.getvalue())
 
 
+NEC_FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "nec_1215.json")
+
+
+def nec_cands():
+    """12月15日のまとめ（main 75e737b）の21件を候補に戻す。番号は並びの順（0=特集）。"""
+    with open(NEC_FIXTURE, encoding="utf8") as f:
+        fx = json.load(f)["items"]
+    out = []
+    for e in fx:
+        h, m = map(int, e["time"].split(":"))
+        c = {k: e[k] for k in ("source", "handle", "category", "headline", "summary", "url")}
+        c.update(published=dt.datetime(2026, 12, 15, h, m, tzinfo=C.JST), thumbnail=None, topic_key=C.canonical_topic_key(e.get("topic_key")))
+        out.append(c)
+    return out
+
+
+class TopicKeyNormalize(unittest.TestCase):
+    """#19 追加2：キーの言い換え・複数形をそろえる／キー無しの項目を同じ話題に付ける。12月15日の NEC 5件を1件にする。"""
+    NEC = [3, 6, 7, 8, 10]
+
+    def test_tokens_normalized(self):
+        t = C.key_product_tokens
+        self.assertEqual(t("nec-ai-employees"), frozenset({"nec", "employee"}))
+        self.assertEqual(t("nec-ai-employee-center"), frozenset({"nec", "employee", "center"}))
+        self.assertEqual(t("nec-ai-workforce"), frozenset({"nec", "employee"}))
+        self.assertEqual(t("the-news-of-nec-staff"), frozenset({"nec", "employee"}))
+        self.assertEqual(t("openai-dashboards"), frozenset({"dashboard"}))
+        self.assertEqual(t("grok-bot-canvas"), frozenset({"grok", "bot", "canvas"}))  # as で終わる語は触らない
+
+    def test_nec_keys_merge_openai_keys_do_not(self):
+        cs = [{**cand("x", i), "topic_key": k} for i, k in enumerate(["nec-ai-employees", "nec-ai-employee-center", "nec-ai-workforce"])]
+        kept, dropped = C.dedup_topics(cs)
+        self.assertEqual((len(kept), len(dropped)), (1, 2))
+        self.assertEqual(len({c["topic_key"] for c in cs}), 1)
+        cs = [{**cand("x", i), "topic_key": k} for i, k in enumerate(["openai-chatgpt-computer-use", "openai-skydive"])]
+        kept, dropped = C.dedup_topics(cs)
+        self.assertEqual((len(kept), dropped), (2, []))
+
+    def test_same_company_only_is_not_merged(self):
+        # 会社名が同じなだけ・言い換えの語が1つだけでは、まとめない
+        for a, b in (("nec-ai-employees", "nec-quantum"), ("nec-ai-workforce", "nec-ai-security"), ("nec-employees", "ntt-employees")):
+            cs = [{**cand("x", 1), "topic_key": a}, {**cand("x", 2), "topic_key": b}]
+            kept, dropped = C.dedup_topics(cs)
+            self.assertEqual((len(kept), dropped), (2, []), (a, b))
+
+    def test_same_result_in_any_order(self):
+        keys = ["nec-ai-employees", "nec-ai-employee-center", "nec-ai-workforce", "openai-skydive"]
+        for order in (keys, list(reversed(keys)), [keys[2], keys[0], keys[3], keys[1]]):
+            cs = [{**cand("x", i), "topic_key": k} for i, k in enumerate(order)]
+            C.dedup_topics(cs)
+            self.assertEqual(len({c["topic_key"] for c in cs}), 2, order)
+
+    def test_text_tokens(self):
+        t = C.text_tokens
+        self.assertEqual(t("NECでAI社員が急増、人数を「体」と表現"), frozenset({"nec", "employee"}))
+        self.assertEqual(t("AI社員が17体から約200体に増加、IDと権限管理が課題に"), frozenset({"employee", "n17", "n200"}))
+        self.assertEqual(t("AI社員の拡大で、人間の役割は委任の設計へ"), frozenset({"employee"}))
+        self.assertEqual(t("売上が1,000社を超えた、3件の事例"), frozenset({"n1000"}))  # 1桁は数えない
+
+    def test_keyless_attach_rules(self):
+        base = {**cand("x", 1), "topic_key": "nec-ai-employees", "headline": "NECのAI社員だけの部署、約200体に拡大", "summary": "17体から約200体に増えた。"}
+        def run(headline):
+            k = {**cand("x", 2), "topic_key": None, "headline": headline}
+            C.dedup_topics([base, k])
+            return k["topic_key"]
+        self.assertEqual(run("NECでAI社員が急増"), "nec-ai-employees")
+        self.assertEqual(run("AI社員が17体から約200体に増加"), "nec-ai-employees")
+        self.assertIsNone(run("AI社員の拡大で、人間の役割が変わる"))  # 「AI社員」だけでは付けない
+        self.assertIsNone(run("NECが量子コンピューターを発表"))  # 会社名だけでは、まとまりの語に全部は含まれない
+        self.assertIsNone(run("AI社員が200体に"))  # 数字1つでは付けない
+        self.assertIsNone(run("AIだけの部署が17体から1000体規模へ"))  # 別の数字は付けない
+        self.assertIsNone(run("h2"))
+
+    def test_keyless_ambiguous_is_left_alone(self):
+        a = {**cand("x", 1), "topic_key": "nec-ai-employees", "headline": "NECのAI社員"}
+        b = {**cand("x", 2), "topic_key": "nec-ai-center", "headline": "NECのセンター", "summary": "AI社員 NEC"}
+        b["topic_key"] = "nec-center-dept"
+        k = {**cand("x", 3), "topic_key": None, "headline": "NEC AI社員のセンター"}
+        C.dedup_topics([a, b, k])
+        self.assertEqual(len({a["topic_key"], b["topic_key"]}), 2)
+        self.assertIsNone(k["topic_key"])  # 2つのまとまりに当てはまるときは決めない
+
+    def test_dec15_real_issue(self):
+        cs = nec_cands()
+        by_idx = dict(enumerate(cs))
+        self.assertEqual([i for i in self.NEC if cs[i]["topic_key"]], [7, 8, 10])  # 3 と 6 はキー無し
+        kept, dropped = C.dedup_topics(cs)
+        left = [i for i in self.NEC if by_idx[i] in kept]
+        self.assertEqual(len(left), 1, left)
+        self.assertEqual(sorted(i for i in self.NEC if by_idx[i] in dropped), sorted(set(self.NEC) - set(left)))
+        self.assertEqual(C.specificity_key(by_idx[left[0]]), max(C.specificity_key(by_idx[i]) for i in self.NEC))  # 最も具体的な1件が残る
+        self.assertEqual([i for i, c in enumerate(cs) if c in dropped and i not in self.NEC], [])  # 巻き込まれた項目はない
+        self.assertIn(by_idx[14], kept)  # OpenAI の2件は残る
+        self.assertIn(by_idx[15], kept)
+        self.assertIn(by_idx[1], kept)  # 17体から1000体の話は別の話
+        self.assertNotEqual(by_idx[14]["topic_key"], by_idx[15]["topic_key"])
+
+    def test_dec15_select_keeps_20_and_one_nec(self):
+        cs = nec_cands()
+        urls = {i: cs[i]["url"] for i in self.NEC}
+        n = len(cs)
+        for k in range(8):  # 除いた分を埋める、話題が別の候補
+            cs.append({**cand(["x", "web"][k % 2], 900 + k), "published": dt.datetime(2026, 12, 15, 0, 1 + k, tzinfo=C.JST), "topic_key": f"filler-{k}"})
+        cs.sort(key=lambda c: c["published"], reverse=True)
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        d = C.build_issue(dt.date(2026, 12, 15), f, items, False)
+        self.assertEqual(C.validate(d, set()), [])
+        self.assertEqual(len(d["items"]), 20)
+        shown = {d["featured"]["url"]} | {i["url"] for i in d["items"]}
+        self.assertEqual(len(shown & set(urls.values())), 1)
+        self.assertIn("Topic dedup: dropped 4", err.getvalue())
+        self.assertNotIn("topic_key", json.dumps(d, ensure_ascii=False))  # 公開データにキーは出さない
+
+
 if __name__ == "__main__":
     unittest.main()

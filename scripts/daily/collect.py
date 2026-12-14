@@ -145,6 +145,22 @@ def seen_urls(exclude_date=None):
 
 
 # ---------------- X ----------------
+def x_error_reason(e):
+    """X API のエラー本文から理由（title / type / detail / reason）だけを短く返す。トークンや本文全体は出さない。"""
+    try:
+        body = e.read().decode("utf8", "replace")
+    except Exception:
+        return ""
+    try:
+        d = json.loads(body)
+    except Exception:
+        return "reason=(本文がJSONでない)"
+    if isinstance(d.get("errors"), list) and d["errors"] and isinstance(d["errors"][0], dict):
+        d = {**d["errors"][0], **{k: v for k, v in d.items() if k != "errors"}}
+    parts = [f"{k}={str(d[k])[:150]}" for k in ("title", "type", "reason", "detail", "required_enrollment") if d.get(k)]
+    return " ".join(parts)[:400]
+
+
 def collect_x(token, since):
     out = []
     seen_ids = set()
@@ -156,7 +172,7 @@ def collect_x(token, since):
         try:
             d = json.loads(http(url, {"Authorization": f"Bearer {token}"}))
         except Exception as e:
-            log("X search failed:", q, e)
+            log("X search failed:", q, e, x_error_reason(e))
             if getattr(e, "code", None) in (401, 402, 403, 429):
                 raise
             continue

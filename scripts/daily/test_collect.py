@@ -887,6 +887,27 @@ class TopicKey(unittest.TestCase):
         kept, dropped = C.dedup_topics(cs)
         self.assertEqual((len(kept), dropped), (5, []))
 
+    def test_similar_keys_merge_claude_duet_case(self):
+        x = {**cand("x", 1), "topic_key": "claude-duet-general-availability", "headline": "正式版に、153か国とTeamプランに対応"}
+        y = {**cand("youtube", 2), "topic_key": "anthropic-claude-duet-email-agent", "headline": "メール確認"}
+        kept, dropped = C.dedup_topics([x, y])
+        self.assertEqual((len(kept), len(dropped)), (1, 1))
+        self.assertIs(kept[0], x)  # 数字が多い方
+
+    def test_same_publisher_different_story_is_not_merged(self):
+        # PO の追加 AC：同じ発表元でも別の話は、そろえない
+        for a, b in (("anthropic-claude-duet-ga", "anthropic-claude-code-pricing"), ("openai-dots", "openai-codex")):
+            cs = [{**cand("x", 1), "topic_key": a}, {**cand("youtube", 2), "topic_key": b}]
+            kept, dropped = C.dedup_topics(cs)
+            self.assertEqual((len(kept), dropped), (2, []), (a, b))
+            self.assertEqual([c["topic_key"] for c in cs], [a, b])
+
+    def test_similar_keys_do_not_overmerge(self):
+        keys = ["claude-code-security", "claude-code-pricing", "openai-dots", "openai-codex", "google-gemini-agent", "google-gemini-search", "muse"]
+        cs = [{**cand("x", i), "topic_key": k} for i, k in enumerate(keys)]
+        kept, dropped = C.dedup_topics(cs)
+        self.assertEqual(dropped, [])
+
     def test_same_input_same_result(self):
         cs = [{**cand("x", i), "topic_key": "same"} for i in range(5)]
         self.assertEqual(C.dedup_topics(cs)[0], C.dedup_topics(list(reversed(cs)))[0])
@@ -924,6 +945,23 @@ class TopicKey(unittest.TestCase):
         self.assertIn("Topic dedup: restored 1", err.getvalue())
         d = C.build_issue(dt.date(2026, 10, 20), f, items, False)
         self.assertEqual(C.validate(d, set()), [])
+
+    def test_short_day_with_similar_keys_restores_to_keep_20(self):
+        # PO の追加 AC（a）：近いキーをそろえて除いても、20件に足りない日は戻して号を止めない
+        cs = [cand("web", 0), cand("web", 1)] + [cand("x", i) for i in range(2, 11)] + [cand("youtube", i) for i in range(20, 30)]
+        for c in cs:
+            c["topic_key"] = None
+        cs[3]["topic_key"] = "claude-duet-general-availability"
+        cs[4]["topic_key"] = "anthropic-claude-duet-email-agent"
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        self.assertEqual(len(items), 20)
+        self.assertIn("Topic dedup: dropped 1", err.getvalue())
+        self.assertIn("Topic dedup: restored 1", err.getvalue())
+        self.assertIn("Topic keys:", err.getvalue())
 
     def test_select_without_topic_key_unchanged(self):
         cs = [cand("web", 0)] + [cand("x", i) for i in range(1, 15)] + [cand("youtube", i) for i in range(20, 30)]

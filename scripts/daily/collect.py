@@ -637,9 +637,39 @@ def specificity_key(c):
             c["published"], c["url"])
 
 
+# 話題キーの「近いキー」をそろえる（#19 追加）。モデルは候補を1件ずつ見るので、同じ製品でも出来事の語がずれる（claude-duet-ga / anthropic-claude-duet-email）。
+KEY_STOP_TOKENS = {"anthropic", "openai", "google", "microsoft", "meta", "amazon", "apple", "ai", "agent", "agents", "launch", "release", "released",
+                   "update", "ga", "general", "availability", "new", "feature", "features", "announcement", "global", "expansion", "rollout"}
+KEY_BROAD_PRODUCTS = {frozenset({"claude", "code"}), frozenset({"chatgpt"}), frozenset({"gemini"}), frozenset({"claude"}), frozenset({"gpt"})}  # 毎日別の話が出る大きな製品は、近いキーでまとめない
+
+
+def key_product_tokens(k):
+    return frozenset(t for t in (k or "").split("-") if t and t not in KEY_STOP_TOKENS)
+
+
+def unify_similar_keys(cands):
+    """2つのキーが、汎用語・発表元を除いて2語以上を共有していたら、同じ話題として短い方のキーにそろえる。
+    大きな製品（KEY_BROAD_PRODUCTS）だけが共有語のときはそろえない。キー無しは触らない。"""
+    keys = sorted({c["topic_key"] for c in cands if c.get("topic_key")}, key=lambda k: (len(k), k))
+    canon = {}
+    for i, k in enumerate(keys):
+        canon.setdefault(k, k)
+        tk = key_product_tokens(k)
+        for k2 in keys[:i]:
+            shared = tk & key_product_tokens(k2)
+            if len(shared) >= 2 and shared not in KEY_BROAD_PRODUCTS:
+                canon[k] = canon[k2]
+                break
+    for c in cands:
+        if c.get("topic_key"):
+            c["topic_key"] = canon[c["topic_key"]]
+    return cands
+
+
 def dedup_topics(cands):
     """話題キーごとに最も具体的な1件だけ残す（並びは元のまま）。topic_key が無い・空の候補は、必ず残す。
     戻り値: (残した候補, 除いた候補)"""
+    unify_similar_keys(cands)
     best = {}
     for c in cands:
         k = c.get("topic_key")
@@ -769,6 +799,7 @@ def to_item(c):
 def select(cands, no_x):
     """cands は判定済み（is_ai_employee=True）・新しい順。featured 1件 + items 20件を選ぶ。
     同じ話題（topic_key）は先に1件にそろえる。除いた分は、残りの候補から埋まる。それでも足りない日だけ、除いた候補を具体的な順に戻す（号は止めない）。"""
+    log("Topic keys:", [(c["source"], c["url"].rsplit("/", 1)[-1][:24], c.get("topic_key")) for c in cands])  # 調べやすいよう、判定を通った全候補のキーを出す
     cands, dropped = dedup_topics(cands)
     if dropped:
         log("Topic dedup: dropped", len(dropped), "keys", sorted({c["topic_key"] for c in dropped}))

@@ -1356,5 +1356,50 @@ class StopYoutube(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
 
+
+class XErrorReason(unittest.TestCase):
+    """2026-12-15 朝、X API が 403 を返したが理由がログに出なかった。理由だけを短く出す。"""
+
+    def _err(self, code, body):
+        return urllib.error.HTTPError("https://api.twitter.com/2/tweets/search/recent", code, "Forbidden", {}, io.BytesIO(body.encode("utf8")))
+
+    def test_problem_json(self):
+        e = self._err(403, json.dumps({"title": "Client Forbidden", "type": "https://api.twitter.com/2/problems/client-forbidden",
+                                       "reason": "client-not-enrolled", "detail": "This request must be made using an approved developer account.",
+                                       "client_id": "12345", "required_enrollment": "Appropriate Level of API Access"}))
+        r = C.x_error_reason(e)
+        self.assertIn("title=Client Forbidden", r)
+        self.assertIn("reason=client-not-enrolled", r)
+        self.assertIn("required_enrollment=", r)
+        self.assertNotIn("12345", r)  # client_id は公開ログに出さない
+
+    def test_errors_list(self):
+        e = self._err(403, json.dumps({"errors": [{"message": "x", "title": "Forbidden", "detail": "Suspended"}]}))
+        r = C.x_error_reason(e)
+        self.assertIn("title=Forbidden", r)
+        self.assertIn("detail=Suspended", r)
+
+    def test_not_json_and_no_body(self):
+        self.assertEqual(C.x_error_reason(self._err(403, "<html>")), "reason=(本文がJSONでない)")
+        self.assertEqual(C.x_error_reason(Exception("boom")), "")
+
+    def test_json_but_not_object(self):
+        for body in ("[1, 2]", '"text"', "42", "null"):
+            self.assertEqual(C.x_error_reason(self._err(500, body)), "reason=(本文がJSONでない)", body)
+
+    def test_logged_and_still_raises(self):
+        buf = io.StringIO(); old_http, old_out = C.http, sys.stderr
+        def boom(url, headers=None, **k):
+            raise self._err(403, json.dumps({"title": "Forbidden", "detail": "app suspended"}))
+        C.http = boom; sys.stderr = buf
+        try:
+            with self.assertRaises(urllib.error.HTTPError):
+                C.collect_x("t", dt.datetime.now(dt.timezone.utc))
+        finally:
+            C.http, sys.stderr = old_http, old_out
+        self.assertIn("detail=app suspended", buf.getvalue())
+        self.assertNotIn("Bearer", buf.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

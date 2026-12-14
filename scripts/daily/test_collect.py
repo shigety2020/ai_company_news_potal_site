@@ -1356,9 +1356,6 @@ class StopYoutube(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 
 class XErrorReason(unittest.TestCase):
     """2026-12-15 朝、X API が 403 を返したが理由がログに出なかった。理由だけを短く出す。"""
@@ -1386,6 +1383,10 @@ class XErrorReason(unittest.TestCase):
         self.assertEqual(C.x_error_reason(self._err(403, "<html>")), "reason=(本文がJSONでない)")
         self.assertEqual(C.x_error_reason(Exception("boom")), "")
 
+    def test_json_but_not_object(self):
+        for body in ("[1, 2]", '"text"', "42", "null"):
+            self.assertEqual(C.x_error_reason(self._err(500, body)), "reason=(本文がJSONでない)", body)
+
     def test_logged_and_still_raises(self):
         buf = io.StringIO(); old_http, old_out = C.http, sys.stderr
         def boom(url, headers=None, **k):
@@ -1398,3 +1399,7 @@ class XErrorReason(unittest.TestCase):
             C.http, sys.stderr = old_http, old_out
         self.assertIn("detail=app suspended", buf.getvalue())
         self.assertNotIn("Bearer", buf.getvalue())
+
+
+if __name__ == "__main__":
+    unittest.main()

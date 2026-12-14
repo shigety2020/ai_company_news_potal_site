@@ -155,10 +155,15 @@ def x_error_reason(e):
         d = json.loads(body)
     except Exception:
         return "reason=(本文がJSONでない)"
-    if isinstance(d.get("errors"), list) and d["errors"] and isinstance(d["errors"][0], dict):
-        d = {**d["errors"][0], **{k: v for k, v in d.items() if k != "errors"}}
-    parts = [f"{k}={str(d[k])[:150]}" for k in ("title", "type", "reason", "detail", "required_enrollment") if d.get(k)]
-    return " ".join(parts)[:400]
+    if not isinstance(d, dict):  # 配列・文字列・数値・null でも落とさない（落ちると X の収集が止まる）
+        return "reason=(本文がJSONでない)"
+    try:
+        if isinstance(d.get("errors"), list) and d["errors"] and isinstance(d["errors"][0], dict):
+            d = {**d["errors"][0], **{k: v for k, v in d.items() if k != "errors"}}
+        parts = [f"{k}={str(d[k])[:150]}" for k in ("title", "type", "reason", "detail", "required_enrollment") if d.get(k)]
+        return " ".join(parts)[:400]
+    except Exception:
+        return ""
 
 
 def collect_x(token, since):

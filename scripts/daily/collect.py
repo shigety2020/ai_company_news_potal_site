@@ -648,18 +648,26 @@ def key_product_tokens(k):
 
 
 def unify_similar_keys(cands):
-    """2つのキーが、汎用語・発表元を除いて2語以上を共有していたら、同じ話題として短い方のキーにそろえる。
-    大きな製品（KEY_BROAD_PRODUCTS）だけが共有語のときはそろえない。キー無しは触らない。"""
+    """会社名・汎用語を除いた「中心の語」で近いキーをそろえる（#19 追加の直し、ナオのレビュー反映）。
+    同じ話題とみなすのは、片方の中心の語がもう片方に全部含まれ（部分集合）、小さい方が2語以上のときだけ。
+    両側に違う語があるとき（grok-bot-canva と grok-bot-voice、gemini-3-pro と gemini-3-flash）はそろえない。
+    つなぎ合わせはしない：各キーは、まとまりの代表（いちばん短いキー）とだけ比べる。
+    小さい方が大きな製品（KEY_BROAD_PRODUCTS）だけのときは、そろえない。キー無しは触らない。
+    キーは短い順・同じ長さなら辞書順に処理するので、候補の並びが変わっても結果は同じ。"""
     keys = sorted({c["topic_key"] for c in cands if c.get("topic_key")}, key=lambda k: (len(k), k))
+    reps = []  # まとまりの代表（短い順に増える）
     canon = {}
-    for i, k in enumerate(keys):
-        canon.setdefault(k, k)
+    for k in keys:
         tk = key_product_tokens(k)
-        for k2 in keys[:i]:
-            shared = tk & key_product_tokens(k2)
-            if len(shared) >= 2 and shared not in KEY_BROAD_PRODUCTS:
-                canon[k] = canon[k2]
+        canon[k] = k
+        for rep in reps:
+            rt = key_product_tokens(rep)
+            small = tk if len(tk) <= len(rt) else rt
+            if len(small) >= 2 and (tk <= rt or rt <= tk) and small not in KEY_BROAD_PRODUCTS:
+                canon[k] = rep
                 break
+        if canon[k] == k:
+            reps.append(k)
     for c in cands:
         if c.get("topic_key"):
             c["topic_key"] = canon[c["topic_key"]]

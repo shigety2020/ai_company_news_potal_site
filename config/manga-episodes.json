@@ -1,0 +1,32 @@
+{
+  "episodes": [
+    {
+      "episode": 5,
+      "title": "朝会とボードで回す",
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/o1nwauyshjan",
+      "summary": "役割を決めたのに、チームとして回っていない——ひとり社長の次の悩みを描いた第5話。朝会・ボード3列・金曜のふりかえりで、1週間の仕事をチームで回す仕組みと、そのまま使える指示文を紹介します。",
+      "image": "/manga/ep05.webp",
+      "imageAlt": "ビジネスマンガ『AI社員、入社しました』第5話「朝会とボードで回す」の紹介画像"
+    },
+    {
+      "episode": 4,
+      "title": "社長の仕事は判断すること",
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/10amm6madg87"
+    },
+    {
+      "episode": 3,
+      "title": "ひとり社長には、『仕事』が多すぎる",
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/5wdlvza23g6t"
+    },
+    {
+      "episode": 2,
+      "title": "社長の記憶は「仕組み」でフォロー",
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/razy6lvutsgn"
+    },
+    {
+      "episode": 1,
+      "title": "AIは「道具」じゃなく「社員」",
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/tpu19tm4s6mb"
+    }
+  ]
+}

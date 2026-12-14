@@ -11,7 +11,7 @@
   OPENAI_API_KEY   OpenAI API キー（判定・見出し・要約に使う。必須）
   OPENAI_MODEL     既定 gpt-4o-mini（推論モデル gpt-5/6・o 系は temperature なし・reasoning_effort=none で送る）
   OPENAI_FALLBACK_MODEL  4xx のときの予備モデル。既定 gpt-4o-mini
-  YOUTUBE_API_KEY  YouTube Data API v3 のキー（無ければ今までどおり検索ページを読む。ログに「YOUTUBE_API_KEY なし」）
+  YOUTUBE_API_KEY  不要（2026-12-15 から YouTube は一切取得しない。YOUTUBE_ENABLED = False。キーがあっても使わない）
 """
 import argparse, datetime as dt, glob, html, json, math, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
 from collections import Counter
@@ -22,14 +22,26 @@ JST = dt.timezone(dt.timedelta(hours=9))
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36"
 CATS = ["事例", "ツール", "作り方"]
 SRCS = ["x", "youtube", "web"]
-TARGET = {"x": 9, "youtube": 6, "web": 5}
+# 2026-12-15 シゲッティの指示（Google から外部アクセス規約違反の警告）: YouTube への通信を一切やめる。
+# False の間は、YouTube の API・検索ページ・youtubei・watch ページ・フィード・公開日の取り直し・サムネ取得をどれも呼ばない。
+# 再開するときは True に戻すだけ（コードは残してある）。ただし再開は API のキーを作り直し、規約を確かめてから。
+YOUTUBE_ENABLED = False
+YOUTUBE_STOPPED_LOG = "YouTube: 停止中（取得しない）"
+YOUTUBE_HOST_SUFFIXES = ("youtube.com", "youtu.be", "ytimg.com", "googlevideo.com", "googleapis.com")
+TARGET_WITH_YOUTUBE = {"x": 9, "youtube": 6, "web": 5}
+TARGET_WITHOUT_YOUTUBE = {"x": 13, "youtube": 0, "web": 7}  # YouTube の6件ぶんを X と Web に振り直す（足りない出どころは select が残りで埋める）
+TARGET = TARGET_WITH_YOUTUBE if YOUTUBE_ENABLED else TARGET_WITHOUT_YOUTUBE
 TOTAL = 20
 WINDOW_DAYS = 90  # 公開3か月以内
-X_QUERIES = [  # 1回の収集で3回まで・max_results<=20・次ページなし
+X_QUERIES = [  # 1回の収集で X_QUERY_LIMIT 回まで・max_results<=20・次ページなし
     '"AI社員" -is:retweet lang:ja',
     '("AIエージェント" OR "デジタル社員") 業務 -is:retweet lang:ja',
     '"AI秘書" -is:retweet lang:ja',
+    # 2026-12-15 追加: YouTube を止めて X だけが頼りになったので、検索の幅を 3 -> 5 に広げる（1回あたりの読み取りは最大 60 -> 100 件）
+    '"AIエージェント" (導入 OR 活用 OR 事例) -is:retweet lang:ja',
+    '("AI従業員" OR "AIスタッフ" OR "AI部下") -is:retweet lang:ja',
 ]
+X_QUERY_LIMIT = 5
 # YouTube 検索語: 基本語は毎回使う。日替わり語は号の日付（JST）から決め、同じ日付なら同じ結果。
 # 検索回数はこれまで 3。上限は +1 の 4。
 YT_BASE_QUERIES = ["AI社員", "AIエージェント 業務"]
@@ -61,7 +73,26 @@ def yt_queries_for_date(date):
     return (list(YT_BASE_QUERIES) + rotating)[:YT_QUERY_LIMIT]
 
 WEB_QUERIES = ["AI社員 導入", "AIエージェント 導入 事例", "AIエージェント 業務効率化", "デジタル社員 導入"]
-WEB_STATS = {"fetched": 0, "og_failed": 0}  # 段ごとの件数ログ用
+WEB_STATS = {"fetched": 0}  # 段ごとの件数ログ用
+
+
+def is_prtimes_url(url):
+    """URL のホストが prtimes.jp（サブドメインも含む）なら True。"""
+    try:
+        host = (urllib.parse.urlsplit(url or "").hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    return host == "prtimes.jp" or host.endswith(".prtimes.jp")
+
+
+def drop_prtimes(raw):
+    """どの出どころでも、候補自身の url が prtimes.jp なら外す（シゲッティの指示: PR TIMES からの記事取得をやめる）。
+    X の投稿や YouTube の動画の本文が PR TIMES に触れていても、url が x.com / youtube.com なら残す。"""
+    keep = [c for c in raw if not is_prtimes_url(c.get("url"))]
+    log("Excluded PR TIMES:", len(raw) - len(keep))
+    return keep
+
+
 ITEM_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source", "thumbnail"]
 FEATURED_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source"]
 
@@ -74,7 +105,18 @@ def fallback_thumb(url):
     return f"/thumb-fallback/{sum(ord(c) for c in url) % 6}.jpg"
 
 
+def is_youtube_host(url):
+    """URL のホストが YouTube / Google の API・画像などなら True（サブドメインも含む）。"""
+    try:
+        host = (urllib.parse.urlsplit(url or "").hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    return any(host == s or host.endswith("." + s) for s in YOUTUBE_HOST_SUFFIXES)
+
+
 def http(url, headers=None, data=None, timeout=30):
+    if not YOUTUBE_ENABLED and is_youtube_host(url):  # 最後の砦: どこから呼ばれても YouTube / googleapis には出ていかない
+        raise RuntimeError("YouTube への通信は停止中です: " + url)
     h = {"User-Agent": UA, "Accept-Language": "ja-JP,ja;q=0.9"}
     if "youtube.com" in url:
         h["Cookie"] = "SOCS=CAI; CONSENT=YES+cb"  # 同意画面（EU/データセンター向け）を飛ばす
@@ -105,7 +147,8 @@ def seen_urls(exclude_date=None):
 # ---------------- X ----------------
 def collect_x(token, since):
     out = []
-    for q in X_QUERIES[:3]:
+    seen_ids = set()
+    for q in X_QUERIES[:X_QUERY_LIMIT]:
         p = {"query": q, "max_results": "20", "start_time": since.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
              "tweet.fields": "created_at,author_id,attachments,public_metrics", "expansions": "author_id,attachments.media_keys",
              "user.fields": "username,name", "media.fields": "url,preview_image_url,type"}
@@ -120,6 +163,9 @@ def collect_x(token, since):
         users = {u["id"]: u for u in d.get("includes", {}).get("users", [])}
         media = {m["media_key"]: m for m in d.get("includes", {}).get("media", [])}
         for t in d.get("data", []):  # next_token は使わない
+            if t["id"] in seen_ids:  # 検索語が増えたので、別の検索で同じ投稿が出たら1件にする
+                continue
+            seen_ids.add(t["id"])
             u = users.get(t["author_id"], {})
             name = u.get("username", "")
             thumb = None
@@ -282,7 +328,10 @@ def yt_refetch_published(vid, channel_id=None, timeout=YT_REFETCH_TIMEOUT, refre
 
 
 def refill_youtube_dates(cands, timeout=YT_REFETCH_TIMEOUT, seen=None):
-    """published が空の YouTube 候補だけ、公開日を1回取り直す。seen の URL は対象外。新しさの絞り込みは変えない。"""
+    """published が空の YouTube 候補だけ、公開日を1回取り直す。seen の URL は対象外。新しさの絞り込みは変えない。
+    YOUTUBE_ENABLED が False の間は何もしない（通信しない）。"""
+    if not YOUTUBE_ENABLED:
+        return 0
     recovered = 0
     still_missing = 0
     refreshed_feeds = set()
@@ -412,7 +461,13 @@ def collect_youtube_api(queries, key, today, limit=YT_API_RUN_LIMIT):
 
 
 def collect_youtube(date=None, key=None):
-    """キーがあれば API、無いか API が失敗したら今までの検索ページ読み（理由をログに出す）。"""
+    """キーがあれば API、無いか API が失敗したら今までの検索ページ読み（理由をログに出す）。
+    YOUTUBE_ENABLED が False の間は、キーの有無にかかわらず何もせず空を返す（通信しない・エラーも警告も出さない）。"""
+    if not YOUTUBE_ENABLED:
+        YT_STATS.clear()
+        YT_STATS.update(mode="stopped", reason="YOUTUBE_ENABLED=False")
+        log(YOUTUBE_STOPPED_LOG)
+        return []
     today = date if date is not None else dt.datetime.now(JST).date()
     queries = yt_queries_for_date(today)
     log("YT queries:", *queries)
@@ -492,47 +547,10 @@ def collect_youtube_scrape(queries):
     return out
 
 
-# ---------------- Web（PR TIMES の検索ページ + note の検索） ----------------
-def og(url):
-    try:
-        h = http(url)
-    except Exception as e:
-        WEB_STATS["og_failed"] += 1
-        log("og failed:", url, e)
-        return None, None, "", None
-    def meta(p):
-        m = re.search(r'<meta[^>]+(?:property|name)=["\']' + p + r'["\'][^>]*content=["\']([^"\']*)', h) or \
-            re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']' + p + '["\']', h)
-        return html.unescape(m.group(1)) if m else None
-    pub = None
-    m = re.search(r'"datePublished":"([^"]+)"', h)
-    if m:
-        try:
-            pub = dt.datetime.fromisoformat(m.group(1).replace(" ", "T"))
-            pub = pub if pub.tzinfo else pub.replace(tzinfo=JST)  # PR TIMES は JST
-        except ValueError:
-            pub = None
-    return meta("og:title"), meta("og:image"), meta("og:description") or meta("description") or "", pub
-
-
+# ---------------- Web（note の検索だけ。PR TIMES の検索ページは 2026-12-14 シゲッティの指示でやめた） ----------------
 def collect_web():
     out, seen = [], set()
     for q in WEB_QUERIES:
-        try:
-            h = http("https://prtimes.jp/main/action.php?" + urllib.parse.urlencode({"run": "html", "page": "searchkey", "search_word": q}))
-        except Exception as e:
-            log("PR TIMES search failed:", q, e)
-            h = ""
-        for path in list(dict.fromkeys(re.findall(r'/main/html/rd/p/\d+\.\d+\.html', h)))[:20]:
-            url = "https://prtimes.jp" + path
-            if url in seen:
-                continue
-            seen.add(url)
-            title, img, desc, pub = og(url)
-            if not title:
-                continue
-            out.append({"source": "web", "url": url, "handle": "PR TIMES", "published": pub, "title": title,
-                        "text": desc[:800], "thumbnail": img})
         try:
             d = json.loads(http("https://note.com/api/v3/searches?" + urllib.parse.urlencode({"context": "note", "q": q, "size": 10, "sort": "new"})))
             notes = d["data"]["notes"]["contents"]
@@ -549,7 +567,7 @@ def collect_web():
                         "published": dt.datetime.fromisoformat(n["publish_at"]), "title": n.get("name", ""),
                         "text": (n.get("description") or n.get("body") or "")[:800], "thumbnail": n.get("eyecatch")})
     WEB_STATS["fetched"] = len(out)
-    log("Web fetched:", len(out), "PR TIMES:", sum(1 for c in out if c["handle"] == "PR TIMES"), "og failed:", WEB_STATS["og_failed"])
+    log("Web fetched:", len(out))
     return out
 
 
@@ -934,7 +952,8 @@ def main():
         sys.exit(1 if bad else 0)
 
     today = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(JST).date()
-    log("YouTube mode:", "api (YOUTUBE_API_KEY あり)" if os.environ.get("YOUTUBE_API_KEY") else "YOUTUBE_API_KEY なし -> 旧経路")
+    if YOUTUBE_ENABLED:
+        log("YouTube mode:", "api (YOUTUBE_API_KEY あり)" if os.environ.get("YOUTUBE_API_KEY") else "YOUTUBE_API_KEY なし -> 旧経路")
     out = os.path.join(DATA, f"{today}.json")
     if os.path.exists(out):
         log("already exists:", out); return
@@ -957,6 +976,7 @@ def main():
     else:
         no_x = True
     raw += collect_youtube(today) + collect_web()
+    raw = drop_prtimes(raw)  # url が prtimes.jp の候補は、判定の前に外す
     refill_youtube_dates(raw, seen=seen)  # 公開日の取り直しは seen を外したあとに1回。絞り込みの順は変えない
     cut = today - dt.timedelta(days=WINDOW_DAYS)
     cands, pub = [], {}
@@ -991,8 +1011,10 @@ def main():
         cands.append(c); pub[c["url"]] = p
     log(f"OpenAI model used: {OPENAI['use'] or model} (fallback: {'yes' if OPENAI['use'] and OPENAI['use'] != model else 'no'})")
     web_drop = {k: v for k, v in stages["web"].items() if k != "fetched"}
-    log("Web stages:", "fetched", WEB_STATS["fetched"], "og_failed", WEB_STATS["og_failed"], *[f"{k} {v}" for k, v in web_drop.items()])
+    log("Web stages:", "fetched", WEB_STATS["fetched"], *[f"{k} {v}" for k, v in web_drop.items()])
     for src, st in stages.items():
+        if src == "youtube" and not YOUTUBE_ENABLED:
+            continue
         log(f"Stages {src}:", st)
     cands.sort(key=lambda c: c["published"], reverse=True)
     featured, items = select(cands, no_x)
@@ -1001,6 +1023,8 @@ def main():
     log("Picked by source:", dict(Counter(i["source"] for i in items)), "by category:", dict(Counter(i["category"] for i in items)))
     picked_n = Counter(i["source"] for i in items)
     for src in ("x", "youtube", "web"):
+        if src == "youtube" and not YOUTUBE_ENABLED:
+            continue  # 止めている出どころは「0件」の警告にしない
         if picked_n[src] == 0:
             st = stages.get(src, {})
             yt = f" youtube={YT_STATS}" if src == "youtube" else ""

@@ -11,7 +11,23 @@ def cand(src, n, handle=None, cat="事例", thumb=None):
             "published": dt.datetime(2026, 10, 20, 8, n % 60, tzinfo=C.JST), "thumbnail": thumb}
 
 
-class T(unittest.TestCase):
+class LegacyYoutube:
+    """YouTube の中身（API・検索ページ・公開日の取り直し）を確かめる従来のテスト用。スイッチを一時的に True にする（通信はモック）。
+    本番は YOUTUBE_ENABLED = False。止まっていることは StopYoutube で確かめる。"""
+
+    def enable_legacy_youtube(self):
+        self._legacy = (C.YOUTUBE_ENABLED, C.TARGET)
+        C.YOUTUBE_ENABLED, C.TARGET = True, C.TARGET_WITH_YOUTUBE
+
+    def restore_legacy_youtube(self):
+        C.YOUTUBE_ENABLED, C.TARGET = self._legacy
+
+
+class T(LegacyYoutube, unittest.TestCase):
+    def setUp(self):
+        self.enable_legacy_youtube()  # 過去の号に YouTube が入っていても validate が通ること、YouTube ありの選び方が変わっていないことの確認用
+        self.addCleanup(self.restore_legacy_youtube)
+
     def test_existing_data_valid(self):
         files = sorted(glob.glob(os.path.join(C.DATA, "2*.json")))
         for f in files:
@@ -81,16 +97,114 @@ class T(unittest.TestCase):
         f, items = C.select([cand("web", 0)], no_x=True)
         self.assertEqual(f["source"], "web")
 
-    def test_web_queries_and_limit(self):
+    def test_web_queries_and_no_prtimes_search(self):
         src = open(C.__file__, encoding="utf8").read()
-        self.assertIn("h)))[:20]", src)
+        self.assertNotIn("prtimes.jp/main/action.php", src)  # PR TIMES の検索ページは読まない
+        self.assertIn("note.com/api/v3/searches", src)  # note の検索は残す
         self.assertTrue(all("導入" in q or "業務" in q for q in C.WEB_QUERIES))
 
 
-class RefetchPublishDate(unittest.TestCase):
+class StopPrtimes(unittest.TestCase):
+    """シゲッティの指示（2026-12-14）: PR TIMES からの記事取得をやめる（通信なし）。"""
+
+    def note_json(self, key):
+        return json.dumps({"data": {"notes": {"contents": [
+            {"key": key, "name": "note の記事", "publish_at": "2026-12-13T10:00:00+09:00",
+             "user": {"urlname": "writer", "nickname": "書き手"}}]}}})
+
+    def test_collect_web_reads_note_only(self):
+        urls = []
+        orig = C.http
+
+        def fake_http(url, headers=None, data=None, timeout=30):
+            urls.append(url)
+            if "note.com" in url:
+                return self.note_json("n" + str(len(urls)))
+            raise AssertionError("note 以外を読みに行った: " + url)
+        C.http = fake_http
+        try:
+            out = C.collect_web()
+        finally:
+            C.http = orig
+        self.assertTrue(urls)
+        self.assertTrue(all("note.com/api/v3/searches" in u for u in urls))
+        self.assertEqual(len(out), len(C.WEB_QUERIES))
+        self.assertTrue(all(c["url"].startswith("https://note.com/") for c in out))
+
+    def test_is_prtimes_url(self):
+        for u in ("https://prtimes.jp/main/html/rd/p/000000001.000000001.html", "http://www.prtimes.jp/x",
+                  "https://PRTIMES.JP/x", "https://prtimes.jp./x"):
+            self.assertTrue(C.is_prtimes_url(u), u)
+        for u in ("https://x.com/a/status/1", "https://note.com/a/n/1", "https://example.com/?u=https://prtimes.jp/x",
+                  "https://notprtimes.jp/x", "https://prtimes.jp.example.com/x", "", None):
+            self.assertFalse(C.is_prtimes_url(u), u)
+
+    def test_drop_prtimes_excludes_by_own_url_and_logs(self):
+        pr = {"source": "web", "url": "https://prtimes.jp/main/html/rd/p/000000001.000000001.html", "handle": "PR TIMES"}
+        sub = {"source": "web", "url": "https://www.prtimes.jp/main/html/rd/p/2.2.html", "handle": "PR TIMES"}
+        x = {"source": "x", "url": "https://x.com/a/status/1", "handle": "a", "text": "https://prtimes.jp/main/html/rd/p/3.3.html"}
+        note = {"source": "web", "url": "https://note.com/a/n/1", "handle": "a"}
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            keep = C.drop_prtimes([pr, x, sub, note])
+        finally:
+            sys.stderr = old
+        self.assertEqual(keep, [x, note])  # 本文が PR TIMES に触れている X の投稿は残す
+        self.assertIn("Excluded PR TIMES: 2", err.getvalue())
+
+    def test_main_does_not_classify_prtimes_items(self):
+        """main の流れで、url が prtimes.jp の候補は判定（classify）に渡らない。"""
+        pub = dt.datetime(2098, 12, 31, 10, 0, tzinfo=C.JST)
+        pr = {"source": "web", "url": "https://prtimes.jp/main/html/rd/p/000000009.000000009.html", "handle": "PR TIMES",
+              "published": pub, "title": "t", "text": "x", "thumbnail": None}
+        note = {"source": "web", "url": "https://note.com/a/n/keep", "handle": "a",
+                "published": pub, "title": "t", "text": "x", "thumbnail": None}
+        saved = {n: getattr(C, n) for n in ("collect_x", "collect_youtube", "collect_web", "refill_youtube_dates", "classify")}
+        seen_urls_in_classify = []
+
+        def fake_classify(c, key, model):
+            seen_urls_in_classify.append(c["url"])
+            return {"is_ai_employee": False}
+        C.collect_x = lambda *a, **k: []
+        C.collect_youtube = lambda *a, **k: []
+        C.collect_web = lambda *a, **k: [pr, note]
+        C.refill_youtube_dates = lambda *a, **k: None
+        C.classify = fake_classify
+        env = {k: os.environ.get(k) for k in ("OPENAI_API_KEY", "X_BEARER_TOKEN", "YOUTUBE_API_KEY")}
+        os.environ["OPENAI_API_KEY"] = "k"; os.environ.pop("X_BEARER_TOKEN", None); os.environ.pop("YOUTUBE_API_KEY", None)
+        argv, sys.argv = sys.argv, ["collect.py", "--date", "2099-01-02", "--dry-run"]
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        code = None
+        try:
+            try:
+                C.main()
+            except SystemExit as e:
+                code = e.code
+        finally:
+            sys.stderr, sys.argv = old, argv
+            for n, f in saved.items(): setattr(C, n, f)
+            for k, v in env.items():
+                if v is None: os.environ.pop(k, None)
+                else: os.environ[k] = v
+        self.assertEqual(seen_urls_in_classify, [note["url"]])
+        self.assertIn("Excluded PR TIMES: 1", err.getvalue())
+
+    def test_select_fills_20_without_web(self):
+        """Web が0件でも、X と YouTube で 20 件を埋める（Web の最低件数は前提にしていない）。"""
+        cs = [cand("x", i) for i in range(1, 15)] + [cand("youtube", i) for i in range(20, 32)]
+        f, items = C.select(cs, no_x=False)
+        d = C.build_issue(dt.date(2026, 12, 15), f, items, False)
+        self.assertEqual(C.validate(d, set()), [])
+        self.assertEqual(len(items), 20)
+        self.assertEqual(sum(1 for i in items if i["source"] == "web"), 0)
+
+
+class RefetchPublishDate(LegacyYoutube, unittest.TestCase):
     """公開日なしの YouTube を、絞り込む前にもう一度取り直す（通信なし）。"""
 
     def setUp(self):
+        self.enable_legacy_youtube()
+        self.addCleanup(self.restore_legacy_youtube)
         C._FEEDS.clear()
         C._PLAYER_CALLS[0] = 0
 
@@ -444,10 +558,12 @@ class YtQueryRotation(unittest.TestCase):
         self.assertNotIn("for q in YT_QUERIES", src)
 
 
-class YtDataApi(unittest.TestCase):
+class YtDataApi(LegacyYoutube, unittest.TestCase):
     """YouTube Data API v3（search.list -> videos.list）。通信はモック。"""
 
     def setUp(self):
+        self.enable_legacy_youtube()
+        self.addCleanup(self.restore_legacy_youtube)
         self.orig_http, self.orig_scrape = C.http, C.collect_youtube_scrape
         self.calls, self.scraped = [], []
         self.err = io.StringIO()
@@ -817,6 +933,8 @@ def fixture_cands(date, n_filler=8):
         c.update(published=dt.datetime(d.year, d.month, d.day, h, m, tzinfo=C.JST), thumbnail=None,
                  topic_key=C.canonical_topic_key(e.get("topic_key")))
         out.append(c)
+    # select を直接呼ぶので、PR TIMES を外す処理（main の drop_prtimes）は通らない。
+    # 固定データは過去の号のまま残し、重複除去の確かめは今までどおりにする（PR TIMES を外すことは StopPrtimes で確かめる）。
     for n in range(n_filler):
         out.append({**cand(["x", "youtube", "web"][n % 3], 900 + n), "published": dt.datetime(d.year, d.month, d.day, 0, 1 + n, tzinfo=C.JST),
                     "topic_key": f"filler-{n}"})
@@ -996,8 +1114,13 @@ class TopicKey(unittest.TestCase):
         self.assertEqual(len(items), 20)
 
 
-class TopicDedupFixtures(unittest.TestCase):
-    """#19 AC: 11/29・12/3・12/5 の実際の号で、同じ話題が0件・件数は 特集1+20 のまま。"""
+class TopicDedupFixtures(LegacyYoutube, unittest.TestCase):
+    """#19 AC: 11/29・12/3・12/5 の実際の号で、同じ話題が0件・件数は 特集1+20 のまま。
+    固定データは YouTube を含む過去の号なので、YouTube ありの目安（TARGET_WITH_YOUTUBE）で確かめる。"""
+
+    def setUp(self):
+        self.enable_legacy_youtube()
+        self.addCleanup(self.restore_legacy_youtube)
 
     def check(self, date, dup_urls_groups):
         cs, fx = fixture_cands(date)
@@ -1048,6 +1171,189 @@ class TopicDedupFixtures(unittest.TestCase):
         fx = load_fixture("2026-12-05")
         pair = {e["url"] for e in fx if e["handle"] in ("mirupon_ai", "CraftAuto_Lab")}
         self.assertEqual(len(pair & set(urls)), 2)
+
+
+class FakeResp:
+    def __init__(self, body):
+        self.body = body.encode("utf8") if isinstance(body, str) else body
+
+    def read(self):
+        return self.body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class StopYoutube(unittest.TestCase):
+    """シゲッティの指示（2026-12-15）: YouTube への通信を一切やめる。urllib の一番下（urlopen）をモックして、
+    youtube / youtu.be / ytimg / googleapis に1回でも出たら失敗にする。実際の通信はしない。"""
+
+    ALLOWED_HOSTS = {"api.twitter.com", "note.com", "api.openai.com"}
+
+    def setUp(self):
+        self.hosts = []
+        self.orig_urlopen = C.urllib.request.urlopen
+        C.urllib.request.urlopen = self.fake_urlopen
+        self.x_rounds = []
+
+    def tearDown(self):
+        C.urllib.request.urlopen = self.orig_urlopen
+
+    # --- 偽の外部サービス ---
+    def fake_urlopen(self, req, timeout=None):
+        url = req.full_url if hasattr(req, "full_url") else req
+        host = urllib.parse.urlsplit(url).hostname
+        self.hosts.append(host)
+        if C.is_youtube_host(url):
+            self.fail("YouTube / Google に出ていった: " + url)
+        if host == "api.twitter.com":
+            return FakeResp(self.x_response(url))
+        if host == "note.com":  # GitHub Actions では note は 403（2026-12-11〜14 の実ログ）
+            raise urllib.error.HTTPError(url, 403, "Forbidden", {}, None)
+        if host == "api.openai.com":
+            body = json.loads(req.data.decode("utf8"))
+            user = json.loads(body["messages"][1]["content"])
+            n = int(user["url"].rsplit("/", 1)[-1])
+            key = "same-topic-dots" if n in (33, 32) else f"topic-{n}"  # 33 と 32（いちばん新しい2件）は同じ話題
+            j = {"is_ai_employee": True, "category": ["事例", "ツール", "作り方"][n % 3], "headline": f"見出し{n}",
+                 "summary": f"要約{n}です。", "topic_key": key}
+            return FakeResp(json.dumps({"choices": [{"message": {"content": json.dumps(j, ensure_ascii=False)}}]}))
+        self.fail("想定外のホスト: " + url)
+
+    def x_response(self, url):
+        q = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["query"][0]
+        i = C.X_QUERIES.index(q)
+        self.x_rounds.append(i)
+        ids = range(i * 6, i * 6 + 10)  # 検索ごとに10件。隣の検索と4件ずつ重なる -> 重複を除くと 5*6+4 = 34 件
+        return json.dumps({"data": [{"id": str(n), "author_id": f"u{n}", "text": f"AI社員の話 {n}",
+                                     "created_at": f"2098-12-31T01:{10 + n:02d}:00.000Z"} for n in ids],
+                           "includes": {"users": [{"id": f"u{n}", "username": f"user{n}"} for n in ids]}})
+
+    # --- main を最後まで流す ---
+    def run_main(self, youtube_key):
+        env = {k: os.environ.get(k) for k in ("OPENAI_API_KEY", "X_BEARER_TOKEN", "YOUTUBE_API_KEY")}
+        os.environ["OPENAI_API_KEY"] = "k"; os.environ["X_BEARER_TOKEN"] = "t"
+        if youtube_key is None:
+            os.environ.pop("YOUTUBE_API_KEY", None)
+        else:
+            os.environ["YOUTUBE_API_KEY"] = youtube_key
+        argv, sys.argv = sys.argv, ["collect.py", "--date", "2099-01-03", "--dry-run"]
+        err, out = io.StringIO(), io.StringIO()
+        old_err, old_out = sys.stderr, sys.stdout
+        sys.stderr, sys.stdout = err, out
+        code = None
+        try:
+            try:
+                C.main()
+            except SystemExit as e:
+                code = e.code
+        finally:
+            sys.stderr, sys.stdout, sys.argv = old_err, old_out, argv
+            for k, v in env.items():
+                if v is None: os.environ.pop(k, None)
+                else: os.environ[k] = v
+        return code, out.getvalue(), err.getvalue()
+
+    def test_switch_is_off_and_target_has_no_youtube(self):
+        self.assertFalse(C.YOUTUBE_ENABLED)
+        self.assertEqual(C.TARGET["youtube"], 0)
+        self.assertEqual(sum(C.TARGET.values()), C.TOTAL)
+
+    def test_main_flow_never_touches_youtube_and_gives_20_from_x_only(self):
+        for key in (None, "SECRETKEY"):  # キーが無くても、あっても（消し忘れても）同じ
+            with self.subTest(youtube_key=key):
+                self.hosts.clear()
+                code, out, err = self.run_main(key)
+                self.assertIsNone(code, err)  # エラー終了しない
+                self.assertTrue(set(self.hosts) <= self.ALLOWED_HOSTS, set(self.hosts))
+                self.assertIn(C.YOUTUBE_STOPPED_LOG, err)
+                for bad in ("YouTube API", "旧経路", "YouTube search", "YouTube player", "YouTube watch", "YouTube feed",
+                            "YouTube date refetch", "YouTube mode", "Zero source: youtube", "SECRETKEY"):
+                    self.assertNotIn(bad, err)
+                d = json.loads(out)
+                self.assertEqual(len(d["items"]), 20)
+                self.assertEqual({i["source"] for i in d["items"]}, {"x"})  # note は 403 でも X だけで 20 件
+                self.assertEqual(C.validate(d, set()), [])
+                self.assertNotIn("youtube.com", out)
+
+    def test_topic_dedup_still_runs_without_youtube(self):
+        code, out, err = self.run_main(None)
+        self.assertIsNone(code, err)
+        self.assertIn("Topic keys:", err)
+        self.assertIn("Topic dedup: dropped 1 keys ['same-topic-dots']", err)
+        d = json.loads(out)
+        urls = [d["featured"]["url"]] + [i["url"] for i in d["items"]]
+        # 同じ話題の 33 と 32 は、号に載るのは1件だけ
+        self.assertEqual(sum(1 for u in urls if u.rsplit("/", 1)[-1] in ("33", "32")), 1)
+
+    def test_x_queries_widened_and_deduped(self):
+        self.assertEqual(C.X_QUERY_LIMIT, 5)
+        self.assertGreaterEqual(len(C.X_QUERIES), C.X_QUERY_LIMIT)
+        self.assertEqual(len(set(C.X_QUERIES[:C.X_QUERY_LIMIT])), C.X_QUERY_LIMIT)
+        out = C.collect_x("t", dt.datetime(2098, 12, 28, tzinfo=C.JST))
+        self.assertEqual(sorted(set(self.x_rounds)), [0, 1, 2, 3, 4])
+        self.assertEqual(len(out), 34)
+        self.assertEqual(len({c["url"] for c in out}), 34)
+
+    def test_collect_youtube_returns_empty_without_any_call(self):
+        orig = C.http
+        C.http = lambda *a, **k: self.fail("http を呼ばない")
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            for key in (None, "K"):
+                self.assertEqual(C.collect_youtube(dt.date(2026, 12, 15), key=key), [])
+        finally:
+            C.http = orig
+            sys.stderr = old
+        self.assertIn(C.YOUTUBE_STOPPED_LOG, err.getvalue())
+        self.assertEqual(self.hosts, [])
+
+    def test_refill_youtube_dates_does_nothing(self):
+        orig = C.http
+        C.http = lambda *a, **k: self.fail("http を呼ばない")
+        try:
+            c = {"source": "youtube", "url": "https://www.youtube.com/watch?v=abcdefghijk", "published": None, "channel_id": "UC1"}
+            self.assertEqual(C.refill_youtube_dates([c]), 0)
+        finally:
+            C.http = orig
+        self.assertIsNone(c["published"])
+        self.assertEqual(self.hosts, [])
+
+    def test_http_blocks_youtube_hosts_before_any_network(self):
+        for u in ("https://www.youtube.com/results?search_query=a", "https://m.youtube.com/watch?v=a", "https://youtu.be/a",
+                  "https://i.ytimg.com/vi/a/hqdefault.jpg", "https://www.googleapis.com/youtube/v3/search?q=a",
+                  "https://www.youtube.com/youtubei/v1/player", "https://www.youtube.com/feeds/videos.xml?channel_id=UC1",
+                  "https://YOUTUBE.COM./x"):
+            with self.assertRaises(RuntimeError, msg=u):
+                C.http(u)
+        self.assertEqual(self.hosts, [])  # urlopen まで行っていない
+        for u in ("https://note.com/a", "https://api.twitter.com/2/x", "https://notyoutube.com/", "https://example.com/?u=https://youtube.com/"):
+            self.assertFalse(C.is_youtube_host(u), u)
+
+    def test_select_fills_20_from_x_and_note_only_and_validate_does_not_need_youtube(self):
+        for n_web in (0, 3, 12):
+            cs = [cand("x", i) for i in range(1, 22)] + [cand("web", i) for i in range(40, 40 + n_web)]
+            f, items = C.select(cs, no_x=False)
+            d = C.build_issue(dt.date(2026, 12, 15), f, items, False)
+            self.assertEqual(C.validate(d, set()), [], n_web)
+            self.assertEqual(len(items), 20)
+            self.assertEqual(sum(1 for i in items if i["source"] == "youtube"), 0)
+        cs = [cand("x", i) for i in range(1, 16)] + [cand("web", i) for i in range(40, 52)]  # X 15 + note 12 -> X 13 + note 7
+        f, items = C.select(cs, no_x=False)
+        self.assertEqual(Counter(i["source"] for i in items), {"x": 13, "web": 7})
+
+    def test_import_has_no_network(self):
+        import subprocess
+        code = ("import sys, urllib.request, socket\n"
+                "def boom(*a, **k): raise SystemExit('network at import')\n"
+                "urllib.request.urlopen = boom; socket.socket = boom; socket.create_connection = boom\n"
+                "sys.path.insert(0, %r)\n"
+                "import collect\n" % os.path.dirname(os.path.abspath(__file__)))
+        r = subprocess.run([sys.executable, "-B", "-c", code], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
 
 
 if __name__ == "__main__":

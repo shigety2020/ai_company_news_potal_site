@@ -651,3 +651,72 @@ img {
     margin-top: 12px;
   }
 }
+
+/* #17-1: TOP のマンガ特集枠（今日の特集）と #01 */
+.manga-feature { margin: 16px 0 0; min-width: 0; }
+.manga-feature-heading {
+  display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  color: var(--heading); font-size: 14px; font-weight: 700; letter-spacing: 0.2em;
+  padding: 0 0 8px; border-bottom: 2px solid var(--heading);
+}
+.manga-feature-heading .sub { letter-spacing: 0.04em; font-size: 11px; font-weight: 400; color: var(--muted); }
+.manga-card {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+  padding: 12px 0 16px; border-bottom: 1px solid var(--line); color: inherit; min-width: 0;
+}
+.manga-thumb { display: block; width: 100%; aspect-ratio: 1280 / 670; overflow: hidden; background: #f3f3f3; border: 1px solid var(--line); }
+.manga-body { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.manga-kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
+.manga-title {
+  color: var(--heading); font-size: 20px; font-weight: 700; line-height: 1.4; margin-top: 6px;
+  text-wrap: pretty; word-break: auto-phrase;
+}
+.manga-card-no-thumb { grid-template-columns: minmax(0, 1fr); }
+.manga-card:hover .manga-title { color: var(--accent); }
+.manga-summary { color: var(--body); font-size: 14px; line-height: 1.7; margin-top: 8px; }
+.manga-more {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px;
+  color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; margin-top: 2px;
+}
+.manga-past {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 4px;
+  padding: 4px 0 6px; border-bottom: 1px solid var(--line); min-width: 0;
+}
+.manga-past-label { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; margin-right: 6px; white-space: nowrap; }
+.manga-past-list { list-style: none; display: flex; flex-wrap: wrap; gap: 0 4px; min-width: 0; }
+.manga-past-link {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px;
+  color: var(--body); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap;
+}
+.manga-past-link .ep { font-weight: 700; color: var(--heading); }
+.manga-past-link:hover { color: var(--accent); }
+.manga-card:focus-visible, .manga-past-link:focus-visible, .lead01 .story:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lead01 { border-bottom: 2px solid var(--heading); padding: 16px 0 18px; }
+.lead01 .story { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; color: inherit; }
+.lead01-num { color: var(--accent); font-weight: 700; font-variant-numeric: tabular-nums; font-size: 14px; padding-top: 2px; }
+.lead01-copy { min-width: 0; }
+.lead01-kicker { color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: 0.16em; }
+.lead01-headline {
+  color: var(--heading); font-size: 19px; font-weight: 700; line-height: 1.45; margin-top: 6px;
+  text-wrap: pretty; word-break: auto-phrase;
+}
+.lead01 .story:hover .lead01-headline { color: var(--accent); }
+.lead01-summary { color: var(--body); font-size: 14px; line-height: 1.7; margin-top: 6px; }
+@media (min-width: 1024px) {
+  .manga-feature { margin-top: 28px; }
+  .manga-feature-heading { font-size: 16px; padding-bottom: 10px; }
+  .manga-feature-heading .sub { font-size: 12px; }
+  .manga-card { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 48px; padding: 24px 0 28px; }
+  .manga-kicker { font-size: 12px; }
+  .manga-card-no-thumb { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .manga-title { font-family: var(--font-serif), "Shippori Mincho", serif; font-size: 32px; font-weight: 600; line-height: 1.35; }
+  .manga-summary { font-size: 15px; margin-top: 12px; }
+  .manga-more { font-size: 14px; margin-top: 8px; }
+  .manga-past { padding: 6px 0 8px; }
+  .manga-past-link { font-size: 14px; }
+  .lead01 { padding: 24px 0 26px; }
+  .lead01 .story { grid-template-columns: 40px minmax(0, 1fr); gap: 16px; }
+  .lead01-num { font-size: 16px; }
+  .lead01-headline { font-family: var(--font-serif), "Shippori Mincho", serif; font-size: 28px; font-weight: 600; line-height: 1.4; }
+  .lead01-summary { font-size: 15px; }
+}

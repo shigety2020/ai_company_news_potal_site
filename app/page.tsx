@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { preload } from "react-dom";
 import { findAdjacentDates, issueOrdinal } from "../lib/daily";
+import MangaFeature from "./MangaFeature";
 import ThumbImg from "./thumb-img";
 
 export const dynamic = "force-dynamic";
@@ -33,6 +34,8 @@ const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const CATEGORIES: Category[] = ["作り方", "ツール", "事例"];
 /** PB5 chips: fixed order (not sorted). */
 const CHIP_ORDER: Category[] = ["事例", "ツール", "作り方"];
+/** #17-1: TOP は「#01（その日の注目ニュース）1件 + 一覧19件」で、合わせて20件。 */
+const TOP_LIST_MAX = 19;
 
 function jstDate(d = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
@@ -289,24 +292,45 @@ function IndexStory({ item }: { item: DailyItem }) {
   );
 }
 
+/** #17-1: TOP の #01。これまで「今日の特集」に入っていたその日の注目ニュースを、一覧の先頭に大きく置く。 */
+function LeadStory({ item }: { item: DailyItem }) {
+  return (
+    <section className="lead01" aria-label="今日の注目ニュース">
+      <a className="story" href={item.url} target="_blank" rel="noreferrer">
+        <span className="lead01-num">01</span>
+        <div className="lead01-copy">
+          <p className="lead01-kicker">今日の注目ニュース</p>
+          <h2 className="lead01-headline">{item.headline}</h2>
+          <p className="lead01-summary">{item.summary}</p>
+        </div>
+      </a>
+    </section>
+  );
+}
+
 /** PB5: category chips (single select). Real links so back/share keep the state. */
 function CategoryChips({
   date,
   selected,
   counts,
   total,
+  isTop,
 }: {
   date: string;
   selected: Category | null;
   counts: Record<Category, number>;
   total: number;
+  /** TOP（?date= なし）では日付をつけず、絞り込んでも TOP のまま（マンガ枠と #01 が残る）。 */
+  isTop: boolean;
 }) {
-  const base = `/?date=${date}`;
+  const base = isTop ? "/" : `/?date=${date}`;
+  const catHref = (c: Category) =>
+    isTop ? `/?category=${encodeURIComponent(c)}` : `${base}&category=${encodeURIComponent(c)}`;
   const chips: { label: string; href: string; on: boolean; count: number }[] = [
     { label: "すべて", href: base, on: selected === null, count: total },
     ...CHIP_ORDER.map((c) => ({
       label: c,
-      href: `${base}&category=${encodeURIComponent(c)}`,
+      href: catHref(c),
       on: selected === c,
       count: counts[c],
     })),
@@ -351,16 +375,38 @@ export default async function Home({
   const isLatestIssue = hasLatestIssue && data.date >= latest.date;
   const featured = data.featured;
   const featuredKey = featured ? itemKey(featured) : null;
-  const items = data.items.filter((item) => itemKey(item) !== featuredKey);
+  const allItems = data.items.filter((item) => itemKey(item) !== featuredKey);
+  // #17-1: TOP（?date= なし）だけ、マンガ枠と #01 の形にする。?date= の日付のまとめ・空の日は今までどおり。
+  const isTop = !hasDateParam && !isEmptyIssue;
+  const lead = isTop ? featured : null;
+  // TOP は #01 + 一覧19件 = 20件。一覧が19件を超える分は、表示順（カテゴリ順）の最後から外す。
+  const keptKeys = lead
+    ? new Set(
+        CATEGORIES.flatMap((c) => allItems.filter((item) => item.category === c))
+          .slice(0, TOP_LIST_MAX)
+          .map(itemKey),
+      )
+    : null;
+  const items = keptKeys ? allItems.filter((item) => keptKeys.has(itemKey(item))) : allItems;
+  const leadCategory = lead && CATEGORIES.includes(lead.category) ? lead.category : null;
+  // カテゴリの件数と「すべて」にも #01 を含める。
   const categoryCounts = Object.fromEntries(
-    CATEGORIES.map((c) => [c, items.filter((item) => item.category === c).length]),
+    CATEGORIES.map((c) => [
+      c,
+      items.filter((item) => item.category === c).length + (leadCategory === c ? 1 : 0),
+    ]),
   ) as Record<Category, number>;
+  const totalCount = items.length + (lead ? 1 : 0);
   // PB5: when a category is selected, list every item of that category from /api/daily?category=.
   const filtered = selectedCategory
     ? (await getDaily(data.date, selectedCategory)).items.filter(
-        (item) => itemKey(item) !== featuredKey,
+        (item) =>
+          itemKey(item) !== featuredKey && (!keptKeys || keptKeys.has(itemKey(item))),
       )
     : [];
+  // TOP で絞り込んだときも、#01 のカテゴリが合えば先頭に出す（件数に含めているため）。
+  const filteredLead = lead && leadCategory === selectedCategory ? lead : null;
+  const filteredCount = filtered.length + (filteredLead ? 1 : 0);
   // Show every item in the issue (count is not hardcoded; works for 20 or 10).
   const sections = CATEGORIES.map((cat) => ({
     cat,
@@ -373,7 +419,7 @@ export default async function Home({
   ]);
   const vol = formatVol(volNumber);
   const indexNumbers = new Map<string, number>();
-  let indexSeq = 0;
+  let indexSeq = lead ? 1 : 0; // TOP は #01 が 01 なので、一覧は 02 から
   for (const section of sections) {
     for (const item of section.items) {
       indexSeq += 1;
@@ -430,32 +476,38 @@ export default async function Home({
           </div>
         </nav>
         <main>
-          <Featured
-            item={isEmptyIssue ? null : featured}
-            date={data.date}
-            isLatest={isLatestIssue}
-            showLatestLink={hasLatestIssue}
-          />
+          {isTop ? (
+            <MangaFeature />
+          ) : (
+            <Featured
+              item={isEmptyIssue ? null : featured}
+              date={data.date}
+              isLatest={isLatestIssue}
+              showLatestLink={hasLatestIssue}
+            />
+          )}
           {!isEmptyIssue && (
             <CategoryChips
               date={data.date}
               selected={selectedCategory}
               counts={categoryCounts}
-              total={items.length}
+              total={totalCount}
+              isTop={isTop}
             />
           )}
           {!isEmptyIssue && selectedCategory && (
             <section className="cat-result" aria-label={`${selectedCategory}の記事`}>
               <p className="cat-status" role="status">
-                {filtered.length > 0
-                  ? `「${selectedCategory}」${filtered.length}件を表示中`
+                {filteredCount > 0
+                  ? `「${selectedCategory}」${filteredCount}件を表示中`
                   : `この号の「${selectedCategory}」0件`}
-                {filtered.length > 0 && (
-                  <a className="cat-clear" href={`/?date=${data.date}`}>
+                {filteredCount > 0 && (
+                  <a className="cat-clear" href={isTop ? "/" : `/?date=${data.date}`}>
                     絞り込みを解除
                   </a>
                 )}
               </p>
+              {filteredLead && <LeadStory item={filteredLead} />}
               {filtered.length > 0 ? (
                 <ul className="cat-list">
                   {filtered.map((item) => (
@@ -464,7 +516,7 @@ export default async function Home({
                     </li>
                   ))}
                 </ul>
-              ) : (
+              ) : filteredLead ? null : (
                 <div className="cat-empty">
                   <p className="cat-empty-title">この日は、このカテゴリの記事がありません</p>
                   <div className="cat-empty-actions">
@@ -478,6 +530,7 @@ export default async function Home({
           )}
           {!isEmptyIssue && !selectedCategory && (
             <>
+              {lead && <LeadStory item={lead} />}
               <div className="index index-sp">
                 <h2 className="index-heading">INDEX</h2>
                 {sections.map(({ cat, items: catItems }) => (

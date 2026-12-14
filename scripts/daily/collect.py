@@ -61,7 +61,26 @@ def yt_queries_for_date(date):
     return (list(YT_BASE_QUERIES) + rotating)[:YT_QUERY_LIMIT]
 
 WEB_QUERIES = ["AI社員 導入", "AIエージェント 導入 事例", "AIエージェント 業務効率化", "デジタル社員 導入"]
-WEB_STATS = {"fetched": 0, "og_failed": 0}  # 段ごとの件数ログ用
+WEB_STATS = {"fetched": 0}  # 段ごとの件数ログ用
+
+
+def is_prtimes_url(url):
+    """URL のホストが prtimes.jp（サブドメインも含む）なら True。"""
+    try:
+        host = (urllib.parse.urlsplit(url or "").hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    return host == "prtimes.jp" or host.endswith(".prtimes.jp")
+
+
+def drop_prtimes(raw):
+    """どの出どころでも、候補自身の url が prtimes.jp なら外す（シゲッティの指示: PR TIMES からの記事取得をやめる）。
+    X の投稿や YouTube の動画の本文が PR TIMES に触れていても、url が x.com / youtube.com なら残す。"""
+    keep = [c for c in raw if not is_prtimes_url(c.get("url"))]
+    log("Excluded PR TIMES:", len(raw) - len(keep))
+    return keep
+
+
 ITEM_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source", "thumbnail"]
 FEATURED_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source"]
 
@@ -492,47 +511,10 @@ def collect_youtube_scrape(queries):
     return out
 
 
-# ---------------- Web（PR TIMES の検索ページ + note の検索） ----------------
-def og(url):
-    try:
-        h = http(url)
-    except Exception as e:
-        WEB_STATS["og_failed"] += 1
-        log("og failed:", url, e)
-        return None, None, "", None
-    def meta(p):
-        m = re.search(r'<meta[^>]+(?:property|name)=["\']' + p + r'["\'][^>]*content=["\']([^"\']*)', h) or \
-            re.search(r'<meta[^>]+content=["\']([^"\']*)["\'][^>]*(?:property|name)=["\']' + p + '["\']', h)
-        return html.unescape(m.group(1)) if m else None
-    pub = None
-    m = re.search(r'"datePublished":"([^"]+)"', h)
-    if m:
-        try:
-            pub = dt.datetime.fromisoformat(m.group(1).replace(" ", "T"))
-            pub = pub if pub.tzinfo else pub.replace(tzinfo=JST)  # PR TIMES は JST
-        except ValueError:
-            pub = None
-    return meta("og:title"), meta("og:image"), meta("og:description") or meta("description") or "", pub
-
-
+# ---------------- Web（note の検索だけ。PR TIMES の検索ページは 2026-12-14 シゲッティの指示でやめた） ----------------
 def collect_web():
     out, seen = [], set()
     for q in WEB_QUERIES:
-        try:
-            h = http("https://prtimes.jp/main/action.php?" + urllib.parse.urlencode({"run": "html", "page": "searchkey", "search_word": q}))
-        except Exception as e:
-            log("PR TIMES search failed:", q, e)
-            h = ""
-        for path in list(dict.fromkeys(re.findall(r'/main/html/rd/p/\d+\.\d+\.html', h)))[:20]:
-            url = "https://prtimes.jp" + path
-            if url in seen:
-                continue
-            seen.add(url)
-            title, img, desc, pub = og(url)
-            if not title:
-                continue
-            out.append({"source": "web", "url": url, "handle": "PR TIMES", "published": pub, "title": title,
-                        "text": desc[:800], "thumbnail": img})
         try:
             d = json.loads(http("https://note.com/api/v3/searches?" + urllib.parse.urlencode({"context": "note", "q": q, "size": 10, "sort": "new"})))
             notes = d["data"]["notes"]["contents"]
@@ -549,7 +531,7 @@ def collect_web():
                         "published": dt.datetime.fromisoformat(n["publish_at"]), "title": n.get("name", ""),
                         "text": (n.get("description") or n.get("body") or "")[:800], "thumbnail": n.get("eyecatch")})
     WEB_STATS["fetched"] = len(out)
-    log("Web fetched:", len(out), "PR TIMES:", sum(1 for c in out if c["handle"] == "PR TIMES"), "og failed:", WEB_STATS["og_failed"])
+    log("Web fetched:", len(out))
     return out
 
 
@@ -957,6 +939,7 @@ def main():
     else:
         no_x = True
     raw += collect_youtube(today) + collect_web()
+    raw = drop_prtimes(raw)  # url が prtimes.jp の候補は、判定の前に外す
     refill_youtube_dates(raw, seen=seen)  # 公開日の取り直しは seen を外したあとに1回。絞り込みの順は変えない
     cut = today - dt.timedelta(days=WINDOW_DAYS)
     cands, pub = [], {}
@@ -991,7 +974,7 @@ def main():
         cands.append(c); pub[c["url"]] = p
     log(f"OpenAI model used: {OPENAI['use'] or model} (fallback: {'yes' if OPENAI['use'] and OPENAI['use'] != model else 'no'})")
     web_drop = {k: v for k, v in stages["web"].items() if k != "fetched"}
-    log("Web stages:", "fetched", WEB_STATS["fetched"], "og_failed", WEB_STATS["og_failed"], *[f"{k} {v}" for k, v in web_drop.items()])
+    log("Web stages:", "fetched", WEB_STATS["fetched"], *[f"{k} {v}" for k, v in web_drop.items()])
     for src, st in stages.items():
         log(f"Stages {src}:", st)
     cands.sort(key=lambda c: c["published"], reverse=True)

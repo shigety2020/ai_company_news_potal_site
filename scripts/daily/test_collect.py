@@ -1519,5 +1519,54 @@ class TopicKeyNormalize(unittest.TestCase):
         self.assertNotIn("topic_key", json.dumps(d, ensure_ascii=False))  # 公開データにキーは出さない
 
 
+GROK_FIXTURE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fixtures", "grok_1214.json")
+
+
+def grok_cands():
+    """12月14日のまとめの21件を候補に戻す。番号は並びの順（0=特集）。"""
+    with open(GROK_FIXTURE, encoding="utf8") as f:
+        fx = json.load(f)["items"]
+    out = []
+    for e in fx:
+        h, m = map(int, e["time"].split(":"))
+        c = {k: e[k] for k in ("source", "handle", "category", "headline", "summary", "url")}
+        c.update(published=dt.datetime(2026, 12, 14, h, m, tzinfo=C.JST), thumbnail=None, topic_key=C.canonical_topic_key(e.get("topic_key")))
+        out.append(c)
+    return out
+
+
+class KeylessBroadProduct(unittest.TestCase):
+    """#121 ナオのレビュー NG：キー無しの仮のキーが製品名だけだと、同じ製品の別の話に付いて消える。"""
+
+    def test_review_reproduction(self):
+        a = {**cand("x", 1), "topic_key": "grok-bot-canva", "headline": "GrokBotがCanva資料の内容を理解し、要望に応じてページを追記"}
+        b = {**cand("x", 2), "topic_key": None, "headline": "Grok Botのボイスチャットを作戦会議や通訳に使う方法"}
+        kept, dropped = C.dedup_topics([a, b])
+        self.assertEqual((len(kept), dropped), (2, []))
+        self.assertIsNone(b["topic_key"])
+
+    def test_product_only_provisional_keys_are_not_attached(self):
+        for toks in ({"grok", "bot"}, {"chatgpt", "claude"}, {"grokbot", "claude"}, {"claude", "code", "duet"}, {"grok", "bot", "employee"}, {"grok", "bot", "n200"}):
+            self.assertFalse(C.provisional_ok(frozenset(toks)), toks)
+        for toks in ({"nec", "employee"}, {"employee", "n17", "n200"}, {"grok", "bot", "canva", "page"}):
+            self.assertEqual(C.provisional_ok(frozenset(toks)), True, toks)
+
+    def test_dec14_real_issue_grok_two_items_stay(self):
+        cs = grok_cands()
+        self.assertIn("Canva", cs[7]["headline"])
+        self.assertIn("ボイスチャット", cs[18]["headline"])
+        self.assertIsNone(cs[18]["topic_key"])
+        kept, dropped = C.dedup_topics(cs)
+        self.assertIn(cs[7], kept)
+        self.assertIn(cs[18], kept)
+        self.assertIsNone(cs[18]["topic_key"])
+        self.assertEqual([i for i, c in enumerate(cs) if c in dropped and not (i == 13)], [])  # 除かれるのは、キー有りどうしの Claude Duet（13）だけ
+
+    def test_dec14_select_keeps_20(self):
+        cs = grok_cands()
+        f, items = C.select(cs, no_x=False)
+        self.assertEqual(len(items), 20)
+
+
 if __name__ == "__main__":
     unittest.main()

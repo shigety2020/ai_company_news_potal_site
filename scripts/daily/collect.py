@@ -687,6 +687,11 @@ KEY_SYNONYMS = {"employee": "employee", "employees": "employee", "workforce": "e
 KEY_BROAD_PRODUCTS = {frozenset({"claude", "code"}), frozenset({"chatgpt"}), frozenset({"gemini"}), frozenset({"claude"}), frozenset({"gpt"})}  # 毎日別の話が出る大きな製品は、近いキーでまとめない
 
 
+# キー無しの仮のキーから外す「大きな製品名」の語（#121 ナオのレビュー NG）。KEY_BROAD_PRODUCTS の語に、毎日別の話が出る製品名を足す。
+# 製品名だけ・製品名＋汎用語だけの仮のキーは、その話だけの語が無いので付けない（同じ製品の別の話を消さないため）。
+BROAD_PRODUCT_TOKENS = frozenset().union(*KEY_BROAD_PRODUCTS) | {"grok", "bot", "grokbot", "duet", "muse", "copilot", "codex", "dots", "dot", "assistants", "llama"}
+
+
 def normalize_key_token(t):
     """言い換えは1語に、複数形は単数に（ss・us・is・as・os で終わる語と、短い語は触らない）。"""
     if t in KEY_SYNONYMS:
@@ -747,7 +752,15 @@ def provisional_ok(toks):
     """仮のキーを比べてよいか：2語以上、かつ会社名・製品名の英字の語が1つ以上（または数字が2つ以上）。「AI社員」だけ・数字1つだけでは比べない。"""
     nums = sum(1 for x in toks if re.fullmatch(r"n\d+", x))
     entities = [x for x in toks if x != "employee" and not re.fullmatch(r"n\d+", x)]
-    return len(toks) >= 2 and (bool(entities) or nums >= 2) and toks not in KEY_BROAD_PRODUCTS
+    if not (len(toks) >= 2 and (bool(entities) or nums >= 2) and toks not in KEY_BROAD_PRODUCTS):
+        return False
+    # 大きな製品名の語を外した残りでも同じ条件を満たすこと（例 {grok, bot} は残りが無く、付けない）
+    rest = toks - BROAD_PRODUCT_TOKENS
+    if rest == toks:
+        return True
+    rnums = sum(1 for x in rest if re.fullmatch(r"n\d+", x))
+    rentities = [x for x in rest if x != "employee" and not re.fullmatch(r"n\d+", x)]
+    return len(rest) >= 2 and (bool(rentities) or rnums >= 2)
 
 
 def attach_keyless(cands, reps):

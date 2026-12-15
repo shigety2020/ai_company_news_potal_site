@@ -678,23 +678,44 @@ def specificity_key(c):
 
 # 話題キーの「近いキー」をそろえる（#19 追加）。モデルは候補を1件ずつ見るので、同じ製品でも出来事の語がずれる（claude-duet-ga / anthropic-claude-duet-email）。
 KEY_STOP_TOKENS = {"anthropic", "openai", "google", "microsoft", "meta", "amazon", "apple", "ai", "agent", "agents", "launch", "release", "released",
-                   "update", "ga", "general", "availability", "new", "feature", "features", "announcement", "global", "expansion", "rollout"}
+                   "update", "ga", "general", "availability", "new", "feature", "features", "announcement", "global", "expansion", "rollout",
+                   "news", "the", "of", "for", "and", "to", "in", "on", "with"}  # どこにでも出る語。ここは慎重に最小限（製品名・新しい会社名は足さない）
+# 言い換えを1語にそろえる（#19 追加2：nec-ai-employees / nec-ai-employee-center / nec-ai-workforce が別の話になっていた）。
+# 「AI社員」の言い換えだけ。製品名や出来事の語は足さない（足すと別の話までまとまる）。
+KEY_SYNONYMS = {"employee": "employee", "employees": "employee", "workforce": "employee", "staff": "employee", "worker": "employee", "workers": "employee",
+                "colleague": "employee", "colleagues": "employee"}
 KEY_BROAD_PRODUCTS = {frozenset({"claude", "code"}), frozenset({"chatgpt"}), frozenset({"gemini"}), frozenset({"claude"}), frozenset({"gpt"})}  # 毎日別の話が出る大きな製品は、近いキーでまとめない
 
 
+# キー無しの仮のキーから外す「大きな製品名」の語（#121 ナオのレビュー NG）。KEY_BROAD_PRODUCTS の語に、毎日別の話が出る製品名を足す。
+# 製品名だけ・製品名＋汎用語だけの仮のキーは、その話だけの語が無いので付けない（同じ製品の別の話を消さないため）。
+BROAD_PRODUCT_TOKENS = frozenset().union(*KEY_BROAD_PRODUCTS) | {"grok", "bot", "grokbot", "duet", "muse", "copilot", "codex", "dots", "dot", "assistants", "llama"}
+
+
+def normalize_key_token(t):
+    """言い換えは1語に、複数形は単数に（ss・us・is・as・os で終わる語と、短い語は触らない）。"""
+    if t in KEY_SYNONYMS:
+        return KEY_SYNONYMS[t]
+    if len(t) >= 5 and t.endswith("s") and not t.endswith(("ss", "us", "is", "as", "os")):
+        return t[:-1]
+    return t
+
+
 def key_product_tokens(k):
-    return frozenset(t for t in (k or "").split("-") if t and t not in KEY_STOP_TOKENS)
+    toks = (normalize_key_token(t) for t in (k or "").split("-") if t)
+    return frozenset(t for t in toks if t and t not in KEY_STOP_TOKENS)
 
 
 def unify_similar_keys(cands):
-    """会社名・汎用語を除いた「中心の語」で近いキーをそろえる（#19 追加の直し、ナオのレビュー反映）。
+    """会社名・汎用語を除き、言い換え・複数形をそろえた「中心の語」で近いキーをそろえる（#19 追加の直し、ナオのレビュー反映）。
     同じ話題とみなすのは、片方の中心の語がもう片方に全部含まれ（部分集合）、小さい方が2語以上のときだけ。
     両側に違う語があるとき（grok-bot-canva と grok-bot-voice、gemini-3-pro と gemini-3-flash）はそろえない。
     つなぎ合わせはしない：各キーは、まとまりの代表（いちばん短いキー）とだけ比べる。
-    小さい方が大きな製品（KEY_BROAD_PRODUCTS）だけのときは、そろえない。キー無しは触らない。
-    キーは短い順・同じ長さなら辞書順に処理するので、候補の並びが変わっても結果は同じ。"""
-    keys = sorted({c["topic_key"] for c in cands if c.get("topic_key")}, key=lambda k: (len(k), k))
-    reps = []  # まとまりの代表（短い順に増える）
+    小さい方が大きな製品（KEY_BROAD_PRODUCTS）だけのときは、そろえない。キー無しは、ここでは触らない（attach_keyless で扱う）。
+    キーは中心の語の少ない順・同じなら短い順・辞書順に処理するので、候補の並びが変わっても結果は同じ。
+    戻り値: {代表キー: そのまとまりの全キー}（キー無しの項目を付けるときに使う）。"""
+    keys = sorted({c["topic_key"] for c in cands if c.get("topic_key")}, key=lambda k: (len(key_product_tokens(k)), len(k), k))
+    reps = []  # まとまりの代表（少ない順に増える）
     canon = {}
     for k in keys:
         tk = key_product_tokens(k)
@@ -710,13 +731,61 @@ def unify_similar_keys(cands):
     for c in cands:
         if c.get("topic_key"):
             c["topic_key"] = canon[c["topic_key"]]
+    return reps
+
+
+# キー無しの項目（モデルが topic_key を返さなかった）は、見出しから仮のキー（語の集合）を作って、同じルールで比べる。公開データには出さない。
+EMPLOYEE_WORD_RE = re.compile(r"(?:ai|デジタル)\s*(?:社員|従業員|職員|スタッフ|人材)")
+COUNT_RE = re.compile(r"(\d[\d,]*)\s*(?:体|人|社|件|台|%)")
+
+
+def text_tokens(text):
+    """文章から仮のキーの語を取る：英字の語（会社名・製品名。汎用語と2文字以下は除く）、「AI社員」の言い換え、数字+単位（2桁以上）。"""
+    t = unicodedata.normalize("NFKC", text or "").lower()
+    toks = {"employee"} if EMPLOYEE_WORD_RE.search(t) else set()
+    toks |= {normalize_key_token(w) for w in re.findall(r"[a-z][a-z0-9]+", t) if len(w) > 2}
+    toks |= {"n" + n.replace(",", "") for n in COUNT_RE.findall(t) if len(n.replace(",", "")) >= 2}
+    return frozenset(x for x in toks if x not in KEY_STOP_TOKENS)
+
+
+def provisional_ok(toks):
+    """仮のキーを比べてよいか：2語以上、かつ会社名・製品名の英字の語が1つ以上（または数字が2つ以上）。「AI社員」だけ・数字1つだけでは比べない。"""
+    nums = sum(1 for x in toks if re.fullmatch(r"n\d+", x))
+    entities = [x for x in toks if x != "employee" and not re.fullmatch(r"n\d+", x)]
+    if not (len(toks) >= 2 and (bool(entities) or nums >= 2) and toks not in KEY_BROAD_PRODUCTS):
+        return False
+    # 大きな製品名の語を外した残りでも同じ条件を満たすこと（例 {grok, bot} は残りが無く、付けない）
+    rest = toks - BROAD_PRODUCT_TOKENS
+    if rest == toks:
+        return True
+    rnums = sum(1 for x in rest if re.fullmatch(r"n\d+", x))
+    rentities = [x for x in rest if x != "employee" and not re.fullmatch(r"n\d+", x)]
+    return len(rest) >= 2 and (bool(rentities) or rnums >= 2)
+
+
+def attach_keyless(cands, reps):
+    """キー無し・空の候補を、同じ話題のまとまりに付ける（キーが付くので、あとは同じ「1話題1件」になる）。
+    仮のキーの語が、まとまりの語（代表のキーと、まとまりの各項目の見出し・要約の語）に全部含まれるときだけ付ける。
+    どのまとまりにも付かない・2つ以上に当てはまる（どちらか決められない）ときは、そのまま残す。キー有りの項目の語は増やさない（つなぎ合わせない）。"""
+    vocab = {}
+    for c in cands:
+        k = c.get("topic_key")
+        if k:
+            vocab.setdefault(k, set(key_product_tokens(k))).update(text_tokens(f"{c.get('headline', '')} {c.get('summary', '')}"))
+    for c in sorted((c for c in cands if not c.get("topic_key")), key=lambda c: c["url"]):
+        toks = text_tokens(c.get("headline", ""))
+        if not provisional_ok(toks):
+            continue
+        hits = [k for k in sorted(vocab) if toks <= vocab[k]]
+        if len(hits) == 1:
+            c["topic_key"] = hits[0]
     return cands
 
 
 def dedup_topics(cands):
     """話題キーごとに最も具体的な1件だけ残す（並びは元のまま）。topic_key が無い・空の候補は、必ず残す。
     戻り値: (残した候補, 除いた候補)"""
-    unify_similar_keys(cands)
+    attach_keyless(cands, unify_similar_keys(cands))
     best = {}
     for c in cands:
         k = c.get("topic_key")

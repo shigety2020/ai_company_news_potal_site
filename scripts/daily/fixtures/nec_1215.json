@@ -1,0 +1,199 @@
+{
+ "_comment": "2026-12-15 の実際のまとめ（main 75e737b、featured 1 + items 20、並びは公開データのまま）。公開データには topic_key が無いので、番号の付いた項目だけ分類結果の代わりに固定した値（QA の指摘どおり）。NEC の話は3,6,7,8,10 の5件。OpenAI の14,15 は別の話。",
+ "items": [
+  {
+   "source": "x",
+   "handle": "shio_adopture",
+   "time": "08:17",
+   "category": "事例",
+   "headline": "4媒体への記事自動配信で、手間は減ったが読者への訴求が弱まる",
+   "summary": "同じ記事を4つの媒体へ自動配信し、作業負担は減った一方、どの読者にも刺さらず内容が薄まったと振り返った。",
+   "url": "https://x.com/shio_adopture/status/2132615890890002836"
+  },
+  {
+   "source": "x",
+   "handle": "w_hiroaki0000",
+   "time": "08:15",
+   "category": "事例",
+   "headline": "AIだけの部署が17体から1000体規模へ拡大する動き",
+   "summary": "AIだけで構成する部署が17体から1000体規模へ拡大し、人間にはAI社員の管理や統制を担う役割が求められるという。",
+   "url": "https://x.com/w_hiroaki0000/status/2132615486919840009"
+  },
+  {
+   "source": "x",
+   "handle": "barberm20952923",
+   "time": "08:14",
+   "category": "事例",
+   "headline": "見張り役が時計のずれでAI秘書を誤って再起動",
+   "summary": "見張り役は最終記録が33分前だとしてAI秘書を起こし直したが、実際にはパソコンの時計が遅れていた。時計を合わせた11秒後に見回りが来ていたため、見張り役は時計を確認する運用に変えた。",
+   "url": "https://x.com/barberm20952923/status/2132615315813199896"
+  },
+  {
+   "source": "x",
+   "handle": "it_support_home",
+   "time": "08:14",
+   "category": "事例",
+   "headline": "AI社員が17体から約200体に増加、IDと権限管理が課題に",
+   "summary": "AI社員が17体から約200体に増えた状況に触れ、IDと権限の管理が重要だと述べています。",
+   "url": "https://x.com/it_support_home/status/2132615220887707945"
+  },
+  {
+   "source": "x",
+   "handle": "heart_no9",
+   "time": "08:13",
+   "category": "事例",
+   "headline": "AI社員は必ず暴走すると投稿",
+   "summary": "バグのないシステムは存在しないとして、AI社員が暴走すると主張しています。",
+   "url": "https://x.com/heart_no9/status/2132615063718744260"
+  },
+  {
+   "source": "x",
+   "handle": "tsuki_ai_store",
+   "time": "08:11",
+   "category": "事例",
+   "headline": "AI秘書が未払い客に誤った発送案内を送り、ルールを追加",
+   "summary": "未払い客への催促をAI秘書に任せたところ、「支払い後すぐ発送」と送信。実際は発送まで数日かかるため、「すぐ発送」と書かないルールを追加した。",
+   "url": "https://x.com/tsuki_ai_store/status/2132614521168810052"
+  },
+  {
+   "source": "x",
+   "handle": "chayachaya1536",
+   "time": "08:10",
+   "category": "事例",
+   "headline": "NECでAI社員が急増、人数を「体」と表現",
+   "summary": "NECでAI社員が急増しているとして、人数の単位を「体」と表現しています。",
+   "url": "https://x.com/chayachaya1536/status/2132614331070300650"
+  },
+  {
+   "source": "x",
+   "handle": "OldbaseNagoya",
+   "time": "08:09",
+   "category": "事例",
+   "headline": "NECのAI社員だけの部署、約200体に拡大",
+   "summary": "NECが今年立ち上げたAI社員だけの部署で、AI社員が約200体に増加。40時間かかっていた分析業務を30分で終えた。",
+   "url": "https://x.com/OldbaseNagoya/status/2132613935916564716",
+   "topic_key": "nec-ai-employees"
+  },
+  {
+   "source": "x",
+   "handle": "ryu_hi_jp",
+   "time": "08:08",
+   "category": "事例",
+   "headline": "NEC、AI社員約200体を人が統治する運用センターを開始",
+   "summary": "NECはAI社員だけの部署に、人が統治する運用センターを設置。発足時の17体から約200体に増え、ID・権限の管理や稼働・品質の監視を行い、重要な判断は人が担います。",
+   "url": "https://x.com/ryu_hi_jp/status/2132613752017272974",
+   "topic_key": "nec-ai-employee-center"
+  },
+  {
+   "source": "x",
+   "handle": "ThePierJP",
+   "time": "08:07",
+   "category": "事例",
+   "headline": "英国の金融機関の80%がAIエージェントを導入",
+   "summary": "イングランド銀行とFCAの調査では、英国の金融機関の80%がAIエージェントを導入済みと回答しました。広い自律性を持たせているのは2%で、人が判断する使い方が中心です。",
+   "url": "https://x.com/ThePierJP/status/2132613569963597853"
+  },
+  {
+   "source": "x",
+   "handle": "chuzaiina",
+   "time": "08:06",
+   "category": "事例",
+   "headline": "NEC、AI社員による部門を新設し、約200体に拡大",
+   "summary": "NECは「コーポレート AI・Workforce 部門」を新設し、AI社員を設立時の17体から約200体に増やした。",
+   "url": "https://x.com/chuzaiina/status/2132613150814204374",
+   "topic_key": "nec-ai-workforce"
+  },
+  {
+   "source": "x",
+   "handle": "takumi_monogata",
+   "time": "08:05",
+   "category": "事例",
+   "headline": "ケツビィがAIエージェントを導入し、各種の行動量が増加",
+   "summary": "ケツビィが先月ごろからAIエージェントを導入し、さまざまな活動の量が大幅に増えたと投稿されています。",
+   "url": "https://x.com/takumi_monogata/status/2132612925349384701"
+  },
+  {
+   "source": "x",
+   "handle": "AI_dream_log",
+   "time": "08:04",
+   "category": "事例",
+   "headline": "AI社員の拡大で、人間の役割は業務の委任と停止の設計へ",
+   "summary": "AI社員が増えると、人間は作業よりも任せる範囲や停止条件を設計する役割に移るという見方を示しています。少人数の会社では判断基準の言語化が競争力になるとしています。",
+   "url": "https://x.com/AI_dream_log/status/2132612758332199069"
+  },
+  {
+   "source": "x",
+   "handle": "matsu6855",
+   "time": "08:03",
+   "category": "事例",
+   "headline": "AI秘書で時間管理するも、予定どおりに進まず",
+   "summary": "児童養護施設への訪問で資料作成の時間が取れず、AI秘書に時間管理を任せているものの、予定どおりに進まないと投稿した。",
+   "url": "https://x.com/matsu6855/status/2132612593357656082"
+  },
+  {
+   "source": "x",
+   "handle": "idea0110",
+   "time": "08:14",
+   "category": "ツール",
+   "headline": "Mac版ChatGPT Proでパソコン操作機能を提供、日本も対象に",
+   "summary": "Mac版ChatGPT Proで、AIにパソコンを操作させる機能の提供が始まり、日本も対象となった。",
+   "url": "https://x.com/idea0110/status/2132615137370722692",
+   "topic_key": "openai-chatgpt-computer-use"
+  },
+  {
+   "source": "x",
+   "handle": "migiude_ai",
+   "time": "08:08",
+   "category": "ツール",
+   "headline": "OpenAIのSkydive、指示に応じてChatGPTがPCを操作",
+   "summary": "OpenAIの「Skydive」は、話すか入力して頼むとChatGPTがパソコン操作を進める機能です。",
+   "url": "https://x.com/migiude_ai/status/2132613664096260331",
+   "topic_key": "openai-skydive"
+  },
+  {
+   "source": "x",
+   "handle": "superdoccimo",
+   "time": "08:05",
+   "category": "ツール",
+   "headline": "物理スタイラスでiPhoneを操作するAIエージェント「PhysiClaw」",
+   "summary": "カメラでiPhone画面を認識し、アームの物理スタイラスでタップやスワイプを行うAIエージェント「PhysiClaw」が公開されました。端末へのアプリ導入やケーブル接続なしで、アプリを操作する設計です。",
+   "url": "https://x.com/superdoccimo/status/2132612865718677892"
+  },
+  {
+   "source": "x",
+   "handle": "Nemo_ai_jitan",
+   "time": "08:03",
+   "category": "ツール",
+   "headline": "Anthropicの自律型AIエージェント「Claude Duet」が正式提供開始",
+   "summary": "Claude Duetが正式提供を開始し、連携先は1万5,000種類以上、利用可能地域は150カ国以上に拡大。確認を求める回数は従来より約3分の1減ったとする。",
+   "url": "https://x.com/Nemo_ai_jitan/status/2132612543969628361"
+  },
+  {
+   "source": "x",
+   "handle": "ai100days_nema",
+   "time": "08:03",
+   "category": "ツール",
+   "headline": "Googleの「先回りAI秘書」を無料で使う方法を紹介",
+   "summary": "Googleの先回りAI秘書を無料で使う話と、副業での活用例を3つ取り上げています。",
+   "url": "https://x.com/ai100days_nema/status/2132612538231890096"
+  },
+  {
+   "source": "x",
+   "handle": "humble_whale358",
+   "time": "08:07",
+   "category": "作り方",
+   "headline": "毎朝「今日やること」を届けるAI秘書の設定手順を公開",
+   "summary": "プログラミング未経験の会社員が2か月運用したAI秘書について、指示文や毎朝の実行設定、追加したルール、通知が届かない場合の確認方法をまとめた。",
+   "url": "https://x.com/humble_whale358/status/2132613473112862987"
+  },
+  {
+   "source": "x",
+   "handle": "choro_gohan",
+   "time": "08:05",
+   "category": "作り方",
+   "headline": "AI活用の効果を準備・修正・顧客対応の時間で比較",
+   "summary": "ジムの初回カウンセリングや腸活アプリの食事サポートでは、準備時間だけでなく、AIの回答の確認・修正時間とお客様に向き合える時間も比べるよう提案している。",
+   "url": "https://x.com/choro_gohan/status/2132612849595981920"
+  }
+ ]
+}

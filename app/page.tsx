@@ -3,6 +3,7 @@ import { preload } from "react-dom";
 import { findAdjacentDates, issueOrdinal } from "../lib/daily";
 import MangaFeature from "./MangaFeature";
 import ThumbImg from "./thumb-img";
+import { ConsultBox, HeaderConsultButton } from "./ConsultCta";
 
 export const dynamic = "force-dynamic";
 
@@ -428,9 +429,11 @@ export default async function Home({
   }
 
   return (
+    <>
     <div className="page">
       <div className="page-inner">
         <header className="masthead">
+          <div className="masthead-left">
           <div className="masthead-brand">
             <div className="masthead-title-row">
               <div className="logo-lockup">
@@ -444,6 +447,8 @@ export default async function Home({
           <div className="tagline-row">
             <p className="tagline">AI社員の話題を、毎朝まとめて</p>
           </div>
+          </div>
+          <HeaderConsultButton />
         </header>
         <nav className="issue-bar" aria-label="号の日付とバックナンバー">
           <p className="issue-bar-date">
@@ -568,5 +573,8 @@ export default async function Home({
         </main>
       </div>
     </div>
+    {/* #18: 相談の箱は TOP（?date= なし）だけ。過去のまとめ（?date=）には出さない。 */}
+    {!hasDateParam && <ConsultBox />}
+    </>
   );
 }

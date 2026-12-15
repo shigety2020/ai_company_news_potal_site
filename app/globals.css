@@ -720,3 +720,142 @@ img {
   .lead01-headline { font-family: var(--font-serif), "Shippori Mincho", serif; font-size: 28px; font-weight: 600; line-height: 1.4; }
   .lead01-summary { font-size: 15px; }
 }
+
+/* #18: ヘッダー右上の相談ボタン（ユイ 18-1 画面案） */
+.masthead {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.masthead-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.masthead-cta {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--heading);
+  background: #fff;
+  color: var(--heading);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+}
+.masthead-cta .ext { font-size: 11px; line-height: 1; }
+.masthead-cta .lbl-pc { display: none; }
+.masthead-cta:hover { background: var(--heading); color: #fff; }
+.masthead-cta:focus-visible,
+.consult-box-btn:focus-visible,
+.consult-owner:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+header.masthead.bn-head { align-items: center; }
+@media (max-width: 1023px) {
+  /* SP: 「↗」なし。ロゴは画面幅に合わせて少し小さくし、ボタンと重ならないようにする */
+  .masthead-cta .ext { display: none; }
+  .masthead .logo { font-size: clamp(17px, 5.2vw, 22px); letter-spacing: 0.02em; }
+  .masthead .logo-lockup { gap: 6px; }
+  .masthead-title-row { min-height: 44px; align-items: center; }
+  .masthead-left { gap: 2px; }
+}
+@media (min-width: 1024px) {
+  .masthead { display: flex; align-items: center; gap: 24px; }
+  .masthead-left {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    column-gap: 16px;
+    row-gap: 6px;
+  }
+  .masthead-left .masthead-brand { grid-column: 1; }
+  .masthead-left .tagline-row { grid-column: 2; grid-row: 1; align-self: center; width: auto; }
+  .masthead-cta { min-height: 48px; padding: 0 20px; font-size: 14px; }
+  .masthead-cta .lbl-pc { display: inline; }
+  .masthead-cta .lbl-sp { display: none; }
+}
+
+/* #18: 記事一覧の下・フッターの上の相談の箱（ユイ 18-1 画面案） */
+.consult-wrap { padding: 0 20px; }
+.consult-box {
+  margin-top: 32px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--heading);
+  background: #fafafa;
+  padding: 24px 20px;
+}
+.consult-box-title {
+  color: var(--heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-wrap: pretty;
+  word-break: auto-phrase;
+}
+.consult-box-lead { color: var(--body); font-size: 14px; line-height: 1.8; margin-top: 10px; }
+.consult-box-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 20px;
+}
+.consult-box-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 1 auto;
+  min-height: 48px;
+  padding: 0 16px;
+  background: var(--heading);
+  color: #fff;
+  border: 1px solid var(--heading);
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.consult-box-btn .ext { font-size: 12px; }
+.consult-owner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 4px;
+  color: var(--body);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.consult-owner:hover { color: var(--accent); }
+.consult-box-btn:hover { background: #333; }
+@media (min-width: 1024px) {
+  .consult-wrap { padding: 0 48px; }
+  .consult-box {
+    margin: 48px auto 0;
+    max-width: 1200px;
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 40px;
+    align-items: center;
+  }
+  .consult-box-text { grid-column: 1; }
+  .consult-box-title { font-family: var(--font-serif), "Shippori Mincho", serif; font-size: 24px; font-weight: 600; }
+  .consult-box-lead { font-size: 15px; }
+  .consult-box-actions { grid-column: 2; gap: 20px; margin-top: 0; }
+  .consult-box-btn { min-height: 52px; padding: 0 32px; font-size: 16px; }
+}

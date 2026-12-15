@@ -1,4 +1,5 @@
 import { jstDate, listIssueSummaries } from "../../lib/daily";
+import { HeaderConsultButton } from "../ConsultCta";
 
 export const dynamic = "force-dynamic";
 
@@ -48,11 +49,12 @@ export default async function BackNumber({
   return (
     <div className="page">
       <div className="page-inner">
-        <header className="masthead">
+        <header className="masthead bn-head">
           <div className="logo-lockup">
             <span className="logo-mark" aria-hidden="true">み</span>
             <a className="logo" href="/">みんなのデジタル社員</a>
           </div>
+          <HeaderConsultButton />
         </header>
         <main className="bn">
           <h1 className="bn-title">過去の号を探す</h1>

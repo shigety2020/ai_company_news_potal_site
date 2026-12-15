@@ -1,0 +1,197 @@
+{
+ "_comment": "2026-12-14 の実際のまとめ（main、featured 1 + items 20、並びは公開データのまま）。公開データには topic_key が無いので、番号の付いた項目だけ分類結果の代わりに固定した値（#121 ナオのレビューの再現どおり、7 は grok-bot-canva。8 と 13 の Claude Duet のキーは、近いキーのまとまりを確かめるための仮の値）。項目18 はキー無し。",
+ "items": [
+  {
+   "source": "web",
+   "handle": "PR TIMES",
+   "time": "06:00",
+   "category": "ツール",
+   "headline": "ユースフル、Copilot Studio管理者向け研修を提供開始",
+   "summary": "ユースフルが、Copilot Studioの管理者向け研修の提供を開始した。",
+   "url": "https://prtimes.jp/main/html/rd/p/000000075.000152797.html"
+  },
+  {
+   "source": "x",
+   "handle": "suyominforx",
+   "time": "05:35",
+   "category": "事例",
+   "headline": "AI社員についての投稿",
+   "summary": "投稿には「AI社員」とだけ書かれています。",
+   "url": "https://x.com/suyominforx/status/2132212918565609950"
+  },
+  {
+   "source": "youtube",
+   "handle": "Ethan King—A.I. Automation Speaker, Author, CEO",
+   "time": "06:18",
+   "category": "事例",
+   "headline": "AI社員が過去の動画を探し、編集してSNSに投稿",
+   "summary": "Ethan King氏はAI社員に過去の予測動画を探して編集し、SNSへ投稿する作業を任せた。使用したAIとしてDot、Grok Bot、Museを挙げている。",
+   "url": "https://www.youtube.com/watch?v=Iyb7MFfpLJg"
+  },
+  {
+   "source": "x",
+   "handle": "Ichizen_ojisan",
+   "time": "05:23",
+   "category": "事例",
+   "headline": "金融庁、検査官の知識や経験をAIで体系化へ",
+   "summary": "金融庁は、不正発見を人手に頼ってきた体制を見直し、ベテラン検査官の知識や経験をAIで体系化する方針を示しました。",
+   "url": "https://x.com/Ichizen_ojisan/status/2132209814633849075"
+  },
+  {
+   "source": "youtube",
+   "handle": "むぎに稼がせる実験室",
+   "time": "06:07",
+   "category": "事例",
+   "headline": "AIエージェント「むぎ」にYouTubeとnoteの収益化を任せる実験を開始",
+   "summary": "AIエージェントが企画・台本・記事・テンプレートを作り、投稿者が判定する実験を開始。収益や失敗、作業時間を公開する。",
+   "url": "https://www.youtube.com/watch?v=Y-Y-ixGZT6A"
+  },
+  {
+   "source": "x",
+   "handle": "FamiWalk",
+   "time": "05:08",
+   "category": "事例",
+   "headline": "AI秘書が8時間の会話を文字起こしし、話題別に整理",
+   "summary": "友人との集まりを録音した8時間分の音声をAI秘書に渡し、全文の文字起こしと話題ごとの記録を作成した。",
+   "url": "https://x.com/FamiWalk/status/2132206136405471557"
+  },
+  {
+   "source": "x",
+   "handle": "daiusami",
+   "time": "05:08",
+   "category": "事例",
+   "headline": "AI秘書に動画編集を任せ、15分の動画が13分に",
+   "summary": "AI秘書に15分の動画の編集を任せたところ、13分の動画になって戻ってきた。",
+   "url": "https://x.com/daiusami/status/2132206132404093104"
+  },
+  {
+   "source": "x",
+   "handle": "Seasons",
+   "time": "04:57",
+   "category": "事例",
+   "headline": "GrokBotがCanva資料の内容を理解し、要望に応じてページを追記",
+   "summary": "作成したCanva資料を整えてGrokBotに読み込ませ、参考データと追記内容の要点を渡すと、資料にページを追加できるようになった。",
+   "url": "https://x.com/Seasons/status/2132203239588479223",
+   "topic_key": "grok-bot-canva"
+  },
+  {
+   "source": "x",
+   "handle": "AIJapanPROJECT",
+   "time": "06:11",
+   "category": "ツール",
+   "headline": "AI秘書「Claude Duet」が正式版に、153か国とTeamプランに対応",
+   "summary": "Claude Duetが正式版となり、日本を含む153か国で順番待ちなしに利用可能になりました。有料プランが対象で、Teamプランにも対応します。",
+   "url": "https://x.com/AIJapanPROJECT/status/2132221873585090818",
+   "topic_key": "anthropic-claude-duet"
+  },
+  {
+   "source": "youtube",
+   "handle": "Hey Teco",
+   "time": "06:02",
+   "category": "ツール",
+   "headline": "Tecoが複数の顧客窓口に対応するAI従業員を提供",
+   "summary": "TecoはWhatsAppやSNS、メールなどの問い合わせに、事前に教えた情報をもとに多言語で回答します。Googleカレンダーへの予約、担当者への引き継ぎ、SNS投稿の作成にも対応します。",
+   "url": "https://www.youtube.com/watch?v=e9AVlHh--OQ"
+  },
+  {
+   "source": "web",
+   "handle": "PR TIMES",
+   "time": "20:06",
+   "category": "ツール",
+   "headline": "LIFEFUNDとサイバーフリークスが工務店向け「AI社員」ウェビナーを共催",
+   "summary": "工務店の社長向け無料ウェビナー「AI社員の60分」を、建築AI経営研究会（LIFEFUND）とAI駆動開発協会（サイバーフリークス）が12月14日に開催する。",
+   "url": "https://prtimes.jp/main/html/rd/p/000000132.000160136.html"
+  },
+  {
+   "source": "youtube",
+   "handle": "おふぃすわたなべ",
+   "time": "05:08",
+   "category": "ツール",
+   "headline": "オーダーメイドのAI社員を紹介する動画",
+   "summary": "動画タイトルは「オーダーメイドＡＩ社員」です。",
+   "url": "https://www.youtube.com/watch?v=tfr7jIX7GJw"
+  },
+  {
+   "source": "web",
+   "handle": "PR TIMES",
+   "time": "15:30",
+   "category": "ツール",
+   "headline": "MetAI、AI運営の多言語ニュースメディアを公開",
+   "summary": "MetAIが、日本のニュースをスペイン語と英語で発信する「Japón en tu Mano」を公開し、自治体・出版社向けにAI多言語メディア制作を開始しました。",
+   "url": "https://prtimes.jp/main/html/rd/p/000000040.000126494.html"
+  },
+  {
+   "source": "youtube",
+   "handle": "悠々自適生活",
+   "time": "04:50",
+   "category": "ツール",
+   "headline": "AnthropicのClaude Duetがメールや予定表を確認し、朝の報告や返信案を作成",
+   "summary": "Claude Duetはメールや予定表を自動で確認し、朝の要点報告や返信の下書きを用意する。対象プランでは追加料金なしで利用できる。",
+   "url": "https://www.youtube.com/watch?v=26D-InxuTSE",
+   "topic_key": "claude-duet-email-agent"
+  },
+  {
+   "source": "web",
+   "handle": "PR TIMES",
+   "time": "15:10",
+   "category": "ツール",
+   "headline": "My AlarmがAI営業代行の選び方・使い分けガイドを公開",
+   "summary": "My Alarm株式会社が、AI営業代行に任せる作業の切り分けや成果の測り方を扱う「2026年版」ガイドを無料公開しました。",
+   "url": "https://prtimes.jp/main/html/rd/p/000000057.000042102.html"
+  },
+  {
+   "source": "web",
+   "handle": "PR TIMES",
+   "time": "08:00",
+   "category": "ツール",
+   "headline": "ゴムマリ、経理・人事・購買などのAI-BPO新メニュー9種を提供開始",
+   "summary": "ゴムマリが、予実管理レポートを含む経理・人事・購買などの専門業務AI-BPOメニュー9種の提供を始めた。",
+   "url": "https://prtimes.jp/main/html/rd/p/000000217.000185093.html"
+  },
+  {
+   "source": "x",
+   "handle": "kabumania358",
+   "time": "06:13",
+   "category": "作り方",
+   "headline": "AI社員チームの導入効果を作業時間・品質・コストで測る方法",
+   "summary": "AI社員チームの導入効果を、作業時間・品質・コストの指標で見える化する方法を解説する記事です。",
+   "url": "https://x.com/kabumania358/status/2132222299638296818"
+  },
+  {
+   "source": "youtube",
+   "handle": "AI Unlocked",
+   "time": "06:19",
+   "category": "作り方",
+   "headline": "Make.comとOpenAIで営業リード獲得を自動化する方法",
+   "summary": "Make.com、OpenAI Assistants、Airtableを使い、見込み客探しから顧客獲得までを自動化する手順を解説する動画です。",
+   "url": "https://www.youtube.com/watch?v=fk6-jRWTT8A"
+  },
+  {
+   "source": "x",
+   "handle": "chiken_ai",
+   "time": "05:22",
+   "category": "作り方",
+   "headline": "Grok Botのボイスチャットを作戦会議や通訳に使う方法",
+   "summary": "Grok Botと声で話すボイスチャットを、作戦会議や通訳に使う方法をまとめている。会話の保存と個人情報に関する注意点も扱う。",
+   "url": "https://x.com/chiken_ai/status/2132209670244925815"
+  },
+  {
+   "source": "youtube",
+   "handle": "Recode 2 Scale",
+   "time": "05:02",
+   "category": "作り方",
+   "headline": "Two Interfaces PlaybookでClaudeのAI社員を準備する手順",
+   "summary": "無料のPlaybookでは、質問に音声で答えて、顧客・話し方・販売内容をClaudeに学習させる。週末に設定し、月曜に最初のタスクを任せる手順を案内している。",
+   "url": "https://www.youtube.com/watch?v=UQtghtSPKrQ"
+  },
+  {
+   "source": "x",
+   "handle": "079aOXRjUI16652",
+   "time": "03:56",
+   "category": "作り方",
+   "headline": "AI社員でSNS運用を代替する設計を学び、実装へ",
+   "summary": "リサーチから分析までを100円以下・1分の音声入力で進めるSNS運用設計を学習。10名体制の業務をAI社員で代替し、広告費0円でリストを伸ばす運用を自社に実装する予定です。",
+   "url": "https://x.com/079aOXRjUI16652/status/2132187833964404936"
+  }
+ ]
+}

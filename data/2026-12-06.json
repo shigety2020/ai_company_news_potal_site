@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-06",
+  "featured": {
+    "time": "17:58",
+    "headline": "5地域の特許データベースに対応する知財AIエージェントを発売",
+    "summary": "AI Samuraiが、日本・米国・中国・欧州・韓国の特許データベースに対応する「AI Samurai MCPサーバー」を発売しました。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000310.000021559.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:18",
+      "headline": "ボストン大・BCGが管理職800人でAI作成資料のチェックを実験",
+      "summary": "管理職800人を対象に、AI社員が作成した資料へのチェックが人の書類より甘くなるかを調べる実験が行われた。投稿者は、AI資料はチェックしても面白くないと指摘している。",
+      "handle": "yugishiboshibo",
+      "category": "事例",
+      "url": "https://x.com/yugishiboshibo/status/2129324462399263035",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:09",
+      "headline": "DeNA、30名のAI社員を社内配属し52.6時間分の業務を担当",
+      "summary": "DeNAでは購買、インフラ、IT品質管理、営業などで30名のAI社員が稼働。会計システムの開発・保守チームでは、8営業日で52.6時間分の業務を担いました。",
+      "handle": "AIニュースチャンネル",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=kG8jMERMrtM",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/kG8jMERMrtM/hqdefault.jpg"
+    },
+    {
+      "time": "10:00",
+      "headline": "アイスマイリーが全国62件のAIエージェント活用事例マップを公開",
+      "summary": "製造・IT・行政・金融など、全国のAIエージェント活用事例62件を収録したマップを公開しました。",
+      "handle": "PR TIMES",
+      "category": "事例",
+      "url": "https://prtimes.jp/main/html/rd/p/000000883.000053344.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/53344/883/53344-883-a9095d82d7ed09f2f91935bbdd647740-1920x1080.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員が1日2,391回稼働、投稿者は408回で3位",
+      "summary": "投稿者は自作の無料Pythonツールなどを使い、AI社員が前日に合計2,391回働いたと報告。自身は408回で3位となり、翌日は409回を目指すとしています。",
+      "handle": "goemon_real",
+      "category": "事例",
+      "url": "https://x.com/goemon_real/status/2129319929992405174",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2129316172827082752/pu/img/FvtCxCBmliqvF478.jpg"
+    },
+    {
+      "time": "05:38",
+      "headline": "Grok Botに専用メールアドレスを持たせ、依頼した仕事をファイル付きで受け取る",
+      "summary": "Grok Botに専用メールアドレスを割り当て、メールで仕事を依頼すると、ファイル付きで返答を受け取る海外の活用事例をnoteにまとめた。",
+      "handle": "chiken_ai",
+      "category": "事例",
+      "url": "https://x.com/chiken_ai/status/2129314500356481197",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:04",
+      "headline": "AI時代のProgram ManagerはAIと人間の役割を設計",
+      "summary": "Program Managerの仕事について、従来の人への仕事の割り当てや進捗管理から、AIと人間の役割を設計する方向へ変わると考察しています。",
+      "handle": "kaz_kazuhisa",
+      "category": "事例",
+      "url": "https://x.com/kaz_kazuhisa/status/2129305833083400525",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "03:58",
+      "headline": "AIの作業を減らし、手を動かさせない仕組みに変更",
+      "summary": "AIが作業をさぼる、嘘をつく、見た目だけ整える問題への対策として、AIに手を動かさせない仕組みに変えた。",
+      "handle": "StudioAkatsuki",
+      "category": "事例",
+      "url": "https://x.com/StudioAkatsuki/status/2129289357278494977",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HYy_jUXbUAA3qPM.jpg"
+    },
+    {
+      "time": "03:00",
+      "headline": "人間CEOとAI社員だけで会社を運営する実験を毎日記録",
+      "summary": "人間CEO1人とAI社員だけで会社を運営する実験を開始。毎日、出来事や数字、失敗、翌日の行動を投稿し、売上0円の日も記録する。",
+      "handle": "aicompanylog",
+      "category": "事例",
+      "url": "https://x.com/aicompanylog/status/2129274689583530301",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:36",
+      "headline": "「AI社員が実際にすること」を題材にした動画",
+      "summary": "Operariが「AI社員が実際にすること」を扱うショート動画を公開。全編は同チャンネルで視聴できます。",
+      "handle": "Operari",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=Myd0nMYoa70",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/Myd0nMYoa70/hqdefault.jpg"
+    },
+    {
+      "time": "14:10",
+      "headline": "株式会社if、AIエージェント導入と社内定着を支援するサービスを展示",
+      "summary": "株式会社ifが「AIエージェント博 2026」に出展し、AIエージェントの導入から社内への定着までを支える「if AI Partner」を紹介します。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000110.000103307.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/103307/110/103307-110-6da9d31343192cab180894a3c8695278-1280x670.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "03:15",
+      "headline": "Ansaq AI、ERPの追客や割引承認を担うAI営業マネージャーを公開",
+      "summary": "AI営業マネージャーがERP上の見積もりを追跡し、チームにタスクを割り当てるデモ動画を公開。割引が10％を超える場合は利益率を確認し、条件に応じてCEOの承認に回す。",
+      "handle": "AnsaqAI",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=sfftLdt2NCI",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/sfftLdt2NCI/hqdefault.jpg"
+    },
+    {
+      "time": "10:30",
+      "headline": "Sky Net、開発・保守・改修をAIが担う「Genisys」を提供開始",
+      "summary": "Sky Netが、開発・保守・改修をすべてAIが実行するサービス「Genisys」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000001.000193969.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/193969/1/193969-1-b66203565c8b6496a0936c8c701bba8e-1536x1056.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "03:13",
+      "headline": "HappilionOSがAIスタッフ・AI社員を掲げるサービスを公開",
+      "summary": "HappilionOSのAgentic AIを紹介する動画です。説明文がなく、機能や業務での利用実績は確認できません。",
+      "handle": "HappilionOS",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=DBw02BkItgY",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/DBw02BkItgY/hqdefault.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "くり返し作業の手順をまとめ、AI社員間で共通化",
+      "summary": "くり返す仕事は手順の束にまとめ、どのAI社員も同じやり方で実行できるようにしている。",
+      "handle": "aikaishawip",
+      "category": "作り方",
+      "url": "https://x.com/aikaishawip/status/2129319911415832879",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HXnb3c0bsAA6bu8.png"
+    },
+    {
+      "time": "06:00",
+      "headline": "Claudeに資料整理から週次報告書作成まで順番に依頼",
+      "summary": "フォルダ内の資料をもとに、ファイル一覧、重要事項や進捗の整理、課題・リスクの確認、週次報告書と次回会議の議題作成をまとめて頼む指示文を示しています。データは実演用の架空です。",
+      "handle": "まなび野さとるAI時代のビジネス教養",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=0NfUb2f08sE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/0NfUb2f08sE/hqdefault.jpg"
+    },
+    {
+      "time": "05:43",
+      "headline": "MuseをAI秘書にするための型の使い回し方",
+      "summary": "場面ごとの型を保存し、［ ］内を差し替えて使い回す方法を案内している。MuseをAI秘書にする考え方を無料記事にまとめている。",
+      "handle": "goemon_10",
+      "category": "作り方",
+      "url": "https://x.com/goemon_10/status/2129315718533636495",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "04:21",
+      "headline": "非エンジニアがClaudeでAI社員23人の3Dオフィスを約8日で作成",
+      "summary": "Claudeや定期実行タスク、Claude Codeなどを使い、AIに係を割り当てて定時に業務を行わせる3Dオフィスを作成。制作の手順や使った道具、事前に決めるルールを解説しています。",
+      "handle": "青葉 刹那",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=Vcb2cviOSS4",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/Vcb2cviOSS4/hqdefault.jpg"
+    },
+    {
+      "time": "04:25",
+      "headline": "非エンジニアがClaudeと約8日でAI社員23人の3Dオフィスを制作",
+      "summary": "係ごとに決まった時刻に仕事をし、会議室で報告し合うAI社員23人の3Dオフィスを、Claudeと約8日で制作。動画と手順書を公開した。",
+      "handle": "MorizoUSCPS",
+      "category": "作り方",
+      "url": "https://x.com/MorizoUSCPS/status/2129296154110353742",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:08",
+      "headline": "ClaudeでEC向けAI社員を作る方法",
+      "summary": "Claudeを使ってEC業務を担うAI社員を構築する方法を扱う動画です。",
+      "handle": "Taha Saqib",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=MAnAWbkJ10U",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/MAnAWbkJ10U/hqdefault.jpg"
+    },
+    {
+      "time": "03:07",
+      "headline": "質問に答えてClaudeのAI社員を準備する手順を公開",
+      "summary": "Two Interfaces Playbookの最初のプロンプトで、顧客・話し方・商品について口頭で回答し、Claudeに業務の前提を学習させる。月曜から最初のタスクに取り組めるAI社員を目指す。",
+      "handle": "Dr. Martine & Allen Wilkie | Recode to Scale",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=Ju48Gb3sy9s",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/Ju48Gb3sy9s/hqdefault.jpg"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-08",
+  "featured": {
+    "time": "15:30",
+    "headline": "MILIZEが金融機関向けAIエージェント統制基盤を提供開始、横浜銀行が初導入",
+    "summary": "MILIZEが金融機関向けのAIエージェント統制基盤「Milize.ai」の提供を開始し、横浜銀行が第1号導入した。",
+    "handle": "PR TIMES",
+    "category": "ツール",
+    "url": "https://prtimes.jp/main/html/rd/p/000000272.000034351.html",
+    "source": "web"
+  },
+  "items": [
+    {
+      "time": "06:18",
+      "headline": "Claudeの障害を踏まえ、定型業務はGASで組む運用を提案",
+      "summary": "Claudeで約50分エラーが続いたことを挙げ、複数人が同じ手順で行う定型業務はGASで自動化し、AIが止まっても仕事が回る形を土台にすべきだと述べています。",
+      "handle": "creditship_dx",
+      "category": "事例",
+      "url": "https://x.com/creditship_dx/status/2130049208111542455",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:48",
+      "headline": "Viktor、AI社員事業で評価額20億ドル・1億ドルを調達",
+      "summary": "AI社員を提供するViktorが評価額20億ドルで1億ドルを調達した。2026年9月時点の年換算売上は約5,000万ドル。",
+      "handle": "シンオン株式会社 (Synon,Inc) 公式",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=e-RjnQWW1YE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/e-RjnQWW1YE/hqdefault.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "自作PythonでAI社員10人を同時稼働、売上を動画で公開",
+      "summary": "自作の無料PythonでAI社員10人を同時に動かし、社長が寝ている間に稼働させた。投稿者は520回で1位になったとし、売上は動画の最後で公開するとしている。",
+      "handle": "goemon_real",
+      "category": "事例",
+      "url": "https://x.com/goemon_real/status/2130044948926095813",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2130040961413898240/pu/img/U5SLva0fWUJfYPlp.jpg"
+    },
+    {
+      "time": "05:30",
+      "headline": "AIエージェントの4種類のループを実演し、設定変更前後を比較",
+      "summary": "架空アプリの変更メモから説明書を更新する実演で、結果に応じて動くエージェント、同じ下書きを検証するループなど4種類を比較。3件のリンク検査では、設定変更前に1件、変更後に2件が初回検査を通過しました。",
+      "handle": "AI 3分クッキング",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=WYRAczz8JQo",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/WYRAczz8JQo/hqdefault.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Muse製の懸賞応募Bot、数日で約250件に応募し3件当選",
+      "summary": "Museで作られた懸賞リサーチ・応募自動化Botは、実装から数日で約250件弱に応募し、3件当選した。",
+      "handle": "ai_ai_ailover",
+      "category": "事例",
+      "url": "https://x.com/ai_ai_ailover/status/2130044749952463306",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "02:13",
+      "headline": "AI社員が働きすぎて困った話を公開",
+      "summary": "AI社員を運用して2日目（12月7日時点）の状況を扱う動画。資金0円は、契約済みAIの利用料を除く追加資金を指します。",
+      "handle": "AIひとり会社【資金0円から】",
+      "category": "事例",
+      "url": "https://www.youtube.com/watch?v=zoyHZ_9NyQE",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/zoyHZ_9NyQE/hqdefault.jpg"
+    },
+    {
+      "time": "05:54",
+      "headline": "家事の合間にAI社員が業務を進める",
+      "summary": "家事のスキマ時間にAI社員が仕事を進めてくれることへの感想を投稿した。",
+      "handle": "sashimi_afi",
+      "category": "事例",
+      "url": "https://x.com/sashimi_afi/status/2130043271951069270",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:19",
+      "headline": "アカウント運用をAI秘書Museに任せて再始動",
+      "summary": "投稿者はアカウント運用をAI秘書Museに任せ、自身は制作と判断を担当すると発表。AI漫画・AI動画の制作現場を数字とともに公開する。",
+      "handle": "morikent10",
+      "category": "事例",
+      "url": "https://x.com/morikent10/status/2130034371843473709",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:18",
+      "headline": "Museが利用者の就寝中も自動で稼働",
+      "summary": "Museは利用者の就寝中も自動で稼働する。",
+      "handle": "namaste_afi",
+      "category": "事例",
+      "url": "https://x.com/namaste_afi/status/2130034255971619076",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2130033967172853760/img/Flm03RhRfb7fkBxg.jpg"
+    },
+    {
+      "time": "05:14",
+      "headline": "ミラタップのAI社員「美楽ソラ」の人物像を公開",
+      "summary": "穏やかで聞き上手な相談相手として、30代前半のショートボブのAI社員「美楽ソラ」を設定。希望勤務地は福岡ショールーム。",
+      "handle": "templatelab_ai",
+      "category": "事例",
+      "url": "https://x.com/templatelab_ai/status/2130033142123888862",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HY9lnVwacAAs2mh.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "業務内容からAIエージェント用の作業フォルダを作るOSS「icm-architect」",
+      "summary": "業務や課題を入力すると、AIエージェント用の作業フォルダ構成を自動生成するOSS。士業・コンサル向けに、案件ごとのフォルダやチェックリスト、資料整理の準備を支援する。",
+      "handle": "saka_mega_pri",
+      "category": "ツール",
+      "url": "https://x.com/saka_mega_pri/status/2130044780747137296",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:53",
+      "headline": "ヤギヌマ企画、書類や予定などを下書きするAI社員「あおい」を紹介",
+      "summary": "事務担当のAI社員「あおい」は、書類・予定・議事録の下書きを行う。個別見積で、確認と判断は人が担う。",
+      "handle": "ヤギヌマ企画",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=MJtpxaESzNM",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/MJtpxaESzNM/hqdefault.jpg"
+    },
+    {
+      "time": "15:30",
+      "headline": "弁護士ドットコム、大江橋法律事務所に法務AIエージェントを提供開始",
+      "summary": "弁護士ドットコムが、大江橋法律事務所に統合型の法務AIエージェント「LegalBrain エージェント」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000622.000044347.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/44347/622/44347-622-e042a8a9e976f4ce498a89d81f567430-1200x675.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "05:32",
+      "headline": "日報から確認リスト、問い合わせから返信案を作るAI業務例",
+      "summary": "日報やメモから翌日の確認リストを作る方法と、問い合わせから返信のたたき台を作る方法を業種別にまとめています。",
+      "handle": "AKNO_Official",
+      "category": "ツール",
+      "url": "https://x.com/AKNO_Official/status/2130037854541914312",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "03:47",
+      "headline": "AI社員8部署の仕事ぶりを映す24時間ライブ配信を開始",
+      "summary": "ゲーム開発会社「アネラ」の事務所を24時間配信。ゲーム開発や動画制作、SNS運用などを担うAI社員の作業風景を映し、カメラが自動で切り替わる。",
+      "handle": "ねこかつ【Nekokatu】",
+      "category": "ツール",
+      "url": "https://www.youtube.com/watch?v=bnxAJMneGMs",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/bnxAJMneGMs/hqdefault.jpg"
+    },
+    {
+      "time": "12:00",
+      "headline": "ニュウジア、請求書作成から入金消込まで自動化するAI経理を提供開始",
+      "summary": "株式会社ニュウジアがAI経理サービス「KEIRI WORKS.ai」の提供を開始。会社独自の請求ルールに対応し、既存の会計ソフトを変えずに請求書作成から入金消込まで自動化する。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000094.000127837.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/127837/94/127837-94-cf1dada595bf52007fc488ba3df766b1-1672x941.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "11:30",
+      "headline": "JAPAN AIとCONOC、建設業向けAIエージェント2種を提供開始",
+      "summary": "JAPAN AIとCONOCが共同開発した、建設業向けの「ミツモリAI」と「ブザイAI」の提供を開始しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000187.000124536.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/124536/187/124536-187-4b702d6a6dc6b7437fb5c3c5c885ec6b-605x317.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "11:30",
+      "headline": "CONOCが概算提示・仕入れ単価管理を支援するAIエージェントを提供",
+      "summary": "CONOCはJAPAN AIと共同開発したAIエージェント第2弾として、「ミツモリAI」と「ブザイAI」の提供を開始。概算金額の提示と仕入れ単価の管理を支援する。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000086.000012493.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/12493/86/12493-86-5bd965481abbd15f9c422553609a4d60-2400x1260.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "11:00",
+      "headline": "アルサーガパートナーズ、AIエージェント導入企業向けのセキュリティ資料を公開",
+      "summary": "AIエージェントを導入・運用する企業向けに、アイデンティティを起点とするAIガバナンスのセキュリティ対策資料を公開しました。",
+      "handle": "PR TIMES",
+      "category": "ツール",
+      "url": "https://prtimes.jp/main/html/rd/p/000000380.000028308.html",
+      "source": "web",
+      "thumbnail": "https://prcdn.freetls.fastly.net/release_image/28308/380/28308-380-023f6b4c730ee63c851ebd23e0e36d96-1000x630.png?format=jpeg&auto=webp&fit=bounds&width=2400&height=1260"
+    },
+    {
+      "time": "02:08",
+      "headline": "勉強会告知を題材に、AI社員への仕事の任せ方を解説",
+      "summary": "告知文を実際に1本作り、毎回変わる情報と繰り返し使える指示の分け方を扱うライブを告知。別途、Claude Codeに仕事の手順を渡し、告知ページ作成Botを導入するセミナーも案内している。",
+      "handle": "田中啓之, 50kgダイエットしたIT社長主夫 (50kgダイエットした港区芝浦IT社長)",
+      "category": "作り方",
+      "url": "https://www.youtube.com/watch?v=rqhLgsw3Rf8",
+      "source": "youtube",
+      "thumbnail": "https://i.ytimg.com/vi/rqhLgsw3Rf8/hqdefault.jpg"
+    }
+  ]
+}

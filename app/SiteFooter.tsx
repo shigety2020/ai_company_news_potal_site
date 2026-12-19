@@ -1,12 +1,25 @@
 import CopyrightYear from "./CopyrightYear";
-import { mangaFeature } from "../lib/mangaFeature";
+import { FooterConsultButton } from "./ConsultCta";
 
 const FOOTER_LINKS = [
   { href: "https://x.com/ai_talent_dev", label: "運営者について" },
   { href: "https://forms.gle/NVbmhuNRRy4SsyrF8", label: "お問い合わせ" },
-  { href: "https://ai-talent-development.org/lp/", label: "相談窓口" },
-  { href: mangaFeature.current.workUrl, label: "マンガ" },
 ] as const;
+const FOOTER_LINKS_AFTER = [{ href: "https://chapro.jp/store/work/k1ix87o7p625", label: "マンガ" }] as const; // 一気見ページに固定
+
+function FooterLink({ href, label }: { href: string; label: string }) {
+  return (
+    <li className="site-footer-item">
+      <a className="site-footer-link" href={href} target="_blank" rel="noopener noreferrer">
+        {label}
+        <span className="site-footer-ext" aria-hidden="true">
+          ↗
+        </span>
+        <span className="sr-only">（新しいタブで開きます）</span>
+      </a>
+    </li>
+  );
+}
 
 export default function SiteFooter() {
   return (
@@ -15,20 +28,13 @@ export default function SiteFooter() {
         <nav className="site-footer-nav" aria-label="関連リンク">
           <ul className="site-footer-list">
             {FOOTER_LINKS.map((link) => (
-              <li key={link.href} className="site-footer-item">
-                <a
-                  className="site-footer-link"
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.label}
-                  <span className="site-footer-ext" aria-hidden="true">
-                    ↗
-                  </span>
-                  <span className="sr-only">（新しいタブで開きます）</span>
-                </a>
-              </li>
+              <FooterLink key={link.href} {...link} />
+            ))}
+            <li className="site-footer-item">
+              <FooterConsultButton />
+            </li>
+            {FOOTER_LINKS_AFTER.map((link) => (
+              <FooterLink key={link.href} {...link} />
             ))}
           </ul>
         </nav>

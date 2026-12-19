@@ -1,12 +1,11 @@
 import CopyrightYear from "./CopyrightYear";
 import { FooterConsultButton } from "./ConsultCta";
-import { mangaFeature } from "../lib/mangaFeature";
 
 const FOOTER_LINKS = [
   { href: "https://x.com/ai_talent_dev", label: "運営者について" },
   { href: "https://forms.gle/NVbmhuNRRy4SsyrF8", label: "お問い合わせ" },
 ] as const;
-const FOOTER_LINKS_AFTER = [{ href: mangaFeature.current.workUrl, label: "マンガ" }] as const;
+const FOOTER_LINKS_AFTER = [{ href: "https://chapro.jp/store/work/k1ix87o7p625", label: "マンガ" }] as const; // 一気見ページに固定
 
 function FooterLink({ href, label }: { href: string; label: string }) {
   return (

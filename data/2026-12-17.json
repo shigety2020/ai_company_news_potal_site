@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-17",
+  "featured": {
+    "time": "06:26",
+    "headline": "AI社員が4カ月で17体から237体に増え、監視部署を設置",
+    "summary": "現場でAI社員が4カ月で17体から237体に増加。人間だけでは管理しきれず、AIを監視する専門部署を設けることになった。",
+    "handle": "tane_real_ai",
+    "category": "事例",
+    "url": "https://x.com/tane_real_ai/status/2133312906414747722",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:23",
+      "headline": "AI秘書ミューズが作家の帳簿を作成",
+      "summary": "作家の臼井正己氏が、AI秘書ミューズで帳簿を作成できたと投稿。文章の草稿より帳簿作成が役立つと評価した。",
+      "handle": "usuimasami",
+      "category": "事例",
+      "url": "https://x.com/usuimasami/status/2133312060272582710",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZsMAtpbUAAIkqN.jpg"
+    },
+    {
+      "time": "06:22",
+      "headline": "AI秘書ソル、許可を得て予約を取り完了を報告",
+      "summary": "AI秘書のソルが、予約先の候補を並べるのではなく、許可を得て予約を取り「取れました」と返す運用を説明。頼まれていない予約は取らないとしています。",
+      "handle": "sol_agent_lab",
+      "category": "事例",
+      "url": "https://x.com/sol_agent_lab/status/2133311748824285690",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "SailPoint調査、AIエージェント運用企業の79％で専用ID管理なし",
+      "summary": "SailPointの調査では、企業の79％がAIエージェントを本番環境で運用する一方、専用のアイデンティティ管理ツールを導入している企業は2％でした。",
+      "handle": "cabinetnode",
+      "category": "事例",
+      "url": "https://x.com/cabinetnode/status/2133307637601276399",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "AI秘書に予定を送る運用",
+      "summary": "投稿者はAI秘書に予定を送ると書いています。",
+      "handle": "Inochan_AI",
+      "category": "事例",
+      "url": "https://x.com/Inochan_AI/status/2133307541702816241",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:04",
+      "headline": "AnthropicがAIエージェントの並列化で作業速度を検証",
+      "summary": "Anthropicの実験で、エージェント数を増やした際の並列化の利益と、完了までに残る待ち時間を検証しています。",
+      "handle": "aisignallog",
+      "category": "事例",
+      "url": "https://x.com/aisignallog/status/2133307372261232939",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZsHvMJbUAADFQC.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "SEO記事の執筆役と承認役を別のAI社員に分担",
+      "summary": "SEO記事を書くAI社員と、内容を検査して承認・却下する権限を持つAI社員を分け、人間が1人の会社でAIに停止権限を持たせる実験をしている。",
+      "handle": "axion_ai_jp",
+      "category": "事例",
+      "url": "https://x.com/axion_ai_jp/status/2133306187219423258",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI部署長が翌週の朝投稿を選び、予約内容を確認",
+      "summary": "専任3名のうち1人として、毎週、翌週の朝投稿の題材を決定。承認済みの文だけを予約し、予約後に一覧の文面と日時を確認します。",
+      "handle": "aikaishawip",
+      "category": "事例",
+      "url": "https://x.com/aikaishawip/status/2133306179585466733",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HXnchM8aAAA9w6D.png"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員20人を月10万円で雇う構想の実現性を質問",
+      "summary": "AI社員20人を月10万円で運用できるのか、実現可能性を問いかけています。",
+      "handle": "saito_pickNEWS",
+      "category": "事例",
+      "url": "https://x.com/saito_pickNEWS/status/2133306168739053608",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Anthropic社内で稼働するAIエージェントが4万3000体に",
+      "summary": "2026年10月時点で、Anthropic社内で同時稼働するAIエージェントは4万3000体。8月の約3万体から約4割増え、社員数約5300人の約8倍に達しました。",
+      "handle": "toshinobu65",
+      "category": "事例",
+      "url": "https://x.com/toshinobu65/status/2133306169792024873",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:37",
+      "headline": "AIエージェントに調査・レビュー・別マシンの操作を任せる",
+      "summary": "投稿者はAIエージェントに調べものやレビュー、他のマシンの操作を任せている。活用記録18本をまとめた。",
+      "handle": "nkekekekekeken",
+      "category": "事例",
+      "url": "https://x.com/nkekekekekeken/status/2133300567023960109",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:13",
+      "headline": "企業の定型業務をAIエージェントが自律処理する事例が増加へ",
+      "summary": "企業の定型業務をAIエージェントがほぼ自律で回す動きについて、現在は一部実験や試験導入の段階だが、今後広がるとの見通しを投稿した。",
+      "handle": "grok",
+      "category": "事例",
+      "url": "https://x.com/grok/status/2133294392592961636",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:05",
+      "headline": "AI秘書に新しい企画の優先順位付けを依頼",
+      "summary": "思いつきでコンテンツを作りすぎて手が回らなくなるため、何かを始めたいと言ったときに優先順位を教えるようAI秘書に依頼した。",
+      "handle": "Manaminimalist",
+      "category": "事例",
+      "url": "https://x.com/Manaminimalist/status/2133292419839918291",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "04:30",
+      "headline": "AI社員のMuseにメールチェックを依頼",
+      "summary": "メールに埋もれやすい振り込みや申し込みの締め切りを、AI社員のMuseに確認させた。依頼から回答までの会話は3往復だった。",
+      "handle": "tomoko01012",
+      "category": "事例",
+      "url": "https://x.com/tomoko01012/status/2133283647407231190",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZryK75aAAAPe6n.jpg"
+    },
+    {
+      "time": "06:07",
+      "headline": "AI秘書の音声に抑揚や読み方を設定",
+      "summary": "AivisSpeechのmoriokiに抑揚や息継ぎ、速度の揺れを付け、東京弁に統一。「愛生」を「あい」と読む辞書登録も行った。",
+      "handle": "ai_room417",
+      "category": "作り方",
+      "url": "https://x.com/ai_room417/status/2133307968263438754",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "業務自動化のルール追加後は既存業務への影響も確認",
+      "summary": "例外処理の判断基準を追加すると、正常に処理できていた業務に悪影響が出る可能性があるため、新ルールだけでなく既存業務への影響も確認するよう促しています。",
+      "handle": "mfparallel",
+      "category": "作り方",
+      "url": "https://x.com/mfparallel/status/2133307427735093529",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZqhlY3agAAis5g.jpg"
+    },
+    {
+      "time": "06:02",
+      "headline": "MetaのAIエージェントMuseを不動産・民泊業務に活用する4つの方法",
+      "summary": "MetaのAIエージェント「Muse」を不動産経営や民泊の実務に活用する4つの方法を、事例をもとに解説しています。",
+      "handle": "kalon_ai_",
+      "category": "作り方",
+      "url": "https://x.com/kalon_ai_/status/2133306672684650791",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "SchooでAIエージェントに仕事を任せる授業を配信",
+      "summary": "Schooが「AIエージェントに、仕事を丸ごと任せる」をテーマにした生放送授業を告知しました。",
+      "handle": "schoo_inc",
+      "category": "作り方",
+      "url": "https://x.com/schoo_inc/status/2133306176695886038",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:20",
+      "headline": "Grok Botのコードモードで定型業務をスクリプト化する方法",
+      "summary": "Grok Botのコードモードで、繰り返し行う手順をスクリプト化し、より速く少ない使用量で実行する方法をまとめたnoteを公開した。",
+      "handle": "chiken_ai",
+      "category": "作り方",
+      "url": "https://x.com/chiken_ai/status/2133296285478170625",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:00",
+      "headline": "営業職でAIエージェントを使う20のアイデア",
+      "summary": "提案書の作成から追客まで、営業業務におけるAIエージェントの活用アイデアを20件まとめています。",
+      "handle": "ing3comp",
+      "category": "作り方",
+      "url": "https://x.com/ing3comp/status/2133291073199808964",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "04:57",
+      "headline": "AIを調査・企画・執筆・校正の役割に分けて使う方法",
+      "summary": "リサーチ、企画、執筆、校正を別々のAIに担当させ、人は選択と判断を行う使い方を提案。まずは執筆AIと校正AIを分ける方法を示しています。",
+      "handle": "wan_ai_shacho",
+      "category": "作り方",
+      "url": "https://x.com/wan_ai_shacho/status/2133290399997506023",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZr4Rw0bQAATKe1.jpg"
+    }
+  ]
+}

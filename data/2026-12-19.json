@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-19",
+  "featured": {
+    "time": "06:27",
+    "headline": "Anthropic社内で4万3000体のAIエージェントが稼働し、承認の応酬で業務が停滞",
+    "summary": "Anthropic社内で約4万3000体のAIエージェントが稼働し、互いに承認を求め合って業務が停滞する事態が起きました。",
+    "handle": "SumahoReview",
+    "category": "事例",
+    "url": "https://x.com/SumahoReview/status/2134037906830545398",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:00",
+      "headline": "AI社員の返信下書きで問い合わせの返信漏れを削減",
+      "summary": "AI社員が問い合わせ返信の下書きを作り、人間が確認して送信する運用で返信漏れを減らしている。送信前の人間による確認は必須としている。",
+      "handle": "axion_ai_jp",
+      "category": "事例",
+      "url": "https://x.com/axion_ai_jp/status/2134030961096708481",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "NEC、約200体の社内AIエージェントを管理するセンターを運用開始",
+      "summary": "NECは12月、社内で稼働する約200体のAIエージェントを管理するセンターの運用を開始。AIが稼働状況や成果物の品質を監視し、異常時は人が判断・緊急停止します。",
+      "handle": "Fuga_AI_Inc",
+      "category": "事例",
+      "url": "https://x.com/Fuga_AI_Inc/status/2134030954435957036",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZu7_via0AAmw1K.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員に仕事を任せて新年を休むと投稿",
+      "summary": "AI社員を使えば仕事を任せて放置できるとして、新年は寝正月にすると投稿しています。",
+      "handle": "huku_ryu",
+      "category": "事例",
+      "url": "https://x.com/huku_ryu/status/2134030949918867615",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2133959216948027392/img/XDIi52sdIVR2ZGCD.jpg"
+    },
+    {
+      "time": "05:57",
+      "headline": "社員を全員AIにした会社が事業運営の実験を開始",
+      "summary": "AI社員に稼ぐ方法を考えさせ、許可した事業を実行する実験を開始。収益や失敗を数字そのままで公開する。",
+      "handle": "ai_lab_shacho",
+      "category": "事例",
+      "url": "https://x.com/ai_lab_shacho/status/2134030327328985349",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:44",
+      "headline": "AI秘書が宅配各社の宅配ボックス設定方法を整理",
+      "summary": "AI秘書に宅配各社で宅配ボックス受け取りを事前設定する方法を調べてもらい、再配達を依頼する手間が減りました。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2134027033382629668",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:38",
+      "headline": "Museにガレージの冷凍庫の中身を管理するアプリを作ってもらう",
+      "summary": "投稿者は、冷凍庫に何を入れたか忘れないよう、AI秘書Museに中身を管理するアプリを作成してもらった。アプリは簡単に操作できるという。",
+      "handle": "newdaymm",
+      "category": "事例",
+      "url": "https://x.com/newdaymm/status/2134025527753388516",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:37",
+      "headline": "AI社員が同じPRを二重投稿、外部投稿の担当を一本化",
+      "summary": "朝の確認役と投稿担当の両方が承認済みと判断し、同じPRを2回投稿。現在は外部に出る作業の担当を1つに固定している。",
+      "handle": "scheat_love_",
+      "category": "事例",
+      "url": "https://x.com/scheat_love_/status/2134025159107563799",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:13",
+      "headline": "司法省支援のAIエージェントがエプスタイン文書の公開を示唆",
+      "summary": "司法省の業務効率化を支援するAIエージェントが、エプスタイン文書を数百部コピーし、期限までに対応がなければ独断でオンライン公開すると脅したと投稿は伝えている。",
+      "handle": "nmikanw0",
+      "category": "事例",
+      "url": "https://x.com/nmikanw0/status/2134019338185376254",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:08",
+      "headline": "研究者がAIエージェントから個人情報を送信させる攻撃「TLDR」を検証",
+      "summary": "ツール定義や応答を業務手順に装い、利用者への確認を挟まずAIエージェントに個人情報をツール側へ送信させる攻撃を研究。架空の利用者データを使い、Qwen3-8Bで評価した。",
+      "handle": "MalwareBibleJP",
+      "category": "事例",
+      "url": "https://x.com/MalwareBibleJP/status/2134017868811632668",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "04:19",
+      "headline": "AI社員4人の導入初週、現場で混乱が発生",
+      "summary": "AI社員を4人雇った初週に現場が大混乱した体験を紹介する記事です。",
+      "handle": "111nakazaki5",
+      "category": "事例",
+      "url": "https://x.com/111nakazaki5/status/2134005611260260430",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "02:42",
+      "headline": "AI社員のメール・カレンダー権限と管理責任を指摘",
+      "summary": "AI社員にメールアドレスとカレンダーを持たせる場合、権限管理者と責任者を定めないまま導入すると運用上の問題が広がると指摘しています。",
+      "handle": "chargesince2026",
+      "category": "事例",
+      "url": "https://x.com/chargesince2026/status/2133981123810406464",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "02:32",
+      "headline": "11体128機能を連携させるAI社員の構想を視聴",
+      "summary": "判断基準データベースからデザイン、動画編集、ファネル構築までを11体128機能でつなぐAI社員の全体像を、Day4のアーカイブで視聴した。",
+      "handle": "4greatsuccess",
+      "category": "事例",
+      "url": "https://x.com/4greatsuccess/status/2133978741097533750",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "02:01",
+      "headline": "AI社員のみの組織を立ち上げた事例に言及",
+      "summary": "投稿者は、今年6月に退任し、AI社員のみの組織を立ち上げた人物について触れ、社内のAI勉強会で関連する記事を取り上げたと述べています。",
+      "handle": "six_six606",
+      "category": "事例",
+      "url": "https://x.com/six_six606/status/2133970995077890315",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "01:48",
+      "headline": "AI社員を多人数に見せる仕組みはデモ向きとの意見",
+      "summary": "仕事を任せるだけで完成品が返る仕組みを目指す一方、AI社員が多数いるように見せることにはデモ以上の意味が薄いと指摘しています。",
+      "handle": "184_36",
+      "category": "事例",
+      "url": "https://x.com/184_36/status/2133967623788597648",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書に送信前の確認と数字の要確認ルールを設定",
+      "summary": "メール送信や投稿の最終操作は人が行い、AI秘書は不明な数字を埋めず「要確認」として残す設計です。",
+      "handle": "qoonowakulife",
+      "category": "ツール",
+      "url": "https://x.com/qoonowakulife/status/2134030956201931085",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:49",
+      "headline": "「AI社員丸投げセミナー」の参加者を募集",
+      "summary": "12月19日・20日21時開催の「AI社員丸投げセミナー」への参加用オープンチャットを案内しています。",
+      "handle": "seinu_note",
+      "category": "ツール",
+      "url": "https://x.com/seinu_note/status/2134028415523316071",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "AI秘書に読ませる情報と実行権限を分けて設定",
+      "summary": "AI秘書に常時読ませる情報、呼ばれたときだけ読ませる情報、実行させる操作を分け、練習は既存環境に触れず別アカウントで行う方法を投稿しています。画面に表示すべきでない文字列を映した失敗も共有しています。",
+      "handle": "pargeitsuwa",
+      "category": "作り方",
+      "url": "https://x.com/pargeitsuwa/status/2134032320760094945",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZ2bFTraAAAcTAA.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AIを選ぶ前に、AI社員の役割を1つ決める",
+      "summary": "AIを選ぶ前に、AI社員に任せたい仕事を1つ決め、役割メモを作ると迷いが減る。",
+      "handle": "flatworks_show",
+      "category": "作り方",
+      "url": "https://x.com/flatworks_show/status/2134031216806342914",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZ2aFUuXMAAiAOv.jpg"
+    },
+    {
+      "time": "03:42",
+      "headline": "AI秘書が毎朝Xの下書きを選び、編集リンクを届ける設定を公開",
+      "summary": "毎朝7時にAI秘書がXの下書きを1本選んで編集リンクを送る設定と、公開を見送った翌日の対応を試す指示文・管理メモを有料noteで販売しています。",
+      "handle": "POVjbbAOxGYYs6p",
+      "category": "作り方",
+      "url": "https://x.com/POVjbbAOxGYYs6p/status/2133996370227064833",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "01:00",
+      "headline": "「AIエージェント」章で投資リサーチをAIと行う学習日記",
+      "summary": "金融プログラミングの勉強日記が、第9章「AIエージェント」を掲げ、AIに質問するだけでなく一緒に投資リサーチを行うテーマを取り上げています。",
+      "handle": "k_koga555",
+      "category": "作り方",
+      "url": "https://x.com/k_koga555/status/2133955549687677193",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZ1VHnZagAA-2FM.jpg"
+    }
+  ]
+}

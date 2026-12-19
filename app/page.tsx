@@ -3,7 +3,8 @@ import { preload } from "react-dom";
 import { findAdjacentDates, issueOrdinal } from "../lib/daily";
 import MangaFeature from "./MangaFeature";
 import ThumbImg from "./thumb-img";
-import { ConsultBox, HeaderConsultButton } from "./ConsultCta";
+import { HeaderConsultButton } from "./ConsultCta";
+import ConsultBox from "./ConsultBox";
 
 export const dynamic = "force-dynamic";
 

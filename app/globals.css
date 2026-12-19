@@ -754,8 +754,6 @@ img {
   white-space: nowrap;
   letter-spacing: 0.02em;
 }
-.masthead-cta .ext { font-size: 11px; line-height: 1; }
-.masthead-cta .lbl-pc { display: none; }
 .masthead-cta:hover { background: var(--heading); color: #fff; }
 .masthead-cta:focus-visible,
 .consult-box-btn:focus-visible,
@@ -763,7 +761,6 @@ img {
 header.masthead.bn-head { align-items: center; }
 @media (max-width: 1023px) {
   /* SP: 「↗」なし。ロゴは画面幅に合わせて少し小さくし、ボタンと重ならないようにする */
-  .masthead-cta .ext { display: none; }
   .masthead .logo { font-size: clamp(17px, 5.2vw, 22px); letter-spacing: 0.02em; }
   .masthead .logo-lockup { gap: 6px; }
   .masthead-title-row { min-height: 44px; align-items: center; }
@@ -781,8 +778,6 @@ header.masthead.bn-head { align-items: center; }
   .masthead-left .masthead-brand { grid-column: 1; }
   .masthead-left .tagline-row { grid-column: 2; grid-row: 1; align-self: center; width: auto; }
   .masthead-cta { min-height: 48px; padding: 0 20px; font-size: 14px; }
-  .masthead-cta .lbl-pc { display: inline; }
-  .masthead-cta .lbl-sp { display: none; }
 }
 
 /* #18: 記事一覧の下・フッターの上の相談の箱（ユイ 18-1 画面案） */
@@ -858,4 +853,120 @@ header.masthead.bn-head { align-items: center; }
   .consult-box-lead { font-size: 15px; }
   .consult-box-actions { grid-column: 2; gap: 20px; margin-top: 0; }
   .consult-box-btn { min-height: 52px; padding: 0 32px; font-size: 16px; }
+}
+
+/* LINE公式への相談導線：相談ボタンはポップアップを開くボタン */
+.masthead-cta,
+.consult-box-btn {
+  font-family: inherit;
+  cursor: pointer;
+}
+.site-footer-btn {
+  width: 100%;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+@media (min-width: 1024px) {
+  .site-footer-btn { width: auto; }
+}
+/* SP（<=1023px）：「LINEで相談する」をロゴの横に1行で収める。ロゴは画面幅に合わせて少し小さくする */
+@media (max-width: 1023px) {
+  .masthead { gap: 8px; }
+  .masthead-cta { padding: 0 8px; font-size: 12px; letter-spacing: 0; }
+  .masthead .logo { font-size: clamp(15px, 4.6vw, 19px); letter-spacing: 0; }
+  .masthead .logo-lockup { gap: 5px; }
+  .masthead .logo-mark { flex-basis: 22px; width: 22px; height: 22px; font-size: 14px; }
+}
+
+/* 共通の相談ポップアップ（ユイ指定の見た目） */
+.consult-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+  overflow-y: auto;
+}
+.consult-modal {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin: 0;
+  padding: 24px;
+  background: #fff;
+  border-top: 3px solid var(--heading);
+  border-radius: 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+.consult-modal-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--heading);
+  font-family: inherit;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+.consult-modal-title {
+  padding-right: 28px;
+  color: var(--heading);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.consult-modal-body {
+  margin-top: 12px;
+  color: var(--body);
+  font-size: 14px;
+  line-height: 1.8;
+  text-align: left;
+}
+.consult-modal-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 20px;
+  padding: 0 16px;
+  background: #06c755;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  text-align: center;
+}
+.consult-modal-line .ext { font-size: 12px; }
+.consult-modal-line:hover { background: #05b34c; }
+.consult-modal-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+.consult-modal-close:focus-visible,
+.consult-modal-line:focus-visible,
+.site-footer-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 1024px) {
+  .consult-modal-backdrop { padding: 32px; }
+  .consult-modal { padding: 32px; }
+  .consult-modal-title { font-size: 20px; }
+  .consult-modal-body { font-size: 15px; }
 }

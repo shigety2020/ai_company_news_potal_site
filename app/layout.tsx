@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import SiteFooter from "./SiteFooter";
+import { ConsultModal } from "./ConsultCta";
 
 const NOTO_CSS =
   "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap";
@@ -58,6 +59,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body>
         {children}
         <SiteFooter />
+        <ConsultModal />
         <Analytics />
       </body>
     </html>

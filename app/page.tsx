@@ -378,8 +378,11 @@ export default async function Home({
   const featured = data.featured;
   const featuredKey = featured ? itemKey(featured) : null;
   const allItems = data.items.filter((item) => itemKey(item) !== featuredKey);
-  // #17-1: TOP（?date= なし）だけ、マンガ枠と #01 の形にする。?date= の日付のまとめ・空の日は今までどおり。
-  const isTop = !hasDateParam && !isEmptyIssue;
+  // #17-1: TOP は、マンガ枠と #01 の形にする。
+  // 最新日の ?date=<最新日> も TOP と同じ扱いにする（前号の「次号」やバックナンバーの最新日から来たとき）。
+  // それより前の ?date= のまとめ・空の日は今までどおり。
+  const isLatestDate = isLatestIssue && data.date === latest.date;
+  const isTop = (!hasDateParam || isLatestDate) && !isEmptyIssue;
   const lead = isTop ? featured : null;
   // TOP は #01 + 一覧19件 = 20件。一覧が19件を超える分は、表示順（カテゴリ順）の最後から外す。
   const keptKeys = lead
@@ -574,8 +577,8 @@ export default async function Home({
         </main>
       </div>
     </div>
-    {/* #18: 相談の箱は TOP（?date= なし）だけ。過去のまとめ（?date=）には出さない。 */}
-    {!hasDateParam && <ConsultBox />}
+    {/* #18: 相談の箱は TOP（?date= なし）と最新日の ?date= だけ。それより前のまとめ（?date=）には出さない。 */}
+    {(!hasDateParam || isTop) && <ConsultBox />}
     </>
   );
 }

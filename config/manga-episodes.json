@@ -2,6 +2,7 @@
   "episodes": [
     {
       "episode": 6,
+      "startDate": "2026-12-20",
       "title": "振り返りと次のトライ",
       "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/b3zupf5i4whl",
       "summary": "仕組みが回り始めたのに、やりたかった仕事が毎週残っている——ひとり社長の次の悩みを描いた第6話。ふりかえりのボードを4列にし、来週のトライを2つに絞る進め方と、そのまま使える指示文を紹介します。",
@@ -10,6 +11,7 @@
     },
     {
       "episode": 5,
+      "startDate": "2026-12-13",
       "title": "朝会とボードで回す",
       "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/o1nwauyshjan",
       "summary": "役割を決めたのに、チームとして回っていない——ひとり社長の次の悩みを描いた第5話。朝会・ボード3列・金曜のふりかえりで、1週間の仕事をチームで回す仕組みと、そのまま使える指示文を紹介します。",
@@ -18,23 +20,39 @@
     },
     {
       "episode": 4,
+      "startDate": "2026-12-06",
       "title": "社長の仕事は判断すること",
-      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/10amm6madg87"
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/10amm6madg87",
+      "summary": "段取りの仕事は回り始めたのに、「作る仕事」だけが社長に残ってしまう——ひとり社長の次の悩みを描いた第4話。社長は判断、アヤは段取り、装は作る、と役割で分ける仕組みと、そのまま使える指示文を紹介します。",
+      "image": "/manga/ep04.webp",
+      "imageAlt": "ビジネスマンガ『AI社員、入社しました』第4話「社長の仕事は判断すること」の紹介画像"
     },
     {
       "episode": 3,
+      "startDate": "2026-11-29",
       "title": "ひとり社長には、『仕事』が多すぎる",
-      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/5wdlvza23g6t"
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/5wdlvza23g6t",
+      "summary": "AI社員が頑張ってくれているのに、仕事が減らない——ひとり社長の新しい悩みを描いた第3話。届いた仕事を全部ボードに出して優先順に並べ、何から手をつけるかを決める仕組みと、そのまま使える指示文を紹介します。",
+      "image": "/manga/ep03.webp",
+      "imageAlt": "ビジネスマンガ『AI社員、入社しました』第3話「ひとり社長には、『仕事』が多すぎる」の紹介画像"
     },
     {
       "episode": 2,
+      "startDate": "2026-11-22",
       "title": "社長の記憶は「仕組み」でフォロー",
-      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/razy6lvutsgn"
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/razy6lvutsgn",
+      "summary": "誰に、いつ連絡したか、自分の記憶だけでは分からなくなってきた——連絡管理の悩みを描いた第2話。AI秘書アヤが、連絡の空いた順に並べて「今日連絡する3件」だけを決める仕組みと、そのまま使える指示文を紹介します。",
+      "image": "/manga/ep02.webp",
+      "imageAlt": "ビジネスマンガ『AI社員、入社しました』第2話「社長の記憶は「仕組み」でフォロー」の紹介画像"
     },
     {
       "episode": 1,
+      "startDate": "2026-11-15",
       "title": "AIは「道具」じゃなく「社員」",
-      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/tpu19tm4s6mb"
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/tpu19tm4s6mb",
+      "summary": "人手が足りない。でも、人は増やせない——小さな会社の社長の悩みから始まる第1話。AIを道具ではなく「社員」として迎え、名前と役割を与えてスクラムで仕事を進める、物語の始まりを紹介します。",
+      "image": "/manga/ep01.webp",
+      "imageAlt": "ビジネスマンガ『AI社員、入社しました』第1話「AIは「道具」じゃなく「社員」」の紹介画像"
     }
   ]
 }

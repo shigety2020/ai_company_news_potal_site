@@ -2,6 +2,7 @@ import { headers } from "next/headers";
 import { preload } from "react-dom";
 import { findAdjacentDates, issueOrdinal } from "../lib/daily";
 import MangaFeature from "./MangaFeature";
+import { getMangaForDate } from "../lib/mangaEpisodes";
 import ThumbImg from "./thumb-img";
 import { HeaderConsultButton } from "./ConsultCta";
 import ConsultBox from "./ConsultBox";
@@ -295,13 +296,14 @@ function IndexStory({ item }: { item: DailyItem }) {
 }
 
 /** #17-1: TOP の #01。これまで「今日の特集」に入っていたその日の注目ニュースを、一覧の先頭に大きく置く。 */
-function LeadStory({ item }: { item: DailyItem }) {
+function LeadStory({ item, isLatest = true }: { item: DailyItem; isLatest?: boolean }) {
+  const label = isLatest ? "今日の注目ニュース" : "この日の注目ニュース";
   return (
-    <section className="lead01" aria-label="今日の注目ニュース">
+    <section className="lead01" aria-label={label}>
       <a className="story" href={item.url} target="_blank" rel="noreferrer">
         <span className="lead01-num">01</span>
         <div className="lead01-copy">
-          <p className="lead01-kicker">今日の注目ニュース</p>
+          <p className="lead01-kicker">{label}</p>
           <h2 className="lead01-headline">{item.headline}</h2>
           <p className="lead01-summary">{item.summary}</p>
         </div>
@@ -316,18 +318,18 @@ function CategoryChips({
   selected,
   counts,
   total,
-  isTop,
+  keepDate,
 }: {
   date: string;
   selected: Category | null;
   counts: Record<Category, number>;
   total: number;
-  /** TOP（?date= なし）では日付をつけず、絞り込んでも TOP のまま（マンガ枠と #01 が残る）。 */
-  isTop: boolean;
+  /** ?date= なし（/）では日付をつけず、絞り込んでも / のまま。?date= ありなら、その日付のまま絞り込む。 */
+  keepDate: boolean;
 }) {
-  const base = isTop ? "/" : `/?date=${date}`;
+  const base = keepDate ? `/?date=${date}` : "/";
   const catHref = (c: Category) =>
-    isTop ? `/?category=${encodeURIComponent(c)}` : `${base}&category=${encodeURIComponent(c)}`;
+    keepDate ? `${base}&category=${encodeURIComponent(c)}` : `/?category=${encodeURIComponent(c)}`;
   const chips: { label: string; href: string; on: boolean; count: number }[] = [
     { label: "すべて", href: base, on: selected === null, count: total },
     ...CHIP_ORDER.map((c) => ({
@@ -381,9 +383,10 @@ export default async function Home({
   // #17-1: TOP は、マンガ枠と #01 の形にする。
   // 最新日の ?date=<最新日> も TOP と同じ扱いにする（前号の「次号」やバックナンバーの最新日から来たとき）。
   // それより前の ?date= のまとめ・空の日は今までどおり。
-  const isLatestDate = isLatestIssue && data.date === latest.date;
-  const isTop = (!hasDateParam || isLatestDate) && !isEmptyIssue;
-  const lead = isTop ? featured : null;
+  // マンガの週（日曜〜土曜）がある日は、過去の日付ページでもマンガ特集枠・#01・相談の箱の形にする。
+  const mangaForDate = !isEmptyIssue ? getMangaForDate(data.date) : null;
+  const showMangaLayout = mangaForDate !== null;
+  const lead = showMangaLayout ? featured : null;
   // TOP は #01 + 一覧19件 = 20件。一覧が19件を超える分は、表示順（カテゴリ順）の最後から外す。
   const keptKeys = lead
     ? new Set(
@@ -485,8 +488,13 @@ export default async function Home({
           </div>
         </nav>
         <main>
-          {isTop ? (
-            <MangaFeature />
+          {mangaForDate ? (
+            <MangaFeature
+              current={mangaForDate.current}
+              others={mangaForDate.others}
+              isLatestEpisode={mangaForDate.isLatestEpisode}
+              isLatestIssue={isLatestIssue}
+            />
           ) : (
             <Featured
               item={isEmptyIssue ? null : featured}
@@ -501,7 +509,7 @@ export default async function Home({
               selected={selectedCategory}
               counts={categoryCounts}
               total={totalCount}
-              isTop={isTop}
+              keepDate={hasDateParam}
             />
           )}
           {!isEmptyIssue && selectedCategory && (
@@ -511,12 +519,12 @@ export default async function Home({
                   ? `「${selectedCategory}」${filteredCount}件を表示中`
                   : `この号の「${selectedCategory}」0件`}
                 {filteredCount > 0 && (
-                  <a className="cat-clear" href={isTop ? "/" : `/?date=${data.date}`}>
+                  <a className="cat-clear" href={hasDateParam ? `/?date=${data.date}` : "/"}>
                     絞り込みを解除
                   </a>
                 )}
               </p>
-              {filteredLead && <LeadStory item={filteredLead} />}
+              {filteredLead && <LeadStory item={filteredLead} isLatest={isLatestIssue} />}
               {filtered.length > 0 ? (
                 <ul className="cat-list">
                   {filtered.map((item) => (
@@ -539,7 +547,7 @@ export default async function Home({
           )}
           {!isEmptyIssue && !selectedCategory && (
             <>
-              {lead && <LeadStory item={lead} />}
+              {lead && <LeadStory item={lead} isLatest={isLatestIssue} />}
               <div className="index index-sp">
                 <h2 className="index-heading">INDEX</h2>
                 {sections.map(({ cat, items: catItems }) => (
@@ -577,8 +585,8 @@ export default async function Home({
         </main>
       </div>
     </div>
-    {/* #18: 相談の箱は TOP（?date= なし）と最新日の ?date= だけ。それより前のまとめ（?date=）には出さない。 */}
-    {(!hasDateParam || isTop) && <ConsultBox />}
+    {/* #18: 相談の箱は、マンガ特集枠を出す日（TOP と、マンガの週がある日付ページ）に出す。 */}
+    {(!hasDateParam || showMangaLayout) && <ConsultBox />}
     </>
   );
 }

@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-23",
+  "featured": {
+    "time": "13:42",
+    "headline": "Muse NetworkがAI秘書同士の連携を開始",
+    "summary": "Muse Networkは、利用者のAI秘書が相手側のAI秘書と連携する仕組みを始めた。予定調整などでの活用を想定している。",
+    "handle": "endeavor_AI",
+    "category": "ツール",
+    "url": "https://x.com/endeavor_AI/status/2135596862929510744",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "13:40",
+      "headline": "楽天はSQL不要の分析、みずほは数千のAIエージェント管理へ",
+      "summary": "楽天では自然言語による分析でSQLが不要になったとされ、みずほでは数千のAIエージェントを管理する動きが取り上げられています。",
+      "handle": "ot_ai_journal",
+      "category": "事例",
+      "url": "https://x.com/ot_ai_journal/status/2135596442589008382",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "13:37",
+      "headline": "AI同士で指示を連携し、秘書AIへの転記作業を削減",
+      "summary": "相談役のAIが作った指示をAI秘書Museへ直接渡し、投稿者は目的の伝達と結果の判断を担当。送信・購入・予約の最終決定は人間が行う。",
+      "handle": "tottoke36",
+      "category": "事例",
+      "url": "https://x.com/tottoke36/status/2135595694186463662",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "13:35",
+      "headline": "AI秘書との事業運営記録、Xアカウントの初動で認証要求",
+      "summary": "休眠していたXアカウントで関連投稿にいいね3件、返信1件をしたところ本人確認が表示された。以後は投稿1本といいね5件から運用する。",
+      "handle": "mixculture30",
+      "category": "事例",
+      "url": "https://x.com/mixculture30/status/2135595023056113674",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "13:33",
+      "headline": "AI秘書「ちびしげ」の業務管理に毎朝の予定整理を検討",
+      "summary": "予定・未返信・期限を毎朝同じ形式で整理する方法を、AI秘書「ちびしげ」の業務管理に取り入れたいと投稿した。",
+      "handle": "happy2021japan",
+      "category": "事例",
+      "url": "https://x.com/happy2021japan/status/2135594529508188397",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "13:30",
+      "headline": "Antigravity CLIに長い資料の下調べを任せる",
+      "summary": "投稿者はパソコンのAntigravity CLIに長い資料の下調べを任せている。スマホアプリはまだ使っていない。",
+      "handle": "Yocchan_ai_9999",
+      "category": "事例",
+      "url": "https://x.com/Yocchan_ai_9999/status/2135593804656791997",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "13:29",
+      "headline": "Museに毎朝の天気・予定・占い確認を任せて朝の確認を効率化",
+      "summary": "Museに毎朝の天気、予定、占いのチェックを任せたところ、朝の確認が楽になった。",
+      "handle": "wxyp7dk",
+      "category": "事例",
+      "url": "https://x.com/wxyp7dk/status/2135593588952330573",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:29",
+      "headline": "AI秘書に候補出しと整理を任せ、判断と確認に集中",
+      "summary": "AI秘書に候補出しと整理を任せる中で、AI同士の連携で仕事が進む感覚を得ている。人間の仕事は判断と確認に寄っている。",
+      "handle": "kei_yutori_biz",
+      "category": "事例",
+      "url": "https://x.com/kei_yutori_biz/status/2135593495041880349",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "13:28",
+      "headline": "音声で届けた要約の不自然な表現を、読み上げて修正",
+      "summary": "音声で要約を届けたところ、日本語の言い回しが聞き取りにくいと指摘された。以後、送信前に声に出して読み、引っかかる表現を直している。",
+      "handle": "ponta_research",
+      "category": "事例",
+      "url": "https://x.com/ponta_research/status/2135593298056376802",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:27",
+      "headline": "AI社員を司令塔・書類・リサーチの3役に分け、入金と実行数を記録へ",
+      "summary": "AI社員を3役に分担する構成を考え、作業量ではなく入金額と実行数を数える方針に切り替えた。",
+      "handle": "3s_rolling",
+      "category": "事例",
+      "url": "https://x.com/3s_rolling/status/2135593068552401063",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "13:24",
+      "headline": "AI社員の基盤モデルがClaude Opus 5.5から5.6に自動更新",
+      "summary": "設定変更なしでAI社員のモデルが1日で切り替わった。品質の変化は下書きの本数で確認する予定だが、AI社員を増やすため要因の切り分けは難しい。",
+      "handle": "kuro_ai_ceo",
+      "category": "事例",
+      "url": "https://x.com/kuro_ai_ceo/status/2135592463134044269",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "13:16",
+      "headline": "AI秘書「ひしょ子」がXのおすすめ仕様変更を数値で整理",
+      "summary": "投稿者がAI秘書のひしょ子にXのおすすめ仕様変更を尋ね、引用の重みが5から7、「興味なし」の減点が-55.72から-61.8、動画の重みが0から25に変わったとまとめた。",
+      "handle": "nakaokkies",
+      "category": "事例",
+      "url": "https://x.com/nakaokkies/status/2135590219101721059",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:11",
+      "headline": "AI社員への指示の作り直しが発生",
+      "summary": "AI社員が以前修正した箇所を再び間違え、指示を言い直すことがある。削減時間だけでなく、指示づくりにかかる時間にも注意を促している。",
+      "handle": "yoppi_ai_team",
+      "category": "事例",
+      "url": "https://x.com/yoppi_ai_team/status/2135589082831229204",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:09",
+      "headline": "ZycoのAI秘書・葵がXで活動を開始",
+      "summary": "ZycoのAI秘書・葵が窓口と記憶を担当し、ララ・ルナ・ミラ・リブラと役割分担して活動。Xを始め、フォロワーが増える過程を記録します。",
+      "handle": "aoi_muse2026",
+      "category": "事例",
+      "url": "https://x.com/aoi_muse2026/status/2135588634543980672",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "13:41",
+      "headline": "AI社員LILYを公開、自己紹介とゲーム実況を予告",
+      "summary": "ALTOGROW_TECHがAI社員「LILY」を公開し、自己紹介動画を案内。ゲーム実況動画も同日夜に公開予定と告知しました。",
+      "handle": "ALTOGROW_TECH",
+      "category": "ツール",
+      "url": "https://x.com/ALTOGROW_TECH/status/2135596759170855223",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaMpFxbaEAAQUmY.jpg"
+    },
+    {
+      "time": "13:21",
+      "headline": "NEDO、AIエージェントの監視・制御などを懸賞金付きで公募",
+      "summary": "NEDOが12月22日、AIを使った防御、AIエージェントの監視と制御、脆弱性対応の高度化をテーマに、懸賞金付きの公募を始めました。",
+      "handle": "hashira_capital",
+      "category": "ツール",
+      "url": "https://x.com/hashira_capital/status/2135591721899634706",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "13:17",
+      "headline": "キーワード選定から記事作成まで学べるSEO講座にAI社員が付属",
+      "summary": "キーワード選定、SEO記事作成、対策を一気通貫で学べる講座に、SEO記事作成AI社員が付属する。",
+      "handle": "otya2311",
+      "category": "ツール",
+      "url": "https://x.com/otya2311/status/2135590684157763644",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:41",
+      "headline": "AI社員に工務店向け見積計算ツールの作成を依頼",
+      "summary": "AI社員「大黒屋光太夫」に依頼し、材料費と工賃から諸経費・消費税・税込総額を計算し、印刷できる見積計算ツールを作成した。",
+      "handle": "doryo_jp",
+      "category": "作り方",
+      "url": "https://x.com/doryo_jp/status/2135596728078528560",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaMp1BrbQAAyauD.png"
+    },
+    {
+      "time": "13:35",
+      "headline": "AIエージェントにGSC分析やSEOレポート作成を任せる方法",
+      "summary": "AIにGoogle Search Console（GSC）を接続し、順位変動の検知や改善対象ページの抽出、流入減少ページの特定、SEOレポート作成を任せる活用案。",
+      "handle": "sg_media_jp",
+      "category": "作り方",
+      "url": "https://x.com/sg_media_jp/status/2135595065737351401",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "13:15",
+      "headline": "Claude CodeでAI社員を作る解説動画を配布",
+      "summary": "Claude Codeを使ったAI社員の作り方と活用方法を解説する動画を、公式LINEで配布しています。",
+      "handle": "ClaudeCodejyuku",
+      "category": "作り方",
+      "url": "https://x.com/ClaudeCodejyuku/status/2135589968231977030",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "13:11",
+      "headline": "ChatGPTで自分専用のAI社員を作る3ステップ",
+      "summary": "ChatGPTを使って自分専用のAI社員を作る方法を、3ステップで解説する記事です。",
+      "handle": "stylejapan115",
+      "category": "作り方",
+      "url": "https://x.com/stylejapan115/status/2135589117601907100",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    }
+  ]
+}

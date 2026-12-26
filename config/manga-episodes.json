@@ -1,6 +1,15 @@
 {
   "episodes": [
     {
+      "episode": 7,
+      "startDate": "2026-12-27",
+      "title": "新しい仲間が3人",
+      "articleUrl": "https://chapro.jp/store/user/shigety-ai-talent-dev/articles/4z50qkcecdiy",
+      "summary": "得意なことが違う3人のAI社員、結・雪・虹を迎える第7話。最初の仕事をひとつずつ渡し、判断の根拠・選べる案・確かめたいことを持ち帰る進め方と、納品前の確認をAIに任せるときにそのまま使える指示文を紹介します。",
+      "image": "/manga/ep07.webp",
+      "imageAlt": "ビジネスマンガ『AI社員、入社しました』第7話「新しい仲間が3人」の紹介画像"
+    },
+    {
       "episode": 6,
       "startDate": "2026-12-20",
       "title": "振り返りと次のトライ",

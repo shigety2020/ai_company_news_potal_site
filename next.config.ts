@@ -2,14 +2,11 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // e: TOC thumbnails come from many hosts (X, PR TIMES, YouTube, company sites),
-  // so allow any https host and resize to ~display size. Failures fall back in
-  // app/thumb-img.tsx (original URL, then /thumb-fallback).
+  // Vercel の画像最適化（/_next/image）は使わない（Hobby の無料枠で変換 0 のまま）。
+  // 外部のサムネは元の配信元から直接読み込み、X の画像は name=small にする（lib/thumbUrl.ts）。
+  // 読み込めないときは app/thumb-img.tsx で元の URL、次に /thumb-fallback に切り替える。
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "**" }],
-    // Thumbnails of a past issue do not change; keep resized copies longer
-    // (fewer re-transformations on Vercel). Upstream may send no-store.
-    minimumCacheTTL: 2678400,
+    unoptimized: true,
   },
   async rewrites() {
     return [

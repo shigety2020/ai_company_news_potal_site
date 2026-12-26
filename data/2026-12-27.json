@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-27",
+  "featured": {
+    "time": "06:29",
+    "headline": "ChatGPTとClaudeをキャラクター化し、サポートや分析を担当するAI社員に",
+    "summary": "ChatGPTは「つむぎ」と名付けてサポート7役、Claudeは情報整理・分析・文章添削を担当するドーベルマンとしてキャラクター化した。",
+    "handle": "utaneko2job",
+    "category": "事例",
+    "url": "https://x.com/utaneko2job/status/2136937345538531763",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:24",
+      "headline": "AI社員の活用に懸念を示す投稿",
+      "summary": "AI社員の導入や活用を見て、問題がないのかと懸念を示しています。",
+      "handle": "kasoutuka_daiou",
+      "category": "事例",
+      "url": "https://x.com/kasoutuka_daiou/status/2136936211474534584",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:03",
+      "headline": "AI事務所の「ポイ活工場」が2日間で327ポイントを獲得",
+      "summary": "アンケート、くじ、クイズをAIが自動巡回する「ポイ活工場」を稼働させ、2日間で327ポイントを獲得した。",
+      "handle": "hirakki",
+      "category": "事例",
+      "url": "https://x.com/hirakki/status/2136931024739480061",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:58",
+      "headline": "AI社員の企画担当とチェック担当を分けて運用",
+      "summary": "AI社員5人に仕事を分担させた結果、企画とチェックを同じ担当にすると自己評価が甘くなりがちなため、役割を分けている。",
+      "handle": "ai_shain5",
+      "category": "事例",
+      "url": "https://x.com/ai_shain5/status/2136929772806799474",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:27",
+      "headline": "Meta Museの誤作動を巡り利用者への責任集中が問題に",
+      "summary": "Meta Museで無断送信や誤取引、データ削除などが起きた場合、利用者が単独で責任を負うとする補足利用規約を巡り、免責問題が再燃しました。",
+      "handle": "hayato_ai_help",
+      "category": "事例",
+      "url": "https://x.com/hayato_ai_help/status/2136921855445619026",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:21",
+      "headline": "AI秘書がチラシから予定を登録し、配信の期限も確認",
+      "summary": "AI秘書がコンサートのチラシから日時と会場を読み取って予定に登録し、重なった配信のアーカイブ期限も確認。両方を楽しめる段取りになりました。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2136920333932450286",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:13",
+      "headline": "秘書チャッピーが商標を調査し、複合商標を検討",
+      "summary": "DANKE ENTERTAINMENTの知的財産管理部門で、秘書チャッピーがJ-PlatPatを使い、COCONEとKOHAKUの商標を調査。既存商標との抵触リスクを受け、複合商標を検討することにした。",
+      "handle": "danke6379",
+      "category": "事例",
+      "url": "https://x.com/danke6379/status/2136918367407927765",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "04:56",
+      "headline": "AI秘書が文献調査を手伝い、依頼した人が夢中に",
+      "summary": "文献調査をAI秘書に頼んだ人が、深夜まで文献と格闘するうちに調査を面白がるようになった。",
+      "handle": "JABU_RANI",
+      "category": "事例",
+      "url": "https://x.com/JABU_RANI/status/2136914148575617422",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "04:40",
+      "headline": "三豊市、国産LLM「tsuzumi 2」で行政業務のAIエージェント導入を実証",
+      "summary": "香川県三豊市が、国産大規模言語モデル「tsuzumi 2」を使った行政業務向けAIエージェントの導入実証を行います。",
+      "handle": "manadoublemanba",
+      "category": "事例",
+      "url": "https://x.com/manadoublemanba/status/2136909987855347950",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "03:55",
+      "headline": "個人AI秘書で情報の非対称性を克服できる可能性",
+      "summary": "各個人がAI秘書を持つことで、これまで埋まらなかった情報の非対称性を克服できる可能性があると述べている。",
+      "handle": "Buriki_Gadget",
+      "category": "事例",
+      "url": "https://x.com/Buriki_Gadget/status/2136898814103736565",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "03:46",
+      "headline": "通知に「YO！」と返す、品質チェックに厳しいAI社員",
+      "summary": "通知のたびに「YO！」と返すAI社員を開発中。ノリのよさと、妥協のない厳しい品質チェックを両立している。",
+      "handle": "QLyun35332",
+      "category": "事例",
+      "url": "https://x.com/QLyun35332/status/2136896442870669376",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "03:10",
+      "headline": "AI社員の評価を翌日の業務指示に反映",
+      "summary": "AI社員の評価や業務報告を、Codexの再開と初売上に向けた具体的な業務指示につなげています。",
+      "handle": "mameshibamendak",
+      "category": "事例",
+      "url": "https://x.com/mameshibamendak/status/2136887368024219797",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "01:40",
+      "headline": "AI社員5人の役割分担について質問",
+      "summary": "AI社員5人を企画・実装・レビューのように分担しているのか、投稿者が質問しています。",
+      "handle": "HelloMuse_1",
+      "category": "事例",
+      "url": "https://x.com/HelloMuse_1/status/2136864754627154211",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:00",
+      "headline": "iPhoneからClaude Codeに依頼できるアプリなど4つを紹介",
+      "summary": "T3 CodeでiPhoneからClaude Codeに仕事を頼み、OrcaをAI秘書として使う方法など、離れた場所から家のMacを操作するためのツールを挙げています。",
+      "handle": "kouranokame7",
+      "category": "ツール",
+      "url": "https://x.com/kouranokame7/status/2136915083586580791",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "02:54",
+      "headline": "AI社員用にMac miniを注文",
+      "summary": "AI社員用のPCとしてMac miniを注文。AIのコストを抑えたい顧客の要望を想定し、AI活用に取り組む。",
+      "handle": "MILINO_CREATE",
+      "category": "ツール",
+      "url": "https://x.com/MILINO_CREATE/status/2136883425399406663",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hae5iSUbsAA1S5n.jpg"
+    },
+    {
+      "time": "02:26",
+      "headline": "AlisaがCRMの重複顧客データのマージを支援",
+      "summary": "Alisaは、重複登録された顧客の会社名・住所・電話番号を確認して統合する作業を支援する。",
+      "handle": "HoangKagawa",
+      "category": "ツール",
+      "url": "https://x.com/HoangKagawa/status/2136876222298914876",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hae1mQraYAEGSw9.jpg"
+    },
+    {
+      "time": "01:54",
+      "headline": "Claude CodeやCodexで使えるAIエージェント運用スキルを公開",
+      "summary": "SKILL.md形式のAIエージェント運用スキルを公開。導入前に、入手元・同梱スクリプト・「入れたら即実行」の指示の有無を確認する3点を挙げている。",
+      "handle": "drdaip",
+      "category": "ツール",
+      "url": "https://x.com/drdaip/status/2136868211765526918",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AIに電話の出だしやメール返信の下書きを作らせる方法",
+      "summary": "電話では相手と用件を伝えて最初のひと言を考えてもらい、迷うメールはAI秘書に貼って下書きを作成。内容を読み直してから自分で送ります。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2136930055515246750",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "04:58",
+      "headline": "AI秘書同士の予定調整で増える負担と、任せる境界を考察",
+      "summary": "AI秘書同士に予定調整を任せると、調整コストがなくなるのではなく移転すると説明。任せる・任せない・確認する・止める境界の設計を扱っています。",
+      "handle": "NoteCcm42090",
+      "category": "作り方",
+      "url": "https://x.com/NoteCcm42090/status/2136914611987481026",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:53",
+      "headline": "Kurage AI Mailでメール業務を手順書どおりにAI処理",
+      "summary": "注文・問合せ・出荷連絡のメールを、会社の手順書どおりにAIが進める方法と電子書籍を案内しています。",
+      "handle": "xb_bittensor",
+      "category": "作り方",
+      "url": "https://x.com/xb_bittensor/status/2136913420511477883",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "03:45",
+      "headline": "ChatGPT・Zapier・Notionで作業を1時間から15分に短縮",
+      "summary": "ChatGPTでアイデアを出し、Zapierで自動化フローを作成し、Notionに情報を整理する手順を紹介。これにより作業が1時間から15分で終わるとしています。",
+      "handle": "motelogic_man",
+      "category": "作り方",
+      "url": "https://x.com/motelogic_man/status/2136896282803544540",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    }
+  ]
+}

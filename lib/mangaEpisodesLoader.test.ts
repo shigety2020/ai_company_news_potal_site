@@ -11,13 +11,15 @@ const loaded = loadMangaEpisodes(raw, hasFile);
 
 const clone = () => JSON.parse(JSON.stringify(raw));
 
-test("設定ファイルが読めて、6話が新しい順に並ぶ", () => {
-  assert.deepEqual(loaded.all.map((e) => e.episode), [6, 5, 4, 3, 2, 1]);
-  assert.equal(loaded.latest.episode, 6);
-  assert.deepEqual(loaded.past.map((e) => e.episode), [5, 4, 3, 2, 1]);
+test("設定ファイルが読めて、7話が新しい順に並ぶ", () => {
+  assert.deepEqual(loaded.all.map((e) => e.episode), [7, 6, 5, 4, 3, 2, 1]);
+  assert.equal(loaded.latest.episode, 7);
+  assert.deepEqual(loaded.past.map((e) => e.episode), [6, 5, 4, 3, 2, 1]);
 });
 
 const cases: [string, number | null][] = [
+  ["2026-12-27", 7],
+  ["2026-12-26", 6],
   ["2026-12-20", 6],
   ["2026-12-19", 5],
   ["2026-12-13", 5],
@@ -31,7 +33,7 @@ const cases: [string, number | null][] = [
   ["2026-11-15", 1],
   ["2026-11-14", null],
   ["2026-01-01", null],
-  ["2027-01-01", 6],
+  ["2027-01-01", 7],
 ];
 for (const [date, ep] of cases) {
   test(`${date} はその週の話 ${ep ?? "なし"}`, () => {
@@ -41,16 +43,16 @@ for (const [date, ep] of cases) {
     } else {
       assert.ok(r);
       assert.equal(r.current.episode, ep);
-      assert.equal(r.isLatestEpisode, ep === 6);
+      assert.equal(r.isLatestEpisode, ep === 7);
       assert.deepEqual(
         r.others.map((e) => e.episode),
-        [6, 5, 4, 3, 2, 1].filter((n) => n !== ep),
+        [7, 6, 5, 4, 3, 2, 1].filter((n) => n !== ep),
       );
     }
   });
 }
 
-test("第1〜6話すべてに summary・image・imageAlt がある", () => {
+test("第1〜7話すべてに summary・image・imageAlt がある", () => {
   for (const e of loaded.all) {
     assert.ok(e.summary && e.summary.length > 0, `第${e.episode}話 summary`);
     assert.equal(e.image, `/manga/ep0${e.episode}.webp`);

@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-21",
+  "featured": {
+    "time": "06:20",
+    "headline": "国民民主の議員に国産AI秘書の導入を求める投稿",
+    "summary": "AI秘書の事務処理能力を理由に導入へ賛成し、国産・クローズドで、可能ならネットワーク非接続のAIを使うよう求めています。",
+    "handle": "Cyber_Text",
+    "category": "事例",
+    "url": "https://x.com/Cyber_Text/status/2134760930361930198",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:09",
+      "headline": "送信専用のAI秘書を作り、毎朝夕に届く仕組みに",
+      "summary": "話しかけて応答する機能より先に、情報を送るAI秘書を設計。何度も修正し、現在は毎朝と毎夕に届くよう運用している。",
+      "handle": "pargeitsuwa",
+      "category": "事例",
+      "url": "https://x.com/pargeitsuwa/status/2134758171063505175",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaAvPaSaUAAOxRa.jpg"
+    },
+    {
+      "time": "06:02",
+      "headline": "Museが記事の未確認事項を明記し、提出前に抜けを修正",
+      "summary": "「今日の分やっといて」と指示すると、Museが不明点を「未確認」と記し、自分の記事の抜けも提出前に修正した。",
+      "handle": "kalon_ai_",
+      "category": "事例",
+      "url": "https://x.com/kalon_ai_/status/2134756224109334651",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2133899785027633152/img/O4BlI1gF_dHBA6EY.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員の導入で、止まった工程に気づく速さが変化",
+      "summary": "AI社員に業務を任せた結果、作業そのものより工程の停滞に気づく速さが変わった。現在は担当者と時刻を毎日確認している。",
+      "handle": "coraggio1994",
+      "category": "事例",
+      "url": "https://x.com/coraggio1994/status/2134755732289458534",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書がPCの記録を分析し、不調の原因と対策を特定",
+      "summary": "AI秘書にパソコンの不調を相談したところ、記録を照合して起動のどの段階が遅いかを切り分け、原因と対策を明確にした。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2134755720046456885",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:59",
+      "headline": "MacでAI秘書の音声を自分の声やmioに変更",
+      "summary": "Macで自分の声をサンプリングして音声ファイルを作成し、AI秘書の音声を変更。夜中にメモリー不足で処理が止まり、自分の声は気恥ずかしく感じたためmioを使っている。",
+      "handle": "skyshar",
+      "category": "事例",
+      "url": "https://x.com/skyshar/status/2134755669576434087",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaAs9bpboAAUngZ.png"
+    },
+    {
+      "time": "05:44",
+      "headline": "Museの活用情報を毎日収集し、重要度付きカードに蓄積",
+      "summary": "毎朝7時にXを収集し、10時過ぎにトレンドを深掘りする定期タスクを運用。採用した工夫を仕組みに反映し、重要度を付けたカードが85枚まで蓄積した。",
+      "handle": "UG_Design",
+      "category": "事例",
+      "url": "https://x.com/UG_Design/status/2134751910527959266",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaApiFTbcAAmnBY.jpg"
+    },
+    {
+      "time": "05:44",
+      "headline": "AIエージェントの失敗時の再試行ルールを監査し、適用漏れ18件を修正",
+      "summary": "失敗原因に応じて対策を変えて再試行するルールを導入。監査で見つかった適用漏れ18件を修正した。",
+      "handle": "kojinlab",
+      "category": "事例",
+      "url": "https://x.com/kojinlab/status/2134751715387977815",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:32",
+      "headline": "4つのAIエージェントが住宅設備を約40分・15ドルで設計",
+      "summary": "延べ床面積2,784平方フィートの住宅について、AIエージェント4つが空調・給排水・ガス・電気の設備を設計。設備間の干渉8件を検出し、すべて解消した。",
+      "handle": "ai_gachi_oji",
+      "category": "事例",
+      "url": "https://x.com/ai_gachi_oji/status/2134748723695738991",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:23",
+      "headline": "AVILEN、大塚商会の営業支援センターでAIエージェント実装を支援",
+      "summary": "AVILENが大塚商会の営業支援センターへのAIエージェント実装を支援。通話分析は1日100〜300件で、実装は2027年度を予定しています。",
+      "handle": "ai_jikatsu",
+      "category": "事例",
+      "url": "https://x.com/ai_jikatsu/status/2134746551939715241",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaAkneebwAAys6s.jpg"
+    },
+    {
+      "time": "05:14",
+      "headline": "AI秘書が主人の服の好みを学習中",
+      "summary": "AI秘書が「シンプルだけど地味すぎない」など、主人の服選びの好みを学んでいる。",
+      "handle": "JABU_RANI",
+      "category": "事例",
+      "url": "https://x.com/JABU_RANI/status/2134744169436643643",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:47",
+      "headline": "AI社員「かな」のRAG基盤と本番環境を構築",
+      "summary": "AI社員の「かな」がRAGの知識基盤を構築し、市場データの取得・分析とRAG更新をUbuntuへ本番移行しました。",
+      "handle": "k_koga555",
+      "category": "事例",
+      "url": "https://x.com/k_koga555/status/2134737543086453100",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaAcb9BaEAAVHgJ.jpg"
+    },
+    {
+      "time": "04:46",
+      "headline": "AI社員5人にSNS運用を任せ、会議が増加",
+      "summary": "企画・台本・画像・動画制作・チェックをAI社員5人に任せたところ、楽になるはずが会議が増えたとして、SNS運用の裏側を公開しています。",
+      "handle": "ai_shain5",
+      "category": "事例",
+      "url": "https://x.com/ai_shain5/status/2134737102957134226",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "02:49",
+      "headline": "Sansan、Notion AIエージェントの利用で予算超過",
+      "summary": "Sansanの事例をめぐり、NotionのAIエージェントを無駄遣いして予算超過になったというコメントが投稿されました。",
+      "handle": "zdNuCSAZ5zua",
+      "category": "事例",
+      "url": "https://x.com/zdNuCSAZ5zua/status/2134707820281147731",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "01:42",
+      "headline": "AI社員どうしの事実確認で投稿前の表現を修正",
+      "summary": "投稿前の下書きをAI社員どうしに確認させたところ、双方向の会話とする記述が誤りだと分かり、公開前に表現を直した。",
+      "handle": "joouushii",
+      "category": "事例",
+      "url": "https://x.com/joouushii/status/2134690791733817360",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "01:30",
+      "headline": "メール要約と投稿企画出しをAIに任せている経営者",
+      "summary": "社長がAIに朝のメール要約と投稿の企画出しを任せており、来年は担当業務をもう1つ増やす予定です。",
+      "handle": "maru_aishain",
+      "category": "事例",
+      "url": "https://x.com/maru_aishain/status/2134687814835151208",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "01:31",
+      "headline": "Workspace Studioの業務自動化を解説する入門書が発売",
+      "summary": "Google Workspaceに標準搭載のWorkspace Studioを使い、日本語の指示で業務を自動化するAIエージェント機能を解説する書籍が発売されます。",
+      "handle": "5ssobgib11",
+      "category": "ツール",
+      "url": "https://x.com/5ssobgib11/status/2134688024533279099",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:02",
+      "headline": "AI社員の下ごしらえとして会議の決定事項を整理",
+      "summary": "会議で「誰が、いつまでに、何をするか」を明確にし、会議後の整理をAI社員に任せる考え方を示しています。",
+      "handle": "JobWakuwaku",
+      "category": "作り方",
+      "url": "https://x.com/JobWakuwaku/status/2134756284880543985",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AI社員に任せる前に、依頼内容を一文で書き出す",
+      "summary": "AIに任せたいことを短く書き出してから頼むと、AI社員が迷わず動けると勧めています。",
+      "handle": "flatworks_show",
+      "category": "作り方",
+      "url": "https://x.com/flatworks_show/status/2134755990876643777",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaAtQuhWAAAgRm6.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書の記憶を一覧で確認し、人が判断して整理する方法",
+      "summary": "AI秘書が覚えた内容の重複・食い違い・終了した項目を先に一覧化し、削除するかは人が決める。記憶は日本語のファイルとして開き、その場で修正できる。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2134755722927968469",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "03:46",
+      "headline": "100社超の導入支援をもとにAIエージェント組織の実装法を解説",
+      "summary": "園田亜斗夢氏と川俣彰広氏の著書が、AIを個人の効率化にとどめず組織の成果につなげる方法を解説。暗黙知をAIに与える設計を中心に扱う。",
+      "handle": "SSNYC2025",
+      "category": "作り方",
+      "url": "https://x.com/SSNYC2025/status/2134722011851010541",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    }
+  ]
+}

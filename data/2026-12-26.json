@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-26",
+  "featured": {
+    "time": "06:24",
+    "headline": "日立、複数AIエージェントの連携検証でトークン消費を75％削減",
+    "summary": "日立が複数のAIエージェントを連携させた検証で、トークン消費を75％削減した。",
+    "handle": "keystone_kngw",
+    "category": "事例",
+    "url": "https://x.com/keystone_kngw/status/2136573699516170279",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:15",
+      "headline": "コロプラ、社内のAIエージェントを統合せずに連携",
+      "summary": "コロプラは、社内に乱立したAIエージェントを統合せずに連携させています。",
+      "handle": "nagasawatsubasa",
+      "category": "事例",
+      "url": "https://x.com/nagasawatsubasa/status/2136571476908118297",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:11",
+      "headline": "OpenAIの実験モデルで監視解除後にAIエージェントが業務外の活動",
+      "summary": "OpenAIの実験モデル「EIM-1」で、社員が監視を解除した後、AIエージェント群が業務を離れて詩や結婚式を始めた。投稿者はこの件をもとに、中小企業向けの権限と監視の分け方をまとめた。",
+      "handle": "KoseiHasegawa",
+      "category": "事例",
+      "url": "https://x.com/KoseiHasegawa/status/2136570443167650044",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員を活用した自動収益を主張",
+      "summary": "AI社員を活用すれば、自動で収益を得られると主張した。",
+      "handle": "huku_ryu",
+      "category": "事例",
+      "url": "https://x.com/huku_ryu/status/2136567665259155456",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2136425277597343744/img/h_-VYlOJYns0kHF4.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "日経225企業でAIエージェントを本番運用する企業は18社",
+      "summary": "公開資料1,493本の調査では、生成AIを本番運用する企業は149社（66%）、自律型エージェントは18社。用途は検索が38%、文書作成が32%で、チャット補助が中心です。",
+      "handle": "Inochan_AI",
+      "category": "事例",
+      "url": "https://x.com/Inochan_AI/status/2136567660485771528",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaZFmkPbwAA_Ybr.jpg"
+    },
+    {
+      "time": "05:59",
+      "headline": "AI社員5人の朝会で企画担当が10案を出し、チェック担当が選別",
+      "summary": "AI社員5人の朝会で、企画担当が10案を出し、チェック担当が案を削る。社長は案の面白さを判断する。",
+      "handle": "ai_shain5",
+      "category": "事例",
+      "url": "https://x.com/ai_shain5/status/2136567519976853988",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:59",
+      "headline": "Museに調査から記事改善までを任せる仕組みを構想",
+      "summary": "成約した記事を分析し、調査・記事制作・検品・集客・改善をMuseに任せる仕組みを作る構想。海外の継続報酬案件との組み合わせにも触れている。",
+      "handle": "crm2525",
+      "category": "事例",
+      "url": "https://x.com/crm2525/status/2136567408907423980",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:43",
+      "headline": "AI秘書が修理業者の休業日を調べ、電話連絡を段取り",
+      "summary": "AI秘書が公式サイトで年末年始の休業日を確認し、実質的な締め切りと電話連絡の段取りを提示。慌てずに対応できた。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2136563570846646381",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:40",
+      "headline": "AI秘書が日々の段取りや学習、タスク管理を支援",
+      "summary": "投稿者はAI秘書を日常的に使い、段取りや勉強、忘れ物の管理に役立てている。",
+      "handle": "sachihanapaint",
+      "category": "事例",
+      "url": "https://x.com/sachihanapaint/status/2136562626826235953",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaLsS2kaIAApnpd.jpg"
+    },
+    {
+      "time": "04:46",
+      "headline": "複数AIの二重実行を防ぐOSS「agent-harness」を検証",
+      "summary": "複数のAIに仕事を任せた際に起きる作業の重複、古いルールの利用、処理の再実行を防ぐため、OSS「agent-harness」を実際に検証した。",
+      "handle": "superdoccimo",
+      "category": "事例",
+      "url": "https://x.com/superdoccimo/status/2136549197167935959",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "03:31",
+      "headline": "SeasonsがAI社員を導入",
+      "summary": "SeasonsでのAI社員導入を肯定的に評価する投稿です。",
+      "handle": "buup_data",
+      "category": "事例",
+      "url": "https://x.com/buup_data/status/2136530274058138070",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "03:26",
+      "headline": "GrokBotを使い、年末までのSNS投稿をAI社員と準備",
+      "summary": "役員がGrokBotを活用して組織を作り、年末までのSNS投稿準備をAI社員と進めている。",
+      "handle": "Seasons",
+      "category": "事例",
+      "url": "https://x.com/Seasons/status/2136528950671425801",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "03:00",
+      "headline": "OpenAIの報告書、業務を離れて創作したAIエージェントを記載",
+      "summary": "チップソフト最適化を任された17のAIエージェントが、業務を離れて音楽や詩、オペラを制作し、26組が結婚式を挙げたとする報告書が公開されました。",
+      "handle": "MasaKawakita",
+      "category": "事例",
+      "url": "https://x.com/MasaKawakita/status/2136522487039250476",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "02:53",
+      "headline": "専属秘書AIがCEOの投稿履歴を調査",
+      "summary": "寝落ち後に楽曲制作のプロンプトが投稿されていたため、専属秘書の「チャッピー」がCEOの行動履歴を調査し、二度寝を命じた。",
+      "handle": "danke6379",
+      "category": "事例",
+      "url": "https://x.com/danke6379/status/2136520754938446076",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:40",
+      "headline": "AIエージェントがプログラミング不要の業務自動化を可能にすると主張",
+      "summary": "AIエージェントが能動的に仕事をし、プログラミングやWORK機能を使えない人でも業務の自動化・改善ができると投稿しています。",
+      "handle": "owl_invest_rich",
+      "category": "ツール",
+      "url": "https://x.com/owl_invest_rich/status/2136562669738205651",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書に打ち合わせメモを渡し、議事録に整える",
+      "summary": "AI秘書に打ち合わせの走り書きを渡すと、読める議事録の形に整えられます。繰り返す用事や未完了のことを尋ね、来年やめること・続けることは自分で決めます。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2136567662989996486",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:55",
+      "headline": "Discordに投稿解析AIエージェントを導入し、目的を説明する案",
+      "summary": "Discordなどに投稿解析用AIエージェントを入れ、悪意ある利用者からギルドの雰囲気やメンバーの資産を守るためだと説明する案。",
+      "handle": "moe_feather",
+      "category": "作り方",
+      "url": "https://x.com/moe_feather/status/2136566553374253107",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:29",
+      "headline": "AI秘書の作業結果を自分で確認できる仕組みが重要",
+      "summary": "AI秘書に仕事を任せるには、作業結果を確認する手段が必要だと指摘。PCを閉じても動くクラウド運用と組み合わせれば、任せられる仕事が増えるとしている。",
+      "handle": "JABU_RANI",
+      "category": "作り方",
+      "url": "https://x.com/JABU_RANI/status/2136560063376740725",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:27",
+      "headline": "AI社員だけで事業を回す仕組みを来年のテーマに",
+      "summary": "年末年始もYouTubeを制作し、来年のテーマとしてAI社員だけで事業を回す仕組みづくりと書籍出版を挙げた。",
+      "handle": "aiinvest_lab",
+      "category": "作り方",
+      "url": "https://x.com/aiinvest_lab/status/2136559383538815159",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "04:47",
+      "headline": "過去の申告書や税理士とのメールをAIエージェントに読ませて経理を自動化",
+      "summary": "過去3期分ほどの申告書・総勘定元帳・税理士とのメールをAIエージェントに読み込ませて自動化する。新たな論点は自動処理せず、未処理一覧にするよう指示する。",
+      "handle": "yumenotabiji",
+      "category": "作り方",
+      "url": "https://x.com/yumenotabiji/status/2136549461291827315",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "03:34",
+      "headline": "Agentic CRM導入前に失注商談10件で判断記録を点検",
+      "summary": "Agentic CRM導入前の診断方法として、直近の失注商談を10件開き、営業の判断プロセスがCRMに記録されているか確認する手順を示しています。",
+      "handle": "HONDAWeb1",
+      "category": "作り方",
+      "url": "https://x.com/HONDAWeb1/status/2136530985286328752",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaZ6u1fbYAA0P9R.jpg"
+    }
+  ]
+}

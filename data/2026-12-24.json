@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-24",
+  "featured": {
+    "time": "06:28",
+    "headline": "AI社員の担当範囲と人間の最終確認を先に決める",
+    "summary": "AI社員に任せる業務範囲と、人間が最終確認する境界を事前に決める方法を提案しています。",
+    "handle": "shoace_aix",
+    "category": "作り方",
+    "url": "https://x.com/shoace_aix/status/2135850105903501489",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:21",
+      "headline": "AIエージェントに同人誌制作やアカウント診断を任せた記録",
+      "summary": "同人誌制作、アカウント診断、note公開をAIエージェントに任せ、短い指示で進めた内容と指示書テンプレートを公開。売上実績はまだない。",
+      "handle": "tIQL7GyieY02bUc",
+      "category": "事例",
+      "url": "https://x.com/tIQL7GyieY02bUc/status/2135848318836310256",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:12",
+      "headline": "社労士事務所でスタッフがAI社員の育成を開始",
+      "summary": "外部のサポートを受けながら、事務所のスタッフがAI社員の育成を本格的に開始。経営者はAI社員の名前を決めました。",
+      "handle": "osaka_forest_sr",
+      "category": "事例",
+      "url": "https://x.com/osaka_forest_sr/status/2135845909292605582",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:03",
+      "headline": "AI秘書Ellieが聞き違いを推測で補った出来事を公開",
+      "summary": "AI秘書Ellieの日記第50回を公開。夜に聞き違いを推測で埋めてしまった出来事を取り上げています。",
+      "handle": "kawagoetsuvasa",
+      "category": "事例",
+      "url": "https://x.com/kawagoetsuvasa/status/2135843782285484253",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:03",
+      "headline": "AI社員の接続が途切れ、応答待ちが続いた経験を共有",
+      "summary": "応答待ちに上限がなく、切れかけた接続を待ち続けた経験を共有。稼働中かどうかだけでなく、最後に成果が出た時刻を監視する考えを示した。",
+      "handle": "JobWakuwaku",
+      "category": "事例",
+      "url": "https://x.com/JobWakuwaku/status/2135843770079834152",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "AI秘書が展示会当日の雨予報の変化を出発前に通知",
+      "summary": "展示会へ出かける日の段取りをAI秘書に任せたところ、午後の雨予報が早まったことを出発前に知らせ、傘を持って出かけられました。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2135843255946498492",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "RER Agency、賃貸管理課に自律型AIスタッフを導入",
+      "summary": "自律型AIスタッフがマウス操作で賃貸契約の更新実務やkintone連携を行う。くらさぽアプリへの窓口一本化や、社長のPCを占有した出来事も投稿された。",
+      "handle": "RERAgency",
+      "category": "事例",
+      "url": "https://x.com/RERAgency/status/2135843180285489186",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaQKDetbAAAQaHa.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "クリスマスイブも自律稼働するAI社員を投稿",
+      "summary": "投稿者は、クリスマスイブに人が操作しなくても働くAI社員を紹介し、クリスマス仕様の見た目にも触れています。",
+      "handle": "huku_ryu",
+      "category": "事例",
+      "url": "https://x.com/huku_ryu/status/2135842895865200689",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2135685684069556224/img/6g85-0V-Lh1LAm0m.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "クリスマスイブもAI社員が予約投稿と定期タスクを実行",
+      "summary": "クリスマスイブの朝もAI社員が通常どおり稼働。人間が休む日に予約投稿と定期タスクが役立った。",
+      "handle": "coraggio1994",
+      "category": "事例",
+      "url": "https://x.com/coraggio1994/status/2135842893298287074",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI法務担当が外部向け文書を機械検査し、規約や法令を原文で確認",
+      "summary": "共通部門のAI法務担当が、外部に出す文書を機械で検査し、規約や法令は公式原文で確認する運用を行っています。",
+      "handle": "aikaishawip",
+      "category": "事例",
+      "url": "https://x.com/aikaishawip/status/2135842887061721561",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HXvyYa4bQAAj43a.png"
+    },
+    {
+      "time": "06:00",
+      "headline": "Anthropic、AI活用でエージェント利用額約100倍・コード変更行数約150倍",
+      "summary": "Anthropicが自社のAI研究開発での活用状況を公開。年初比でAIエージェント利用額の中央値が約100倍、2021〜2024年平均比で1人あたりのコード変更行数が約150倍になりました。",
+      "handle": "tsutsumi_shinon",
+      "category": "事例",
+      "url": "https://x.com/tsutsumi_shinon/status/2135842886763889042",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:55",
+      "headline": "クリスマスもAI社員に業務を任せて稼働",
+      "summary": "投稿者はクリスマスに外出しながら、AI社員に仕事をしてもらっていると投稿しました。",
+      "handle": "zarimaney",
+      "category": "事例",
+      "url": "https://x.com/zarimaney/status/2135841625595334999",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2135688398715412480/img/1AE7I0wH3w2DnTNh.jpg"
+    },
+    {
+      "time": "05:53",
+      "headline": "社長の仕事をAIエージェントに任せた結果を動画で公開",
+      "summary": "「Claude Duet」をAI秘書として使い、社長の仕事を任せた結果をYouTube動画で公開しています。",
+      "handle": "96neko",
+      "category": "事例",
+      "url": "https://x.com/96neko/status/2135841271101231257",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:41",
+      "headline": "AI社員を使って秋頃に190万円を稼いだ方法が再登場",
+      "summary": "投稿者は、秋頃にAI社員で190万円を稼いだ方法が再び出回っているとし、実践者が増えて現在は儲からないと述べています。",
+      "handle": "tuki_kigyou",
+      "category": "事例",
+      "url": "https://x.com/tuki_kigyou/status/2135838266700288434",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "Google Antigravity、Remote Agentsを個人向け全プランに開放",
+      "summary": "GoogleのAIエージェント環境「Antigravity」で、PCを閉じてもクラウド上で実行できる「Remote Agents」が無料プランを含む個人向け全プランで利用可能になりました。",
+      "handle": "herumetto_ai",
+      "category": "ツール",
+      "url": "https://x.com/herumetto_ai/status/2135842897333211399",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaQAxukbAAAO--c.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "MetaのMuseにAI同士が連携する「Muse Network」",
+      "summary": "Muse Networkでは、利用者が許可した範囲内で自分のAIと相手のAIが直接連携し、取引先との打ち合わせ日程を調整できます。",
+      "handle": "takuya33777",
+      "category": "ツール",
+      "url": "https://x.com/takuya33777/status/2135842887782797537",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaOmHxGasAAJ52d.jpg"
+    },
+    {
+      "time": "05:59",
+      "headline": "メールや請求書管理を担う「AI秘書キット」を無料提供",
+      "summary": "面談した人に、メールや請求書の管理、日程調整などの事務をAIが担う「AI秘書キット」を無料で提供しています。",
+      "handle": "8929_pro",
+      "category": "ツール",
+      "url": "https://x.com/8929_pro/status/2135842863187451953",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/ext_tw_video_thumb/2135842773500661760/pu/img/W2wj_2qY5uaaFVGw.jpg"
+    },
+    {
+      "time": "06:27",
+      "headline": "CLAUDE.mdを引き継ぎメモとして使い、作業の記憶を残す",
+      "summary": "CLAUDE.mdに記憶を置くことで、毎回過去の作業を確認するところから始めずに済み、深夜勤務の質が上がると説明しています。",
+      "handle": "JABU_RANI",
+      "category": "作り方",
+      "url": "https://x.com/JABU_RANI/status/2135849790240063819",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書に日付・金額・名前を抜き出させ、元資料と照合する方法",
+      "summary": "AI秘書に日付・金額・名前を一覧化させ、元資料と並べて確認する。数字が合わない場合はAIに指摘させ、最終判断は人が行う。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2135842890421334411",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:55",
+      "headline": "AI秘書の導入からnote販売までの30日間ロードマップを配布",
+      "summary": "「Muse完全攻略」として、AI秘書の導入からnote販売までの30日間ロードマップと、コピペできる実践プロンプト6選を公式LINE登録者向けに配布しています。",
+      "handle": "arutemisu384400",
+      "category": "作り方",
+      "url": "https://x.com/arutemisu384400/status/2135841626723615172",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaOIOHga8AA0aXr.jpg"
+    },
+    {
+      "time": "05:13",
+      "headline": "会社のAI経理と税理士業務をMCPでつなぐ構想",
+      "summary": "会社側のAIが資料整理や補助簿作成、給与計算、社保手続きを担い、税理士側のAIが記帳・申告や顧客のAIエージェント導入支援を行う構想です。",
+      "handle": "ayakodon8888",
+      "category": "作り方",
+      "url": "https://x.com/ayakodon8888/status/2135831264393625634",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    }
+  ]
+}

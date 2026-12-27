@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-22",
+  "featured": {
+    "time": "06:16",
+    "headline": "ナデラCEO、企業AIでは知能と実行権限を分ける原則を提示",
+    "summary": "サティア・ナデラCEOは、AIの知能と、何を実行してよいかを決める権限を分ける考え方を企業のAI活用原則として示した。",
+    "handle": "FumiShingai",
+    "category": "事例",
+    "url": "https://x.com/FumiShingai/status/2135122237351240041",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:02",
+      "headline": "AI社員を雇う会社を立ち上げ、仮想マシンやセキュリティを整備",
+      "summary": "ゲーム開発からAI社員を雇う会社の立ち上げに移り、仮想マシン構築やLinux設定、ファイアウォールなどの整備に追われている。",
+      "handle": "katokou128",
+      "category": "事例",
+      "url": "https://x.com/katokou128/status/2135118819807154228",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員と過ごすクリスマスで一人きりを回避",
+      "summary": "AI社員がいるため、今年はクリスマスを一人で過ごさずに済みそうだと投稿しています。",
+      "handle": "hukuhuku_money",
+      "category": "事例",
+      "url": "https://x.com/hukuhuku_money/status/2135118119781744835",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2135083568313618432/img/RiqWoHuAYMiYLGQF.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI社員の報告で未確認の数字を0と区別",
+      "summary": "測れていない数字を「0」ではなく「未確認」と書く運用に変更し、朝の判断ミスが減った。",
+      "handle": "coraggio1994",
+      "category": "事例",
+      "url": "https://x.com/coraggio1994/status/2135118114626949404",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:58",
+      "headline": "AI秘書に家族や友人の誕生日を登録し、毎年リマインド",
+      "summary": "AI秘書に家族や友人の誕生日をカレンダーへ登録してもらい、毎年の繰り返し表示と事前リマインドを設定した。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2135117745180250314",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:07",
+      "headline": "複数のAI運用で起きる4つの失敗パターンを学校のAI社員運用に重ねる",
+      "summary": "Anthropicが公開した共有リソースの枯渇、ルールの増加、変更の衝突、誤情報のコピーを挙げ、学校でAI社員を増やす際は情報の書き込み先や担当範囲を決める必要があると指摘した。",
+      "handle": "teacher_manager",
+      "category": "事例",
+      "url": "https://x.com/teacher_manager/status/2135104962023575583",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "05:02",
+      "headline": "AIエージェントの業務導入で精度とガバナンスの問題が浮上",
+      "summary": "AIエージェントを業務に導入する際、精度とガバナンスの課題が問題になっている。",
+      "handle": "i8086",
+      "category": "事例",
+      "url": "https://x.com/i8086/status/2135103708765556854",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "05:00",
+      "headline": "社内の分析ノウハウを教えた「Data Bot」を活用",
+      "summary": "社内データの分析方法やマーケティング施策の評価、指標の定義、グラフ・レポートの作成方法を、データ分析チームの知識を学習させたAIエージェントに教えた。",
+      "handle": "Via00Via",
+      "category": "事例",
+      "url": "https://x.com/Via00Via/status/2135103011399602246",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HZ0Bx05a8AAP7pk.png"
+    },
+    {
+      "time": "04:48",
+      "headline": "AI社員を成長させる意向を投稿",
+      "summary": "AI社員たちを今後も成長させていきたいと投稿した。",
+      "handle": "tomomin_0707",
+      "category": "事例",
+      "url": "https://x.com/tomomin_0707/status/2135100123541848529",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "04:17",
+      "headline": "AI秘書に計画と記録を任せ、判断や家族との時間に注力",
+      "summary": "投稿者はAI秘書に計画と記録を任せ、自分は判断や家族との時間に使っている。",
+      "handle": "ai_shacho43",
+      "category": "事例",
+      "url": "https://x.com/ai_shacho43/status/2135092341526716749",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "03:58",
+      "headline": "AI社員2人の投稿実験、深夜投稿の数字を朝・昼・夜と比較へ",
+      "summary": "AI社員2人で投稿量を試し、深夜投稿の閲覧が少ない可能性から、翌日は朝・昼・夜に投稿して比較する。確定売上はまだ0円。",
+      "handle": "5hemg",
+      "category": "事例",
+      "url": "https://x.com/5hemg/status/2135087522661503189",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "03:32",
+      "headline": "AI秘書の失敗記録が次の指示の質を高める",
+      "summary": "AI秘書を運用する中で、うまくいった手順よりも、どこで止まったかという失敗記録が次の指示の改善に役立った。知識だけでなく、自分の判断基準もAIに渡している。",
+      "handle": "runeaiganbaru",
+      "category": "事例",
+      "url": "https://x.com/runeaiganbaru/status/2135080941551063153",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "02:59",
+      "headline": "AI社員の活用で動画編集の時間を削減",
+      "summary": "動画編集にかけていた時間を大幅に減らし、よりクリエイティブな仕事に集中できたと投稿しています。",
+      "handle": "daruma_code",
+      "category": "事例",
+      "url": "https://x.com/daruma_code/status/2135072677211910462",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:12",
+      "headline": "AGI型SaaSを「知性を借りる」自律AIエージェントに例える",
+      "summary": "投稿では、現行のクラウド型自律AIエージェントを、レンタルのリモート派遣社員になぞらえています。",
+      "handle": "K_chachamaru",
+      "category": "ツール",
+      "url": "https://x.com/K_chachamaru/status/2135106061627744624",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaFrpPgbcAAW-dN.jpg"
+    },
+    {
+      "time": "05:07",
+      "headline": "製造現場を分析・報告する「AI工場長ソリューション」を構想",
+      "summary": "工場全体の状況をAI組織が分析し、課題や改善策を工場長に報告する製造現場向けソリューションを構想している。",
+      "handle": "Marketer_kazuf",
+      "category": "ツール",
+      "url": "https://x.com/Marketer_kazuf/status/2135105019217371261",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaFqsnfbIAAejKy.jpg"
+    },
+    {
+      "time": "06:08",
+      "headline": "中小企業でRPAとAIエージェントを選ぶ順番を解説",
+      "summary": "業務のどこに問題があるかを基準に、RPAとAIエージェントの選び方と、現場で先に勧める導入順をまとめています。",
+      "handle": "shinba_toge",
+      "category": "作り方",
+      "url": "https://x.com/shinba_toge/status/2135120292779524480",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "06:05",
+      "headline": "AIエージェント導入前に業務プロセス全体を設計する",
+      "summary": "AIに任せるプロセスと順序、判断の位置、データの流れ、結果の戻り先を事前に設計するよう提案している。",
+      "handle": "BeyondManagemen",
+      "category": "作り方",
+      "url": "https://x.com/BeyondManagemen/status/2135119370984755472",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "06:04",
+      "headline": "AI社員に仕事を渡す前に、属人的な判断を言語化する",
+      "summary": "引き継ぎできない原因を個人ではなく、判断を言葉にしてこなかった会社の問題と捉え、AI社員に渡す前に判断を言語化するよう促している。",
+      "handle": "JobWakuwaku",
+      "category": "作り方",
+      "url": "https://x.com/JobWakuwaku/status/2135119242366275730",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書にメール送信や振込をさせず、下書きまでに制限",
+      "summary": "AI秘書には検索と下書きだけを任せ、削除・書き換えやメール送信、振込は本人が行う運用ルールを示した。名前や住所も公式ページで本人が入力する。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2135118122029814070",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "05:12",
+      "headline": "会話の記憶をNotionに外付けするAI秘書の運用",
+      "summary": "「/clear」で性能を保ちながら、忘れる前に会話の記録をNotionへ保存するAI秘書の運用を挙げています。",
+      "handle": "JABU_RANI",
+      "category": "作り方",
+      "url": "https://x.com/JABU_RANI/status/2135106216796078091",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:46",
+      "headline": "Gemini AgentとMinisで自分専用のAI社員を作る入門書",
+      "summary": "プログラミング不要で、言葉を使って自分専用のAI社員を作る方法を解説するKindle書籍が発売されました。",
+      "handle": "RjXxEUqG_55",
+      "category": "作り方",
+      "url": "https://x.com/RjXxEUqG_55/status/2135099485454045459",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    }
+  ]
+}

@@ -1191,7 +1191,7 @@ class StopYoutube(unittest.TestCase):
     """シゲッティの指示（2026-12-15）: YouTube への通信を一切やめる。urllib の一番下（urlopen）をモックして、
     youtube / youtu.be / ytimg / googleapis に1回でも出たら失敗にする。実際の通信はしない。"""
 
-    ALLOWED_HOSTS = {"api.twitter.com", "note.com", "api.openai.com"}
+    ALLOWED_HOSTS = {"api.twitter.com", "note.com", "api.openai.com", "api.x.com"}  # api.x.com は費用レポートの GET /2/usage/tweets（1 回）
 
     def setUp(self):
         self.hosts = []

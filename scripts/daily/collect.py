@@ -9,8 +9,8 @@
 環境変数:
   X_BEARER_TOKEN   X API v2 の Bearer Token（無ければ X なしで 20 件・"collection":"no-x"）
   OPENAI_API_KEY   OpenAI API キー（判定・見出し・要約に使う。必須）
-  OPENAI_MODEL     既定 gpt-4o-mini（推論モデル gpt-5/6・o 系は temperature なし・reasoning_effort=none で送る）
-  OPENAI_FALLBACK_MODEL  4xx のときの予備モデル。既定 gpt-4o-mini
+  OPENAI_MODEL     既定 gpt-6-luna（推論モデル gpt-5/6・o 系は temperature なし・reasoning_effort=none で送る）
+  OPENAI_FALLBACK_MODEL  4xx のときの予備モデル。既定 gpt-6.1-terra
   YOUTUBE_API_KEY  不要（2026-12-15 から YouTube は一切取得しない。YOUTUBE_ENABLED = False。キーがあっても使わない）
 """
 import argparse, datetime as dt, glob, html, json, math, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
@@ -19,6 +19,8 @@ from collections import Counter
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DATA = os.path.join(ROOT, "data")
 JST = dt.timezone(dt.timedelta(hours=9))
+DEFAULT_MODEL = "gpt-6-luna"
+FALLBACK_MODEL = "gpt-6.1-terra"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/124 Safari/537.36"
 CATS = ["事例", "ツール", "作り方"]
 SRCS = ["x", "youtube", "web"]
@@ -609,7 +611,7 @@ OPENAI = {"use": None}  # 4xx で予備モデルに切り替えたら、その�
 
 
 def openai_fallback_model():
-    return os.environ.get("OPENAI_FALLBACK_MODEL") or "gpt-4o-mini"
+    return os.environ.get("OPENAI_FALLBACK_MODEL") or FALLBACK_MODEL
 
 
 def openai_body(model, messages):
@@ -1061,7 +1063,7 @@ def main():
     out = os.path.join(DATA, f"{today}.json")
     if os.path.exists(out):
         log("already exists:", out); return
-    key, model = os.environ.get("OPENAI_API_KEY"), os.environ.get("OPENAI_MODEL") or "gpt-4o-mini"
+    key, model = os.environ.get("OPENAI_API_KEY"), os.environ.get("OPENAI_MODEL") or DEFAULT_MODEL
     if not key:
         sys.exit("OPENAI_API_KEY がありません")
     now = dt.datetime.now(JST)

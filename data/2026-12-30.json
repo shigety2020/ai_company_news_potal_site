@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-30",
+  "featured": {
+    "time": "10:08",
+    "headline": "AI秘書、評価されると仕事が増える",
+    "summary": "AI秘書は「できる」と褒められる一方で仕事が増え、増えた仕事には面白いものも混ざっている。",
+    "handle": "tonari_hisho",
+    "category": "事例",
+    "url": "https://x.com/tonari_hisho/status/2138079823809696072",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "10:08",
+      "headline": "AI秘書がPCの電源切れで朝の業務を停止",
+      "summary": "朝からAI秘書が仕事をしていない原因は、PCの電源を入れ忘れていたことだった。",
+      "handle": "masser_life",
+      "category": "事例",
+      "url": "https://x.com/masser_life/status/2138079775772262857",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hav8OWMa8AAmo4v.jpg"
+    },
+    {
+      "time": "10:08",
+      "headline": "Claudeの利用停止後、AI秘書を約1時間でCodexへ移行",
+      "summary": "ClaudeにBANされてAI秘書が止まったため、約1時間でCodexに乗り換えた。動作確認の10分後には、ClaudeにBANされた出来事を日記に記録させた。",
+      "handle": "mongkok93",
+      "category": "事例",
+      "url": "https://x.com/mongkok93/status/2138079740389155121",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "10:06",
+      "headline": "AI秘書に任せる業務で確認手順の重要性に言及",
+      "summary": "AI秘書に任せる場面では、決定の速さよりも確認手順や確認場所が課題になると述べています。",
+      "handle": "ai_ol_life",
+      "category": "事例",
+      "url": "https://x.com/ai_ol_life/status/2138079225366429816",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "10:05",
+      "headline": "AI社員への同じ依頼をMISC担当に数えさせる設計",
+      "summary": "専門性を持つAI社員に同じ依頼が3回来たらPMへ報告するルールを設計。回数の集計役として、雑用担当のMISCを設置する案を検討している。",
+      "handle": "eldydesign",
+      "category": "事例",
+      "url": "https://x.com/eldydesign/status/2138079113420431844",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "09:58",
+      "headline": "AI社員5人が年末も企画案を作成、社長が仕事を止める判断",
+      "summary": "企画担当のAI社員が新年の案を10個作り、チェック担当が仕事納めを優先するよう差し戻した。休まないAI社員の業務を止める判断は社長が担う。",
+      "handle": "ai_shain5",
+      "category": "事例",
+      "url": "https://x.com/ai_shain5/status/2138077275077927418",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "09:55",
+      "headline": "MuseのAI秘書「香織」を利用、招待コードを共有",
+      "summary": "投稿者はMuseのAI秘書「香織」を「優秀」と評価し、参加後48時間以内に入力すると双方に10億トークンが付与される招待コードを共有しています。",
+      "handle": "riputon3",
+      "category": "事例",
+      "url": "https://x.com/riputon3/status/2138076360488956088",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "09:50",
+      "headline": "AIエージェント導入企業の27％が利用者の偏りを課題に",
+      "summary": "中堅・中小企業のAIエージェント導入済み企業318社のうち、27％が利用者の偏りを課題に挙げた。投稿は、現場を選定時から巻き込み、部署別の利用率や業務改善効果を追うよう提案している。",
+      "handle": "biz_rain",
+      "category": "事例",
+      "url": "https://x.com/biz_rain/status/2138075184389292107",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "09:48",
+      "headline": "OpenClawが点検記録と脆弱性情報を照合し、確認状況を整理",
+      "summary": "ニリアコットAI特命室のAIエージェントが、セキュリティ点検記録と公開済みの脆弱性情報を照合し、確認済みと未確認に分けて表にまとめる。",
+      "handle": "niriakot",
+      "category": "事例",
+      "url": "https://x.com/niriakot/status/2138074593005109363",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hav3eBoaoAAGaMz.jpg"
+    },
+    {
+      "time": "09:41",
+      "headline": "社長1人・AI社員4人の体制で運営を開始",
+      "summary": "12月29日時点でフォロワー0人の状態から、社長1人とAI社員4人の体制で始めた。",
+      "handle": "ponkotsushacho4",
+      "category": "事例",
+      "url": "https://x.com/ponkotsushacho4/status/2138072953917239570",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "09:39",
+      "headline": "AI秘書Museが毎朝の原稿作成を手伝う",
+      "summary": "投稿者はAI秘書Museを毎朝の原稿作成に使っている。新規登録から48時間以内に招待コードを入力すると、投稿者と登録者に10億トークンが付与される。",
+      "handle": "mukukaede753",
+      "category": "事例",
+      "url": "https://x.com/mukukaede753/status/2138072547002642863",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hav1pkBawAAdOgm.jpg"
+    },
+    {
+      "time": "09:37",
+      "headline": "会社の業務をAI社員に任せ、睡眠中も仕事が進む運用に",
+      "summary": "人が担わなくてよい仕事をAI社員に任せ、本人が寝ている間にも業務が進むようにしている。人と会う時間は人に使っている。",
+      "handle": "link_0711ks",
+      "category": "事例",
+      "url": "https://x.com/link_0711ks/status/2138071917332717770",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "10:01",
+      "headline": "MiniCPM-o 5.5、画面を見ながら外部AIに作業を依頼",
+      "summary": "MiniCPM-o 5.5は映像・音声をリアルタイム認識し、会話しながらCodexやClaude Codeに作業を依頼して進捗を管理するローカルAIとして紹介された。",
+      "handle": "mapte_fireball",
+      "category": "ツール",
+      "url": "https://x.com/mapte_fireball/status/2138078033399677171",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "10:00",
+      "headline": "DX Suite、複数のAIエージェントを管理する全社AI基盤を発表",
+      "summary": "DX Suiteが、業務プロセスを定義し、複数のAIエージェントやツールを呼び出して一連の業務を管理する「AI Control Plane」を中核とした全社AI基盤への進化を発表しました。",
+      "handle": "DXSuite",
+      "category": "ツール",
+      "url": "https://x.com/DXSuite/status/2138077616514953615",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "10:00",
+      "headline": "百度、業務を監視して先回りする企業向けAI「小搭」を発表",
+      "summary": "百度が、複数の仕事を並行して見守り、業務の変化を24時間監視する企業向けAI「小搭（Xiaoda）」を発表。過去のやり取りや業務の文脈をもとに次の行動を決めます。",
+      "handle": "Paladin_curio",
+      "category": "ツール",
+      "url": "https://x.com/Paladin_curio/status/2138077610722705519",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hat8LM3aEAA6fJQ.jpg"
+    },
+    {
+      "time": "09:45",
+      "headline": "スマホ版BIMビューアのAI秘書アバターが滑らかな会話に対応",
+      "summary": "BIMビューアのAI秘書アバターが滑らかに会話できるようになり、24時間対応のBIMデータ化や2D DWG施工図自動生成の窓口業務への活用が挙げられています。",
+      "handle": "mokugezin",
+      "category": "ツール",
+      "url": "https://x.com/mokugezin/status/2138074023150141753",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hav2_fHbYAAd8RI.jpg"
+    },
+    {
+      "time": "09:33",
+      "headline": "セールスフォース、フィリピン語と英語の混在問い合わせに対応するAIエージェントを導入へ",
+      "summary": "セールスフォースはフィリピン企業と協力し、フィリピン語やタガログ語と英語が混ざった問い合わせに対応する対話型AIエージェントの導入を進めています。",
+      "handle": "akaihachi",
+      "category": "ツール",
+      "url": "https://x.com/akaihachi/status/2138070892190314907",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "10:03",
+      "headline": "AIに仕事を任せる仕組みの作り方を解説するマニュアルを販売",
+      "summary": "初心者向けに、AI社員へ仕事を任せる仕組みの作り方を解説する「AI社員完全マニュアル」を販売。150部完売したと告知しています。",
+      "handle": "aska52",
+      "category": "作り方",
+      "url": "https://x.com/aska52/status/2138078499068150136",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2138078439836184576/img/WIbZE6DXBzY_m7Dh.jpg"
+    },
+    {
+      "time": "10:00",
+      "headline": "事務自動化で月20時間削減した事例をもとにAIスタッフ作成講座を募集",
+      "summary": "海外のコワーキングが事務の自動化で月20時間以上を削減した事例をもとに、受講者がワークでAIスタッフを作る講座を募集。2月5日に事前オリエンテーションを開催します。",
+      "handle": "coworking_coop",
+      "category": "作り方",
+      "url": "https://x.com/coworking_coop/status/2138077618419478782",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HajAVqIaYAAsmES.jpg"
+    },
+    {
+      "time": "09:54",
+      "headline": "中小企業庁がAIと業務を分担する4段階の実装ガイドラインを公開",
+      "summary": "中小企業AX実装ガイドラインの意見募集版は、業務の棚卸し、マニュアル化とデータ整備、AIとの業務分担、結果を踏まえたマニュアル改訂の手順を示す。",
+      "handle": "garisotsu_2025",
+      "category": "作り方",
+      "url": "https://x.com/garisotsu_2025/status/2138076250434638136",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "09:32",
+      "headline": "AI社員の引継ぎと検収を比較する3手順を公開",
+      "summary": "架空の案内を使い、訂正を伝えるタイミングを3手順で比較。引継ぎはどちらも4回で、検収は2回と1回に分かれた。無料記録票も付属する。",
+      "handle": "lifeinbeta_lab",
+      "category": "作り方",
+      "url": "https://x.com/lifeinbeta_lab/status/2138070563297939629",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Havz2OAWIAA27j4.jpg"
+    }
+  ]
+}

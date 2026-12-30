@@ -94,7 +94,8 @@ def drop_prtimes(raw):
 
 
 ITEM_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source", "thumbnail"]
-FEATURED_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source"]
+LEGACY_FEATURED_KEYS = ["time", "headline", "summary", "handle", "category", "url", "source"]
+FEATURED_KEYS = LEGACY_FEATURED_KEYS + ["thumbnail"]
 
 
 def log(*a, sep=" "):
@@ -986,8 +987,9 @@ def build_issue(date, featured, items, no_x):
 
 
 # ---------------- 検証（既存の決まり） ----------------
-def validate(d, seen, pub=None, today=None):
-    """問題の一覧を返す（空なら OK）。pub は url->公開日(date) の辞書（あれば3か月を確かめる）。"""
+def validate(d, seen, pub=None, today=None, allow_legacy_featured=False):
+    """問題の一覧を返す（空なら OK）。pub は url->公開日(date) の辞書（あれば3か月を確かめる）。
+    allow_legacy_featured は保存済みの号だけに使う。新しい号の featured には thumbnail が必須。"""
     errs = []
     keys = list(d)
     if keys[:3] != ["date", "featured", "items"] or any(k not in ("date", "featured", "items", "collection") for k in keys):
@@ -997,8 +999,20 @@ def validate(d, seen, pub=None, today=None):
     items = d.get("items", [])
     if len(items) != TOTAL:
         errs.append(f"items {len(items)} != {TOTAL}")
-    if d.get("featured") is not None and list(d["featured"]) != FEATURED_KEYS:
-        errs.append(f"featured keys {list(d['featured'])}")
+    f = d.get("featured")
+    if f is not None:
+        legacy = allow_legacy_featured and list(f) == LEGACY_FEATURED_KEYS
+        if not legacy:
+            if list(f) != FEATURED_KEYS:
+                errs.append(f"featured keys {list(f)}")
+            t = f.get("thumbnail", "")
+            if not isinstance(t, str) or not t:
+                errs.append(f"bad thumbnail {f.get('url')}")
+            else:
+                if "card_img" in t:
+                    errs.append(f"bad thumbnail {f.get('url')}")
+                if t.startswith("/thumb-fallback/") and t != fallback_thumb(f["url"]):
+                    errs.append(f"fallback formula {f['url']}")
     for i in items:
         if list(i) != ITEM_KEYS:
             errs.append(f"item keys {list(i)} {i.get('url')}")
@@ -1036,7 +1050,7 @@ def main():
         bad = 0
         for f in a.validate:
             d = json.load(open(f, encoding="utf8"))
-            e = validate(d, seen_urls(exclude_date=d["date"]))
+            e = validate(d, seen_urls(exclude_date=d["date"]), allow_legacy_featured=True)
             print(("OK  " if not e else "NG  ") + f, *e[:5], sep="\n    " if e else "")
             bad += bool(e)
         sys.exit(1 if bad else 0)

@@ -34,7 +34,7 @@ class T(LegacyYoutube, unittest.TestCase):
             d = json.load(open(f, encoding="utf8"))
             if not d.get("items") or d["date"] < "2026-10-05":
                 continue  # 空の号と、今の決まり（だぶりなし・1アカウント1件・サムネ式）より前の号は対象外
-            e = [x for x in C.validate(d, C.seen_urls(exclude_date=d["date"])) if not x.startswith("items ")]
+            e = [x for x in C.validate(d, C.seen_urls(exclude_date=d["date"]), allow_legacy_featured=True) if not x.startswith("items ")]
             self.assertEqual(e, [], f)
 
     def test_yt_relative(self):
@@ -1566,6 +1566,88 @@ class KeylessBroadProduct(unittest.TestCase):
         cs = grok_cands()
         f, items = C.select(cs, no_x=False)
         self.assertEqual(len(items), 20)
+
+
+class FeaturedThumbnail(unittest.TestCase):
+    def make(self, thumb):
+        cs = [cand("web", 0, thumb=thumb), cand("web", 30, thumb=thumb)] + [cand("x", i, thumb=thumb) for i in range(1, 22)]
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        d = C.build_issue(dt.date(2026, 12, 31), f, items, False)
+        return d, {c["url"]: c for c in cs}
+
+    def assert_same_as_items(self, d, by_url, expected=None):
+        f = d["featured"]
+        self.assertEqual(list(f), C.ITEM_KEYS)
+        self.assertEqual(f, C.to_item(by_url[f["url"]]))
+        if expected is None:
+            self.assertEqual(f["thumbnail"], C.fallback_thumb(f["url"]))
+        else:
+            self.assertEqual(f["thumbnail"], expected)
+        for i in d["items"]:
+            self.assertEqual(i["thumbnail"], expected if expected is not None else C.fallback_thumb(i["url"]))
+        self.assertEqual(C.validate(d, set()), [])
+
+    def test_featured_real_image(self):
+        for thumb in ("https://pbs.twimg.com/media/abc.jpg", "https://example.com/image.jpg"):
+            with self.subTest(thumb=thumb):
+                d, by_url = self.make(thumb)
+                self.assert_same_as_items(d, by_url, thumb)
+
+    def test_featured_x_media(self):
+        thumb = "https://pbs.twimg.com/media/abc.jpg"
+        cs = [cand("x", i, thumb=thumb) for i in range(1, 23)]
+        err = io.StringIO(); old, sys.stderr = sys.stderr, err
+        try:
+            f, items = C.select(cs, no_x=False)
+        finally:
+            sys.stderr = old
+        self.assertEqual(f["source"], "x")
+        self.assertEqual(f["thumbnail"], thumb)
+        self.assertEqual(C.validate(C.build_issue(dt.date(2026, 12, 31), f, items, False), set()), [])
+
+    def test_featured_fallback(self):
+        for thumb in (None, "", "https://pbs.twimg.com/card_img/1/a.jpg"):
+            with self.subTest(thumb=thumb):
+                d, by_url = self.make(thumb)
+                self.assert_same_as_items(d, by_url)
+
+    def test_validate_rejects_new_featured_without_thumbnail(self):
+        d, _ = self.make("https://example.com/image.jpg")
+        del d["featured"]["thumbnail"]
+        self.assertTrue(C.validate(d, set()))
+        for thumb in (None, "", 123, "https://pbs.twimg.com/card_img/1/a.jpg"):
+            with self.subTest(thumb=thumb):
+                d["featured"]["thumbnail"] = thumb
+                self.assertTrue(C.validate(d, set()))
+        d["featured"]["thumbnail"] = next(f"/thumb-fallback/{n}.jpg" for n in range(6)
+                                           if f"/thumb-fallback/{n}.jpg" != C.fallback_thumb(d["featured"]["url"]))
+        self.assertTrue(C.validate(d, set()))
+        d["featured"]["thumbnail"] = "https://example.com/image.jpg"
+        d["featured"]["unknown"] = "x"
+        self.assertTrue(C.validate(d, set()))
+
+    def test_legacy_featured_only_allowed_for_saved_issues(self):
+        d, _ = self.make(None)
+        del d["featured"]["thumbnail"]
+        self.assertTrue(C.validate(d, set()))
+        self.assertEqual(C.validate(d, set(), allow_legacy_featured=True), [])
+        import tempfile, subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            p = os.path.join(tmp, "issue.json")
+            d["date"] = "2099-12-31"
+            with open(p, "w", encoding="utf8") as fh:
+                json.dump(d, fh, ensure_ascii=False)
+            r = subprocess.run([sys.executable, "-B", C.__file__, "--validate", p], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            d["featured"]["thumbnail"] = ""
+            with open(p, "w", encoding="utf8") as fh:
+                json.dump(d, fh, ensure_ascii=False)
+            r = subprocess.run([sys.executable, "-B", C.__file__, "--validate", p], capture_output=True, text=True)
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
 
 
 if __name__ == "__main__":

@@ -67,8 +67,14 @@ class Counters:
 
     def note_openai(self, model, resp):
         """OpenAI の応答 1 回分。response.usage の prompt_tokens / completion_tokens を足す。"""
-        m = (resp.get("model") if isinstance(resp, dict) else None) or model or UNKNOWN
-        s = self.openai.setdefault(m, {"calls": 0, "prompt": 0, "completion": 0, "missing": 0})
+        # 表示は応答の model（日付付きのこともある）、単価はリクエストで渡したモデル名で引く。
+        requested = model or UNKNOWN
+        shown = (resp.get("model") if isinstance(resp, dict) else None) or requested
+        m = shown
+        existing = self.openai.get(m)
+        if existing is not None and existing.get("price_model", m) != requested:
+            m = f"{shown} ({requested})"
+        s = self.openai.setdefault(m, {"calls": 0, "prompt": 0, "completion": 0, "missing": 0, "price_model": requested})
         s["calls"] += 1
         u = resp.get("usage") if isinstance(resp, dict) else None
         if isinstance(u, dict) and isinstance(u.get("prompt_tokens"), int) and isinstance(u.get("completion_tokens"), int):
@@ -143,8 +149,9 @@ def cycle_start(today, reset_day):
         last = (nxt - dt.timedelta(days=1)).day
         return dt.date(y, m, min(reset_day, last))
 
-    if today.day >= reset_day:
-        return clamp(today.year, today.month)
+    start = clamp(today.year, today.month)  # 29〜31 日は、その月に無い日なら末日にする
+    if today >= start:
+        return start
     y, m = (today.year - 1, 12) if today.month == 1 else (today.year, today.month - 1)
     return clamp(y, m)
 
@@ -197,7 +204,7 @@ def format_line(date, x_counts, openai, usage, cap, predicted, x_used=True):
     total, known = 0.0, True
     for model in sorted(openai):
         s = openai[model]
-        c = None if s.get("missing") else openai_cost(model, s["prompt"], s["completion"])
+        c = None if s.get("missing") else openai_cost(s.get("price_model", model), s["prompt"], s["completion"])
         if c is None:
             known = False
         else:

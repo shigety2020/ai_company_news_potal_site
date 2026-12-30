@@ -1195,6 +1195,7 @@ class StopYoutube(unittest.TestCase):
 
     def setUp(self):
         self.hosts = []
+        self.usage_calls = []
         self.orig_urlopen = C.urllib.request.urlopen
         C.urllib.request.urlopen = self.fake_urlopen
         self.x_rounds = []
@@ -1209,6 +1210,11 @@ class StopYoutube(unittest.TestCase):
         self.hosts.append(host)
         if C.is_youtube_host(url):
             self.fail("YouTube / Google に出ていった: " + url)
+        if host == "api.x.com":
+            if url != "https://api.x.com/2/usage/tweets":
+                self.fail("想定外の X API: " + url)
+            self.usage_calls.append((url, timeout))
+            return FakeResp(json.dumps({"data": {"project_usage": "1234", "project_cap": "1000000", "cap_reset_day": 1}}))
         if host == "api.twitter.com":
             return FakeResp(self.x_response(url))
         if host == "note.com":  # GitHub Actions では note は 403（2026-12-11〜14 の実ログ）
@@ -1266,8 +1272,11 @@ class StopYoutube(unittest.TestCase):
         for key in (None, "SECRETKEY"):  # キーが無くても、あっても（消し忘れても）同じ
             with self.subTest(youtube_key=key):
                 self.hosts.clear()
+                self.usage_calls.clear()
                 code, out, err = self.run_main(key)
                 self.assertIsNone(code, err)  # エラー終了しない
+                self.assertEqual(self.usage_calls, [("https://api.x.com/2/usage/tweets", 15)])
+                self.assertIn("X 今月 1,234 / 上限 1,000,000", err)
                 self.assertTrue(set(self.hosts) <= self.ALLOWED_HOSTS, set(self.hosts))
                 self.assertIn(C.YOUTUBE_STOPPED_LOG, err)
                 for bad in ("YouTube API", "旧経路", "YouTube search", "YouTube player", "YouTube watch", "YouTube feed",
@@ -1648,6 +1657,15 @@ class FeaturedThumbnail(unittest.TestCase):
                 json.dump(d, fh, ensure_ascii=False)
             r = subprocess.run([sys.executable, "-B", C.__file__, "--validate", p], capture_output=True, text=True)
             self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
+
+# 朝の workflow は test_collect.py だけを実行するので、費用レポートのテストもここで読み込む。
+def load_tests(loader, tests, pattern):
+    # discover（pattern あり）は test_cost_report.py を別に読み込むので、重複させない。
+    if pattern is None:
+        import test_cost_report
+        tests.addTests(loader.loadTestsFromModule(test_cost_report))
+    return tests
 
 
 if __name__ == "__main__":

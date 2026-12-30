@@ -58,6 +58,23 @@ class Format(unittest.TestCase):
         self.assertIn("gpt-6-luna prompt 10000/completion 1000 推定 $0.0015", line)
         self.assertIn("合計推定 $0.0165", line)
 
+    def test_dated_response_model_uses_requested_model_price(self):
+        for requested, dated, expected in [
+            ("gpt-6-luna", "gpt-6-luna-2024-07-18", "$0.0015"),
+            ("gpt-6.1-terra", "gpt-6.1-terra-2026-12-01", "$0.0150"),
+        ]:
+            with self.subTest(requested=requested):
+                c = R.Counters()
+                c.note_openai(requested, {"model": dated, "usage": {"prompt_tokens": 10000, "completion_tokens": 1000}})
+                line = R.format_line("2026-12-30", c.x_counts(), c.openai, None, None, None)
+                self.assertIn(f"{dated} prompt 10000/completion 1000 推定 {expected} 合計推定 {expected}", line)
+
+    def test_unknown_requested_model_stays_unknown(self):
+        c = R.Counters()
+        c.note_openai("some-new-model", {"model": "gpt-6-luna", "usage": {"prompt_tokens": 1000, "completion_tokens": 100}})
+        line = R.format_line("2026-12-30", c.x_counts(), c.openai, None, None, None)
+        self.assertIn("推定 不明 合計推定 不明", line)
+
     def test_counts_deduplicate(self):
         c = R.Counters()
         d = {"data": [{"id": "1"}, {"id": "2"}], "includes": {"users": [{"id": "a"}], "media": [{"media_key": "m"}]}}
@@ -71,6 +88,20 @@ class Predict(unittest.TestCase):
         self.assertEqual(R.cycle_start(D(2026, 12, 5), 10), D(2026, 11, 10))
         self.assertEqual(R.cycle_start(D(2027, 1, 5), 10), D(2026, 12, 10))
         self.assertIsNone(R.cycle_start(D(2026, 12, 30), None))
+
+    def test_cycle_start_clamps_to_last_day_of_short_month(self):
+        for reset in (29, 30, 31):
+            with self.subTest(reset=reset):
+                self.assertEqual(R.cycle_start(D(2027, 2, 27), reset), D(2027, 1, reset))
+                self.assertEqual(R.cycle_start(D(2027, 2, 28), reset), D(2027, 2, 28))
+                self.assertEqual(R.cycle_start(D(2027, 3, 1), reset), D(2027, 2, 28))
+                self.assertEqual(R.cycle_start(D(2028, 2, 28), reset), D(2028, 1, reset))
+                self.assertEqual(R.cycle_start(D(2028, 2, 29), reset), D(2028, 2, 29))
+                self.assertEqual(R.cycle_start(D(2028, 3, 1), reset), D(2028, 2, 29))
+        self.assertEqual(R.cycle_start(D(2027, 4, 29), 31), D(2027, 3, 31))
+        self.assertEqual(R.cycle_start(D(2027, 4, 30), 31), D(2027, 4, 30))
+        self.assertEqual(R.cycle_start(D(2027, 1, 1), 31), D(2026, 12, 31))
+        self.assertEqual(R.predict_cap_date(D(2027, 2, 28), 100, 300, 31), D(2027, 3, 2))
 
     def test_prediction(self):
         # 12/10 から 12/19 までの 10 日で 1000 -> 1 日 100。残り 900 で 9 日後
@@ -127,7 +158,8 @@ class Report(unittest.TestCase):
             with open(p, "w") as f:
                 f.write("before\n")
             line, _, _ = self.run_report(lambda t: (9000, 10000, 10), env={"GITHUB_STEP_SUMMARY": p})
-            s = open(p).read()
+            with open(p, encoding="utf8") as f:
+                s = f.read()
             self.assertTrue(s.startswith("before\n"))
             self.assertIn(line, s)
             self.assertIn("⚠️", s)
@@ -149,7 +181,8 @@ class Report(unittest.TestCase):
                     seen.append(t)
                     return (9000, 10000, 10)
                 line, err, out = self.run_report(fetch, env={"GITHUB_STEP_SUMMARY": p}, token=secrets["X_BEARER_TOKEN"])
-                text = err + out + open(p).read() if os.path.exists(p) else err + out
+                with open(p, encoding="utf8") as f:
+                    text = err + out + f.read()
                 for v in secrets.values():
                     self.assertNotIn(v, text)
                 self.assertNotIn("SECRET", text)

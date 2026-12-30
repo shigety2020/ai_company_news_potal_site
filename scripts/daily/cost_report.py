@@ -27,12 +27,12 @@ X_PRICE_USD = {"posts": 0.005, "users": 0.010, "media": 0.005}
 
 # OpenAI: USD / 100 万トークン（Standard、短いコンテキスト）。
 #   https://developers.openai.com/api/docs/pricing （2026-12-30 確認）
-#   gpt-6-luna: 入力 $0.10 / 出力 $0.50。gpt-4o-mini: 入力 $0.15 / 出力 $0.60
-#   （gpt-4o-mini は https://developers.openai.com/api/docs/models/gpt-4o-mini ）。
+#   gpt-6-luna: 入力 $0.10 / 出力 $0.50。gpt-6.1-terra: 入力 $1.00 / 出力 $5.00
+#   （gpt-6.1-terra も上記の https://developers.openai.com/api/docs/pricing で 2026-12-30 に確認）。
 #   キャッシュ入力の割引は考えない（推定は多めに出る）。
 OPENAI_PRICE_USD_PER_MTOK = {
     "gpt-6-luna": {"input": 0.10, "output": 0.50},
-    "gpt-4o-mini": {"input": 0.15, "output": 0.60},
+    "gpt-6.1-terra": {"input": 1.00, "output": 5.00},
 }
 
 WARN_DAYS = 7      # 上限到達まで残り 7 日以内なら警告（8 日なら出さない）

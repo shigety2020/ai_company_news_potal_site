@@ -51,12 +51,12 @@ class Format(unittest.TestCase):
         self.assertIn("推定 不明", line)
 
     def test_two_models_and_no_x(self):
-        c = counters(openai={"gpt-6-luna": (10000, 1000), "gpt-4o-mini": (10000, 1000)})
+        c = counters(openai={"gpt-6-luna": (10000, 1000), "gpt-6.1-terra": (10000, 1000)})
         line = R.format_line("2026-12-30", c.x_counts(), c.openai, None, None, None, x_used=False)
         self.assertIn("X 読み取り なし", line)
-        self.assertIn("gpt-4o-mini prompt 10000/completion 1000 推定 $0.0021", line)
+        self.assertIn("gpt-6.1-terra prompt 10000/completion 1000 推定 $0.0150", line)
         self.assertIn("gpt-6-luna prompt 10000/completion 1000 推定 $0.0015", line)
-        self.assertIn("合計推定 $0.0036", line)
+        self.assertIn("合計推定 $0.0165", line)
 
     def test_counts_deduplicate(self):
         c = R.Counters()

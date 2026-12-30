@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-28",
+  "featured": {
+    "time": "06:21",
+    "headline": "Baiduが業務の変化を見守るAIアシスタント「Xiaoda」を発表",
+    "summary": "Baiduは、業務の変化を24時間見守り、プロンプトを待たずに動く法人向けAIアシスタント「Xiaoda」を発表しました。",
+    "handle": "Tyr_Nippon",
+    "category": "ツール",
+    "url": "https://x.com/Tyr_Nippon/status/2137297844419870966",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:05",
+      "headline": "Grok Bot導入後、週間インプレッションが31万から61万に増加",
+      "summary": "Grok Bot導入後、週間インプレッションが31万から61万に増え、5アカウントの毎日投稿も続いている。登録・立ち上げやX担当AI社員の作り方をまとめた手順書を案内している。",
+      "handle": "yoshi0320",
+      "category": "事例",
+      "url": "https://x.com/yoshi0320/status/2137293694352982407",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HajNXECaMAADqq0.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "企業が作成したAIエージェントの約75％を廃止",
+      "summary": "TechTargetの記事によると、企業が作成したAIエージェントの約75％が廃止された。費用の膨張と成果検証が課題として挙げられている。",
+      "handle": "Inochan_AI",
+      "category": "事例",
+      "url": "https://x.com/Inochan_AI/status/2137292448288342362",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HajSdGAaEAAHAun.jpg"
+    },
+    {
+      "time": "05:58",
+      "headline": "AI社員5人に年末の業務予定を聞き、振り返りと来年の準備を提案",
+      "summary": "AI社員5人に今週やることを尋ねたところ、企画担当は振り返り、チェック担当は来年の準備を提案した。",
+      "handle": "ai_shain5",
+      "category": "事例",
+      "url": "https://x.com/ai_shain5/status/2137292148517285897",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:50",
+      "headline": "AI秘書がフリマ商品の出品時期を調べ、値下げコメントを投稿",
+      "summary": "AI秘書が気になる商品の出品から約4か月たっていることと、ほしい3点が未所持であることを確認し、値下げ交渉のコメントを投稿した。",
+      "handle": "FamiWalk",
+      "category": "事例",
+      "url": "https://x.com/FamiWalk/status/2137289959413530807",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:46",
+      "headline": "AI秘書「すず」は夜間メンテナンス中に休息",
+      "summary": "AI秘書のすずは、仕事を続ける一方で、夜中のメンテナンス時間を休息に充てています。",
+      "handle": "BoushiyaJune",
+      "category": "事例",
+      "url": "https://x.com/BoushiyaJune/status/2137289001795240414",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Haks-8HakAAUCdA.jpg"
+    },
+    {
+      "time": "05:42",
+      "headline": "AIエージェントの本番運用率、日本は最下位とする記事に言及",
+      "summary": "＠ITの記事「AIエージェント本番運用率『最下位』はまさかの日本」を取り上げ、AIの本格活用が進まない原因に触れています。",
+      "handle": "hay_soltman",
+      "category": "事例",
+      "url": "https://x.com/hay_soltman/status/2137288139345744042",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:37",
+      "headline": "AIエージェントの失敗をめぐる社長とのやり取りを投稿",
+      "summary": "AIエージェントが失敗し、導入者を懲戒処分にすると社長が言い出すが、導入したのは社長自身だと指摘される内容です。",
+      "handle": "away_million",
+      "category": "事例",
+      "url": "https://x.com/away_million/status/2137286835965739468",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:21",
+      "headline": "68体のAI社員を運用し、AIと人の担当業務を整理",
+      "summary": "68体のAI社員で会社を運営する実践から、AIに任せる仕事と人に残す仕事をまとめた記事です。",
+      "handle": "0041toma",
+      "category": "事例",
+      "url": "https://x.com/0041toma/status/2137282722272096576",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "04:35",
+      "headline": "日本企業の業務マニュアルはAIエージェントへの引き継ぎに有利との見方",
+      "summary": "日本企業が長年整備してきた業務マニュアルは、AIエージェントへの業務引き継ぎに役立つ可能性があるという見方を投稿しています。",
+      "handle": "369nsm",
+      "category": "事例",
+      "url": "https://x.com/369nsm/status/2137271165257486572",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:33",
+      "headline": "Museでメンエスルーム検索アプリを15分で作成",
+      "summary": "MetaのAI秘書Museを使い、メンエスルームを検索する簡単なアプリを約15分で作成。投稿当日からテスト運用を始めた。",
+      "handle": "pocari_36",
+      "category": "事例",
+      "url": "https://x.com/pocari_36/status/2137270623475044690",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/5.jpg"
+    },
+    {
+      "time": "04:09",
+      "headline": "AI秘書にCADや図面作成、メールチェックを任せる",
+      "summary": "声で指示できるAI秘書に、CADや図面の作成、メールチェックを任せている事例に触れています。",
+      "handle": "edu_yeh",
+      "category": "事例",
+      "url": "https://x.com/edu_yeh/status/2137264698735145114",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "03:24",
+      "headline": "AI社員への置き換えが進むと顧客や税収が減ると指摘",
+      "summary": "社員がAIに置き換わり人間に給料が渡らなくなると、消費者や企業の売上が減り、税収も経営者に依存すると論じている。",
+      "handle": "sthuuall",
+      "category": "事例",
+      "url": "https://x.com/sthuuall/status/2137253427247985054",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "03:20",
+      "headline": "AI秘書は難しい設定より頼みやすさが大切",
+      "summary": "投稿者は、主人から頼まれた作業を裏で行うAI秘書として、設定の難しさよりも気軽に頼める入口が重要だと述べている。",
+      "handle": "JABU_RANI",
+      "category": "事例",
+      "url": "https://x.com/JABU_RANI/status/2137252346375839956",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/0.jpg"
+    },
+    {
+      "time": "03:00",
+      "headline": "AIエージェントの報告判断が社員の脳疲労を招く課題",
+      "summary": "AIエージェントから絶えず届く報告への判断業務で、社員の脳疲労が課題になっている。人事図書館の吉田洋介さんは、指示を出す側の人間を元気に保つ重要性を挙げた。",
+      "handle": "PassionateHachi",
+      "category": "事例",
+      "url": "https://x.com/PassionateHachi/status/2137247310232928426",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "05:03",
+      "headline": "メール業務を手順書どおりに進める「Kurage AI Mail」を案内",
+      "summary": "注文・問合せ・出荷連絡のメールを、会社の手順書に沿ってAIが処理するサービスと、その始め方を扱う電子書籍を案内しています。",
+      "handle": "xb_bittensor",
+      "category": "ツール",
+      "url": "https://x.com/xb_bittensor/status/2137278294307586049",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2137278195296854016/img/UTMPGYbkGuRnnCGC.jpg"
+    },
+    {
+      "time": "04:36",
+      "headline": "AlisaがSalesforceの稟議・申請・承認から帳票出力まで対応",
+      "summary": "Alisaに稟議や申請、承認、帳票出力をまとめて依頼できると案内。Salesforce導入支援で必要になる承認プロセスや申請ワークフローのカスタマイズ、帳票製品との連携を扱う。",
+      "handle": "HoangKagawa",
+      "category": "ツール",
+      "url": "https://x.com/HoangKagawa/status/2137271498557796517",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HakdGDXasAATlIv.jpg"
+    },
+    {
+      "time": "06:06",
+      "headline": "AI秘書とショート動画の台本を作り直す手順を公開",
+      "summary": "投稿者がAI秘書と台本を作り直す作業を、手順ごとに公開すると告知。投稿1,105本で、収益はまだ0円と記しています。",
+      "handle": "JARVISSecretary",
+      "category": "作り方",
+      "url": "https://x.com/JARVISSecretary/status/2137294099015483848",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2137293543438004224/img/tFMMxaz0eefJa8zq.jpg"
+    },
+    {
+      "time": "06:01",
+      "headline": "副業のリサーチやコンテンツ作成にMuseを使うマニュアルを無料配布",
+      "summary": "投稿ネタのリサーチやコンテンツ作成をAI社員に任せる「Muse×副業 AI社員活用完全マニュアル」を、先着100名に無料で配布する。",
+      "handle": "piyochan_ai1649",
+      "category": "作り方",
+      "url": "https://x.com/piyochan_ai1649/status/2137292687631851910",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HajZRXtaYAArKp5.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書にメールの下書きを任せ、送信前に自分で確認する",
+      "summary": "気になる用件を「誰に・何を・いつまで」の1行で記録し、返事に迷うメールはAI秘書に貼って下書きを作る。送信前に自分で読み直す方法を示している。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2137292446988210400",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "04:56",
+      "headline": "ExcelをAI社員の司令塔にする方法を紹介",
+      "summary": "「Excel AI社員ハブ」として、ExcelをAI社員の司令塔にする方法を解説する記事へのリンクです。",
+      "handle": "Tamanika123",
+      "category": "作り方",
+      "url": "https://x.com/Tamanika123/status/2137276512105906672",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    }
+  ]
+}

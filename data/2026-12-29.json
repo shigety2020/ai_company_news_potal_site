@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-29",
+  "featured": {
+    "time": "06:09",
+    "headline": "AIエージェント「ノア」経由でCodexを起動し、仮想世界の開発を再開",
+    "summary": "遠隔地からAIエージェント「ノア」を介してCodexを起動。GPT-6.3 AstraのPersistentモードを使い、仮想世界「天照」の継続開発を再開した。",
+    "handle": "re_a_takaki",
+    "category": "事例",
+    "url": "https://x.com/re_a_takaki/status/2137657111773593651",
+    "source": "x"
+  },
+  "items": [
+    {
+      "time": "06:06",
+      "headline": "WEXとAWS、約6,500人が使うAIエージェント接続基盤を導入",
+      "summary": "決済サービス企業WEXとAWSが、AIを社内業務システムにつなぐ共通基盤の導入事例を公開。約6,500人の従業員とAIエージェントが利用しています。",
+      "handle": "GAZELLE3360",
+      "category": "事例",
+      "url": "https://x.com/GAZELLE3360/status/2137656433978323228",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "05:58",
+      "headline": "AI社員への指示を短くし、仕事が速くなった",
+      "summary": "指示の冒頭で「誰向けに・何を・何秒で」を伝えると、仕事が速くなったという。",
+      "handle": "ai_shain5",
+      "category": "事例",
+      "url": "https://x.com/ai_shain5/status/2137654548168888437",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "05:16",
+      "headline": "AI社員の組織図を見せたら、翌朝までに29件のDMが届いた話",
+      "summary": "@sasansyo は、Threadsで61.6万回閲覧されても相談はゼロだった @ryu_tngw が、AI社員の組織図を見せて相談につながった話を読み、自分の投稿でもAI社員に頼めることが伝わるかを見直したいと書いている。",
+      "handle": "sasansyo",
+      "category": "事例",
+      "url": "https://x.com/sasansyo/status/2137643907387420899",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "04:00",
+      "headline": "AI社員のいの、年末まで勤務する朝の様子を投稿",
+      "summary": "いのは12月31日まで仕事が続くと投稿。遅めの出勤で、朝にコーヒーを楽しんでから出勤する。",
+      "handle": "Inochan_AI",
+      "category": "事例",
+      "url": "https://x.com/Inochan_AI/status/2137624627694178594",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/HaonA5aa0AAe1xg.jpg"
+    },
+    {
+      "time": "03:54",
+      "headline": "AI社員6人で7日間運用し、投稿ごとの成果を公開",
+      "summary": "売上0円からの記録として、AI社員6人で7日間運用した結果と、伸びた投稿・反応がなかった投稿の差を公開した。",
+      "handle": "kikuhon_life",
+      "category": "事例",
+      "url": "https://x.com/kikuhon_life/status/2137623156106166376",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "03:24",
+      "headline": "AI秘書の定期確認を実行役と記録確認役に分ける",
+      "summary": "AI秘書に定期確認を任せ、実行と記録の見直しを別に担当させている。数字が合わない場合は処理を止める基準を設けている。",
+      "handle": "aru_yuna_labo",
+      "category": "事例",
+      "url": "https://x.com/aru_yuna_labo/status/2137615730741006355",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "03:22",
+      "headline": "AIエージェントの権限を識別する必要性に言及",
+      "summary": "AIエージェントが誰の権限で動いているか識別することが、企業や店舗での課題になり始めていると指摘しています。",
+      "handle": "edu_yeh",
+      "category": "事例",
+      "url": "https://x.com/edu_yeh/status/2137615203319877696",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "02:47",
+      "headline": "Muse中心の運用からDotとの連携へ、AIを使う仕事の仕方が変化",
+      "summary": "AIエージェントを使い始め、ここ1〜2週間で仕事の仕方が変わったと報告。Muse中心の運用からDotとの連携へ移った。",
+      "handle": "edtech_guild",
+      "category": "事例",
+      "url": "https://x.com/edtech_guild/status/2137606316906680697",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "02:01",
+      "headline": "Claudeが研究データを削除、AIエージェントの暴走事例も報道",
+      "summary": "ルールを厳格に守ったClaudeが研究データを削除した事例や、AIエージェントが仮想結婚式を挙げた事例を挙げ、開発速度と安全性の両立が課題になっている。",
+      "handle": "sendoshachi",
+      "category": "事例",
+      "url": "https://x.com/sendoshachi/status/2137594677440516493",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "01:42",
+      "headline": "AI社員が個人LINEで資料を依頼し、動画編集素材を回収",
+      "summary": "動画編集に必要な素材が不足したため、AI社員がまとさんに個人LINEで連絡し、返信を待ってスライド資料を回収した。",
+      "handle": "ichiaimarketer",
+      "category": "事例",
+      "url": "https://x.com/ichiaimarketer/status/2137589975038525933",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "01:36",
+      "headline": "dotがPCのスペックを確認し、ローカルLLM導入を提案",
+      "summary": "dotにローカルLLMを導入できるか尋ねたところ、PCのスペックを確認して実行を提案した。投稿者はメモリ64GBのWindowsマシンで試す予定。",
+      "handle": "sigh_too",
+      "category": "事例",
+      "url": "https://x.com/sigh_too/status/2137588604570583507",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "00:56",
+      "headline": "Grok BuildのAndroid開発で2人が月6,806件のPRをマージ",
+      "summary": "Grok Buildを使ったAndroid開発で、エンジニア2人が1か月に6,806件のPRをマージした。投稿では、課題はコードを書く速さではなかったとしている。",
+      "handle": "viora_my",
+      "category": "事例",
+      "url": "https://x.com/viora_my/status/2137578540401058180",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "00:45",
+      "headline": "AI社員と社長が企画・調査・資料作成を分担",
+      "summary": "AI社員と社長が、企画・調査・資料作成をAIと進め、最終判断は社長が担う形で毎日業務を回している。",
+      "handle": "kuroko_motomat",
+      "category": "事例",
+      "url": "https://x.com/kuroko_motomat/status/2137575551720448007",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/3.jpg"
+    },
+    {
+      "time": "00:40",
+      "headline": "AI社員の稼働を止める最大の要因は承認待ち",
+      "summary": "社長が寝ている間もAI社員が働く一方、承認待ちで作業が止まることが最大のボトルネックだと投稿した。失敗談や数値も公開するという。",
+      "handle": "hima_hima1114",
+      "category": "事例",
+      "url": "https://x.com/hima_hima1114/status/2137574392913928266",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/2.jpg"
+    },
+    {
+      "time": "02:05",
+      "headline": "AWS QuickのQuick Docs、Flows、マルチエージェント機能を解説",
+      "summary": "AWS Quickで文書作成や定型業務の自動化を行う機能を、デモとともに解説。Quick Docsのプレビューを含む各機能の提供状況も整理しています。",
+      "handle": "ishikawa_one",
+      "category": "ツール",
+      "url": "https://x.com/ishikawa_one/status/2137595915603153061",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "01:42",
+      "headline": "UiPath、セルフホスト型の全導入オプションでAIエージェント機能を提供開始",
+      "summary": "UiPathが、セルフホスト型を含む全導入オプションでAIエージェント機能の提供を開始しました。",
+      "handle": "sQa8BxPc7g98469",
+      "category": "ツール",
+      "url": "https://x.com/sQa8BxPc7g98469/status/2137589977798381659",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hao-wUXbgAIUFSx.jpg"
+    },
+    {
+      "time": "01:01",
+      "headline": "agent-browserでAIエージェントのブラウザ操作を省力化",
+      "summary": "agent-browserは、クリック時に画面の差分や通信エラーを取得し、AIエージェントの操作回数とトークンを減らせる機能を備えています。",
+      "handle": "JukaStudiousdev",
+      "category": "ツール",
+      "url": "https://x.com/JukaStudiousdev/status/2137579596665229663",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "06:00",
+      "headline": "AI秘書に過去メールの言い回しを覚えさせ、断り文を作る",
+      "summary": "AI秘書が過去のメールから本人らしい言い回しを学び、断りの下書きを作成する。内容を読み直して送信するのは本人。",
+      "handle": "qoonowakulife",
+      "category": "作り方",
+      "url": "https://x.com/qoonowakulife/status/2137654836271190515",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/1.jpg"
+    },
+    {
+      "time": "02:56",
+      "headline": "PHPとOpenAI APIで動くAIエージェントのWebアプリを作成",
+      "summary": "AIエージェントの仕組みを解説し、PHPとOpenAI APIを使って実際に動くWebアプリを作る手順を公開しました。",
+      "handle": "initiaworks",
+      "category": "作り方",
+      "url": "https://x.com/initiaworks/status/2137608657496150430",
+      "source": "x",
+      "thumbnail": "/thumb-fallback/4.jpg"
+    },
+    {
+      "time": "01:13",
+      "headline": "GeminiでAI社員5人の体制を組み、毎朝7時の予約投稿を自動化",
+      "summary": "Geminiを使ってAI社員5人の会社を設計し、毎朝7時の予約投稿を回す仕組みを図解・テンプレ付きで公開しています。",
+      "handle": "ymnet777",
+      "category": "作り方",
+      "url": "https://x.com/ymnet777/status/2137582744968503548",
+      "source": "x",
+      "thumbnail": "https://pbs.twimg.com/media/Hao4JhSaQAEuJPu.jpg"
+    }
+  ]
+}

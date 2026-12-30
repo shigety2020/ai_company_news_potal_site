@@ -304,6 +304,9 @@ function LeadStory({ item, isLatest = true }: { item: DailyItem; isLatest?: bool
         <span className="lead01-num">01</span>
         <div className="lead01-copy">
           <p className="lead01-kicker">{label}</p>
+          <div className="lead01-thumb" aria-hidden="true">
+            <ThumbImg src={resolveThumb(item)} fallback={thumbFallbackForUrl(item.url)} />
+          </div>
           <h2 className="lead01-headline">{item.headline}</h2>
           <p className="lead01-summary">{item.summary}</p>
         </div>

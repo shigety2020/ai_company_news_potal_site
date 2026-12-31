@@ -724,9 +724,9 @@ class OpenAiModel(unittest.TestCase):
         self.assertEqual(b["reasoning_effort"], "none")
         self.assertEqual(b["response_format"], {"type": "json_object"})
 
-    def test_4o_mini_body_unchanged(self):
-        b = json.loads(C.openai_body("gpt-4o-mini", [{"role": "user", "content": "x"}]))
-        self.assertEqual(b, {"model": "gpt-4o-mini", "response_format": {"type": "json_object"}, "temperature": 0.2,
+    def test_non_reasoning_body_unchanged(self):
+        b = json.loads(C.openai_body("custom-non-reasoning-model", [{"role": "user", "content": "x"}]))
+        self.assertEqual(b, {"model": "custom-non-reasoning-model", "response_format": {"type": "json_object"}, "temperature": 0.2,
                              "messages": [{"role": "user", "content": "x"}]})
 
     def test_400_falls_back_once_then_stays(self):
@@ -737,18 +737,84 @@ class OpenAiModel(unittest.TestCase):
             C.classify(self.C1, "sk-SECRETKEY123456", "gpt-6-luna")
         finally:
             sys.stderr = old
-        self.assertEqual([b["model"] for b in self.calls], ["gpt-6-luna", "gpt-4o-mini", "gpt-4o-mini"])
-        self.assertEqual(C.OPENAI["use"], "gpt-4o-mini")
+        self.assertEqual(C.FALLBACK_MODEL, "gpt-6.1-terra")
+        self.assertEqual([b["model"] for b in self.calls], ["gpt-6-luna", C.FALLBACK_MODEL, C.FALLBACK_MODEL])
+        self.assertEqual(C.OPENAI["use"], C.FALLBACK_MODEL)
+        for b in self.calls[1:]:
+            self.assertEqual(b["reasoning_effort"], "none")
+            self.assertNotIn("temperature", b)
+            self.assertEqual(b["response_format"], {"type": "json_object"})
         out = err.getvalue()
         self.assertIn("OpenAI error model=gpt-6-luna status=400", out)
-        self.assertIn("OpenAI model fallback: gpt-6-luna -> gpt-4o-mini", out)
+        self.assertIn(f"OpenAI model fallback: gpt-6-luna -> {C.FALLBACK_MODEL}", out)
         self.assertNotIn("abcdefghijklmnop", out)
 
     def test_no_retry_when_model_is_fallback(self):
-        C.http = self.fake(bad=("gpt-4o-mini",))
+        C.http = self.fake(bad=(C.FALLBACK_MODEL,))
         with self.assertRaises(urllib.error.HTTPError):
-            C.classify(self.C1, "k", "gpt-4o-mini")
+            C.classify(self.C1, "k", C.FALLBACK_MODEL)
         self.assertEqual(len(self.calls), 1)
+
+    def test_model_defaults_and_environment_overrides(self):
+        from unittest import mock
+
+        class Stop(BaseException):
+            pass
+
+        self.assertEqual(C.DEFAULT_MODEL, "gpt-6-luna")
+        cases = [(None, C.DEFAULT_MODEL), ("", C.DEFAULT_MODEL), ("custom-primary", "custom-primary")]
+        for value, expected in cases:
+            with self.subTest(OPENAI_MODEL=value), mock.patch.dict(os.environ, {}, clear=True):
+                os.environ["OPENAI_API_KEY"] = "k"
+                if value is not None:
+                    os.environ["OPENAI_MODEL"] = value
+                c = cand("web", 1)
+                c["published"] = dt.datetime(2098, 12, 31, 12, 0, tzinfo=C.JST)
+                with mock.patch.object(sys, "argv", ["collect.py", "--date", "2099-01-01", "--dry-run"]), \
+                     mock.patch.object(C, "DATA", os.path.join(C.DATA, "nonexistent-test-dir")), \
+                     mock.patch.object(C, "seen_urls", return_value=set()), \
+                     mock.patch.object(C, "collect_x", return_value=[]), \
+                     mock.patch.object(C, "collect_youtube", return_value=[]), \
+                     mock.patch.object(C, "collect_web", return_value=[c]), \
+                     mock.patch.object(C, "drop_prtimes", side_effect=lambda x: x), \
+                     mock.patch.object(C, "refill_youtube_dates", side_effect=lambda x, **k: x), \
+                     mock.patch.object(C, "classify", side_effect=Stop) as classify:
+                    with self.assertRaises(Stop):
+                        C.main()
+                    classify.assert_called_once_with(c, "k", expected)
+
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(C.openai_fallback_model(), C.FALLBACK_MODEL)
+            os.environ["OPENAI_FALLBACK_MODEL"] = "custom-fallback"
+            self.assertEqual(C.openai_fallback_model(), "custom-fallback")
+            C.http = self.fake(bad=(C.DEFAULT_MODEL,))
+            with mock.patch.object(sys, "stderr", io.StringIO()):
+                C.classify(self.C1, "k", C.DEFAULT_MODEL)
+            self.assertEqual([b["model"] for b in self.calls], [C.DEFAULT_MODEL, "custom-fallback"])
+
+    def test_retired_model_not_referenced(self):
+        import subprocess
+        retired = "gpt-4o-" + "mini"
+        listed = subprocess.run(["git", "-C", C.ROOT, "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                                capture_output=True)
+        if listed.returncode == 0:
+            names = [n for n in listed.stdout.decode("utf8").split("\0") if n]
+        else:
+            names = []
+            for base, dirs, files in os.walk(os.path.dirname(os.path.abspath(__file__))):
+                dirs[:] = [d for d in dirs if d != "__pycache__"]
+                names += [os.path.relpath(os.path.join(base, f), C.ROOT) for f in files]
+        self.assertTrue(names)
+        hits = []
+        for name in names:
+            if name.startswith("data/") or "__pycache__" in name.split("/"):
+                continue
+            path = os.path.join(C.ROOT, name)
+            if os.path.isfile(path):
+                with open(path, "rb") as f:
+                    if retired.encode() in f.read().lower():
+                        hits.append(name)
+        self.assertEqual(hits, [])
 
     def test_validation_failed_exits_1_without_typeerror(self):
         saved = {n: getattr(C, n) for n in ("collect_x", "collect_youtube", "collect_web", "refill_youtube_dates")}
@@ -833,8 +899,8 @@ class SummaryBoilerplate(unittest.TestCase):
         new = "A社はAI社員を導入し、返信時間を半分にした。"
         cases = [
             ("gpt-6-luna", None, "gpt-6-luna"),
-            ("gpt-4o-mini", None, "gpt-4o-mini"),
-            ("gpt-6-luna", "gpt-4o-mini", "gpt-4o-mini"),  # OPENAI["use"] の予備モデル
+            (C.FALLBACK_MODEL, None, C.FALLBACK_MODEL),
+            (C.DEFAULT_MODEL, C.FALLBACK_MODEL, C.FALLBACK_MODEL),  # OPENAI["use"] の予備モデル
         ]
         for model, use, expect_model in cases:
             with self.subTest(model=model, use=use):
@@ -1066,10 +1132,10 @@ class TopicKey(unittest.TestCase):
         try:
             C.http = fake({"topic_key": "ChatGPT Dots"})
             self.assertIn("topic_key", C.PROMPT)
-            c1 = dict(c); C.apply_judgement(c1, C.classify(c, "k", "gpt-4o-mini"))
+            c1 = dict(c); C.apply_judgement(c1, C.classify(c, "k", C.FALLBACK_MODEL))
             self.assertEqual(c1["topic_key"], "openai-dots")
             C.http = fake({})  # モデルが topic_key を返さなかった
-            c2 = dict(c); C.apply_judgement(c2, C.classify(c, "k", "gpt-4o-mini"))
+            c2 = dict(c); C.apply_judgement(c2, C.classify(c, "k", C.FALLBACK_MODEL))
             self.assertIsNone(c2["topic_key"])
             self.assertEqual(c2["category"], "ツール")  # 候補としては残る
         finally:
@@ -1191,10 +1257,11 @@ class StopYoutube(unittest.TestCase):
     """シゲッティの指示（2026-12-15）: YouTube への通信を一切やめる。urllib の一番下（urlopen）をモックして、
     youtube / youtu.be / ytimg / googleapis に1回でも出たら失敗にする。実際の通信はしない。"""
 
-    ALLOWED_HOSTS = {"api.twitter.com", "note.com", "api.openai.com"}
+    ALLOWED_HOSTS = {"api.twitter.com", "note.com", "api.openai.com", "api.x.com"}  # api.x.com は費用レポートの GET /2/usage/tweets（1 回）
 
     def setUp(self):
         self.hosts = []
+        self.usage_calls = []
         self.orig_urlopen = C.urllib.request.urlopen
         C.urllib.request.urlopen = self.fake_urlopen
         self.x_rounds = []
@@ -1209,6 +1276,11 @@ class StopYoutube(unittest.TestCase):
         self.hosts.append(host)
         if C.is_youtube_host(url):
             self.fail("YouTube / Google に出ていった: " + url)
+        if host == "api.x.com":
+            if url != "https://api.x.com/2/usage/tweets":
+                self.fail("想定外の X API: " + url)
+            self.usage_calls.append((url, timeout))
+            return FakeResp(json.dumps({"data": {"project_usage": "1234", "project_cap": "1000000", "cap_reset_day": 1}}))
         if host == "api.twitter.com":
             return FakeResp(self.x_response(url))
         if host == "note.com":  # GitHub Actions では note は 403（2026-12-11〜14 の実ログ）
@@ -1266,8 +1338,11 @@ class StopYoutube(unittest.TestCase):
         for key in (None, "SECRETKEY"):  # キーが無くても、あっても（消し忘れても）同じ
             with self.subTest(youtube_key=key):
                 self.hosts.clear()
+                self.usage_calls.clear()
                 code, out, err = self.run_main(key)
                 self.assertIsNone(code, err)  # エラー終了しない
+                self.assertEqual(self.usage_calls, [("https://api.x.com/2/usage/tweets", 15)])
+                self.assertIn("X 今月 1,234 / 上限 1,000,000", err)
                 self.assertTrue(set(self.hosts) <= self.ALLOWED_HOSTS, set(self.hosts))
                 self.assertIn(C.YOUTUBE_STOPPED_LOG, err)
                 for bad in ("YouTube API", "旧経路", "YouTube search", "YouTube player", "YouTube watch", "YouTube feed",
@@ -1648,6 +1723,15 @@ class FeaturedThumbnail(unittest.TestCase):
                 json.dump(d, fh, ensure_ascii=False)
             r = subprocess.run([sys.executable, "-B", C.__file__, "--validate", p], capture_output=True, text=True)
             self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+
+
+# 朝の workflow は test_collect.py だけを実行するので、費用レポートのテストもここで読み込む。
+def load_tests(loader, tests, pattern):
+    # discover（pattern あり）は test_cost_report.py を別に読み込むので、重複させない。
+    if pattern is None:
+        import test_cost_report
+        tests.addTests(loader.loadTestsFromModule(test_cost_report))
+    return tests
 
 
 if __name__ == "__main__":

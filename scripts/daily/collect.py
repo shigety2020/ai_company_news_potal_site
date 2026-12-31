@@ -14,6 +14,7 @@
   YOUTUBE_API_KEY  不要（2026-12-15 から YouTube は一切取得しない。YOUTUBE_ENABLED = False。キーがあっても使わない）
 """
 import argparse, datetime as dt, glob, html, json, math, os, re, sys, unicodedata, urllib.error, urllib.parse, urllib.request
+import cost_report  # 費用レポート（scripts/daily/cost_report.py）
 from collections import Counter
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -179,6 +180,7 @@ def collect_x(token, since):
         url = "https://api.twitter.com/2/tweets/search/recent?" + urllib.parse.urlencode(p)
         try:
             d = json.loads(http(url, {"Authorization": f"Bearer {token}"}))
+            cost_report.note_x(d)
         except Exception as e:
             log("X search failed:", q, e, x_error_reason(e))
             if getattr(e, "code", None) in (401, 402, 403, 429):
@@ -809,8 +811,10 @@ def classify(c, key, model):
                 {"role": "user", "content": json.dumps({"source": c["source"], "author": c["handle"], "title": c["title"],
                                                         "text": c["text"][:1500], "url": c["url"]}, ensure_ascii=False)}]
     def call(m):
-        return json.loads(http("https://api.openai.com/v1/chat/completions",
-                               {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, data=openai_body(m, messages), timeout=60))
+        r = json.loads(http("https://api.openai.com/v1/chat/completions",
+                            {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}, data=openai_body(m, messages), timeout=60))
+        cost_report.note_openai(m, r)
+        return r
     use, fb = OPENAI["use"] or model, openai_fallback_model()
     try:
         r = call(use)
@@ -863,6 +867,7 @@ def rewrite_summary(c, summary, key, model):
     r = json.loads(http("https://api.openai.com/v1/chat/completions",
                         {"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
                         data=openai_body(OPENAI["use"] or model, messages), timeout=60))
+    cost_report.note_openai(OPENAI["use"] or model, r)
     j = json.loads(r["choices"][0]["message"]["content"])
     return (j.get("summary") or "").strip()
 
@@ -1139,6 +1144,10 @@ def main():
     d = build_issue(today, featured, items, no_x)
     errs = validate(d, seen, pub, today)
     log("sources", Counter(i["source"] for i in items), "categories", Counter(i["category"] for i in items), "no_x", no_x)
+    try:
+        cost_report.report(today.isoformat(), token)  # 費用の 1 行。失敗しても収集は止めない
+    except Exception as e:
+        log("[費用] レポートを出せませんでした:", type(e).__name__)
     if errs:
         log("validation failed:", *errs, sep="\n  "); sys.exit(1)
     if a.dry_run:

@@ -1,5 +1,8 @@
 {
-  "monthly_limit_usd": null,
-  "reset_day": null,
-  "spent_usd_as_of": null
+  "monthly_limit_usd": 40,
+  "reset_day": 3,
+  "spent_usd_as_of": {
+    "date": "2027-01-02",
+    "usd": 0
+  }
 }

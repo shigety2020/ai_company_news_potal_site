@@ -18,7 +18,9 @@
   推測の数字は入れない。
 - 任意の spent_usd_as_of（{"date": "YYYY-MM-DD", "usd": 数}）は、X Developer Console に出ている
   その日までの今月の支出（その日の分を含む）。今の期間内なら、その額 + 翌日から今日までの X 推定費用。
-  その日が今日なら、その額だけを使う。前の期間・未来の日付・不正な値なら無視する。
+  その日が今日なら、その額だけを使う。基準日が今の期間の始まりの前日でも有効とし、
+  その額 + 期間の始まりから今日までの X 推定費用にする（通常は 0 を入れる。例: リセット日 3、
+  2027-01-02 に 0）。それより前の期間・未来の日付・不正な値なら無視する。
 - 出力は標準エラー（Actions のログ）。GITHUB_STEP_SUMMARY があれば、そこにも追記する。
   標準出力は dry-run の JSON に使うので書かない。
 - API キーやトークンは出力しない。
@@ -64,6 +66,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 #   reset_day: 上限がリセットされる日（1〜31。29〜31 でその日が無い月は末日）
 #   spent_usd_as_of: 任意。X Developer Console で見た支出 {"date": "YYYY-MM-DD", "usd": 0 以上}。
 #     date の日の終わりまでの支出（date 当日の分を含む）。その日が終わってから入れる。
+#     date が期間の始まりの前日なら、新しい期間の開始前の額として扱う（通常は usd: 0）。
 BUDGET_CONFIG = os.path.join(ROOT, "config", "x-budget.json")
 DATA_DIR = os.path.join(ROOT, "data")
 COST_KEY = "cost"  # 号のファイルに書く今日の X 推定費用 {"x_usd": 1.435}
@@ -293,7 +296,7 @@ def cost_record(counters, token):
 
 def load_baseline(today, reset_day, path=None):
     """config/x-budget.json の spent_usd_as_of から (日付, 支出)。
-    今の期間の始まりから今日までの日付で、値が正しいときだけ返す。
+    今の期間の始まりの前日から今日までの日付で、値が正しいときだけ返す。
     無い・null・不正・前の期間・未来の日付なら None（無かったものとして扱う）。"""
     path = BUDGET_CONFIG if path is None else path
     try:
@@ -312,7 +315,7 @@ def load_baseline(today, reset_day, path=None):
         if not math.isfinite(usd) or usd < 0:
             return None
         start = cycle_start(today, reset_day)
-        if start is None or not (start <= day <= today):
+        if start is None or not (start - dt.timedelta(days=1) <= day <= today):
             return None
         return day, usd
     except Exception:
@@ -344,7 +347,7 @@ def cycle_spend(today, reset_day, today_cost, data_dir=None, baseline=None):
         return None
     total = float(today_cost)
     day = start
-    if baseline is not None and start <= baseline[0] <= today:
+    if baseline is not None and start - dt.timedelta(days=1) <= baseline[0] <= today:
         if baseline[0] == today:
             return float(baseline[1])  # 基準の額は基準日当日の分も含む
         total += float(baseline[1])

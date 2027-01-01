@@ -5,6 +5,29 @@ sys.path.insert(0, os.path.dirname(__file__))
 import cost_report as R
 
 D = dt.date
+REAL_BUDGET_CONFIG = R.BUDGET_CONFIG
+_isolation = None
+
+
+def setUpModule():
+    """テストがリポジトリの設定と号に依存しないよう、既定を一時フォルダの空の設定にする。"""
+    global _isolation
+    tmp = tempfile.TemporaryDirectory()
+    cfg = os.path.join(tmp.name, "x-budget.json")
+    with open(cfg, "w", encoding="utf8") as f:
+        json.dump({"monthly_limit_usd": None, "reset_day": None, "spent_usd_as_of": None}, f)
+    data = os.path.join(tmp.name, "data")
+    os.mkdir(data)
+    _isolation = (tmp, R.BUDGET_CONFIG, R.DATA_DIR)
+    R.BUDGET_CONFIG, R.DATA_DIR = cfg, data
+
+
+def tearDownModule():
+    global _isolation
+    if _isolation:
+        tmp, R.BUDGET_CONFIG, R.DATA_DIR = _isolation
+        tmp.cleanup()
+        _isolation = None
 
 
 def counters(posts=80, users=60, media=10, openai=None):
@@ -398,12 +421,15 @@ class Budget(unittest.TestCase):
     def test_committed_config_has_expected_keys_and_valid_values(self):
         # あとから値を入れる PR でも朝の収集のテストが落ちないよう、空でも入力済みでも正しい形なら通す
         p = os.path.join(os.path.dirname(__file__), "..", "..", "config", "x-budget.json")
+        self.assertEqual(os.path.abspath(p), os.path.abspath(REAL_BUDGET_CONFIG))
         with open(p, encoding="utf8") as f:
             d = json.load(f)
-        self.assertEqual(set(d), {"monthly_limit_usd", "reset_day", "spent_usd_as_of"})
+        self.assertIsInstance(d, dict)
+        self.assertTrue({"monthly_limit_usd", "reset_day"} <= set(d))
+        self.assertTrue(set(d) <= {"monthly_limit_usd", "reset_day", "spent_usd_as_of"})
         if d["monthly_limit_usd"] is not None or d["reset_day"] is not None:
             self.assertNotEqual(R.load_budget(p), (None, None))
-        b = d["spent_usd_as_of"]
+        b = d.get("spent_usd_as_of")
         if b is not None:
             self.assertIsInstance(b, dict)
             self.assertEqual(set(b), {"date", "usd"})
@@ -619,18 +645,45 @@ class Baseline(unittest.TestCase):
         self.assertNotIn("::warning", err)
 
     def test_baseline_from_previous_cycle_is_ignored(self):
-        cfg = self.cfg({"date": "2027-01-02", "usd": 30})
-        # 過去の号が無ければ、前の期間の基準は使わず不明
+        # 期間の始まり（1/3）の 2 日以上前は無視する
+        cfg = self.cfg({"date": "2027-01-01", "usd": 30})
         line, err, _ = self.run_report(cfg, self.TODAY)
         self.assertIn("X 今月の支出 不明 / 金額上限 $40.0000", line)
         self.assertNotIn("::warning", err)
         self.fill_cycle()
-        self.assert_ignored({"date": "2027-01-02", "usd": 30})
-        # 月末に丸めたリセット日でも同じ
-        cfg = self.cfg({"date": "2027-02-27", "usd": 30}, reset=31)
+        self.assert_ignored({"date": "2027-01-01", "usd": 30})
+        # 月末に丸めたリセット日でも同じ（2027-03-01 の期間は 2/28 から）
+        cfg = self.cfg({"date": "2027-02-26", "usd": 30}, reset=31)
         self.assertIsNone(R.load_baseline(D(2027, 3, 1), 31, cfg))
         cfg = self.cfg({"date": "2027-02-28", "usd": 30}, reset=31)
         self.assertEqual(R.load_baseline(D(2027, 3, 1), 31, cfg), (D(2027, 2, 28), 30.0))
+
+    def test_baseline_day_before_cycle_start_sums_from_cycle_start(self):
+        cfg = self.cfg({"date": "2027-01-02", "usd": 0}, reset=3)
+        self.assertEqual(R.load_baseline(D(2027, 1, 3), 3, cfg), (D(2027, 1, 2), 0.0))
+        # 期間の初日は今日の分だけ
+        line, err, _ = self.run_report(cfg, D(2027, 1, 3))
+        self.assertIn("X 今月の支出 $1.0500 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+        self.day("2027-01-02", 99.0)  # 前の日の号は足さない
+        self.fill_cycle()
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $8.0500 / 金額上限 $40.0000", line)
+        # 0 以外の額も、そのまま期間の始まりの額として足す
+        line, _, _ = self.run_report(self.cfg({"date": "2027-01-02", "usd": 2}, reset=3), self.TODAY)
+        self.assertIn("X 今月の支出 $10.0500 / 金額上限 $40.0000", line)
+        # 期間の初日の号が欠けていれば不明
+        os.remove(os.path.join(self.data, "2027-01-03.json"))
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 不明 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+        # 次の期間になれば無視する
+        self.assertIsNone(R.load_baseline(D(2027, 2, 3), 3, cfg))
+        # 月をまたぐ前日、丸めた末日も同じ
+        cfg = self.cfg({"date": "2027-02-27", "usd": 0}, reset=31)
+        self.assertEqual(R.load_baseline(D(2027, 2, 28), 31, cfg), (D(2027, 2, 27), 0.0))
+        cfg = self.cfg({"date": "2026-12-31", "usd": 0}, reset=1)
+        self.assertEqual(R.load_baseline(D(2027, 1, 2), 1, cfg), (D(2026, 12, 31), 0.0))
 
     def test_future_or_invalid_baseline_is_ignored(self):
         self.fill_cycle()
@@ -691,6 +744,112 @@ class IssueCost(unittest.TestCase):
         d = self.base()
         d["other"] = 1
         self.assertTrue([e for e in C.validate(d, set()) if e.startswith("top keys")])
+
+
+class Backfill(unittest.TestCase):
+    LOG = ("collect\tUNKNOWN STEP\t2027-01-02T21:31:09.2620471Z [費用] 2027-01-03: "
+           "X 読み取り 92件（ユーザー 78・メディア 39） 推定 $1.4350 | "
+           "OpenAI gpt-6-luna prompt 53918/completion 8478 推定 $0.0096 OpenAI合計 $0.0096 | "
+           "総合計推定 $1.4446 | X 今月 2,280 / 投稿上限 3,000,000（0.1%） | 投稿上限到達予測 2134-12-30")
+
+    def setUp(self):
+        import collect as C
+        import backfill_cost as B
+        self.C, self.B = C, B
+        self.tmp = tempfile.TemporaryDirectory()
+        self.data = self.tmp.name
+        self.path = os.path.join(self.data, "2027-01-03.json")
+        with open(os.path.join(C.ROOT, "data", "2026-12-29.json"), encoding="utf8") as f:
+            d = json.load(f)
+        d["date"] = "2027-01-03"
+        d.pop("cost", None)
+        self.issue = d
+        self.write(d)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, d):
+        with open(self.path, "w", encoding="utf8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=2)
+            f.write(chr(10))
+
+    def raw(self):
+        with open(self.path, encoding="utf8") as f:
+            return f.read()
+
+    def cli(self, *args, stdin=""):
+        from unittest import mock
+        err, out = io.StringIO(), io.StringIO()
+        with mock.patch("urllib.request.urlopen", side_effect=AssertionError("通信した")), \
+                mock.patch("socket.socket", side_effect=AssertionError("通信した")), \
+                redirect_stderr(err), redirect_stdout(out):
+            code = self.B.main(list(args) + ["--data-dir", self.data], stdin=io.StringIO(stdin))
+        return code, out.getvalue(), err.getvalue()
+
+    def test_parser(self):
+        B = self.B
+        self.assertEqual(B.parse_log(self.LOG), ("2027-01-03", 1.435))
+        self.assertEqual(B.parse_log(self.LOG + chr(10) + self.LOG), ("2027-01-03", 1.435))
+        none = "[費用] 2027-01-03: X 読み取り なし（X を使わない収集） | OpenAI 呼び出しなし | 総合計推定 $0.0000"
+        self.assertEqual(B.parse_log(none), ("2027-01-03", 0.0))
+        old = "[費用] 2027-01-03: X 読み取り 92件（ユーザー 78・メディア 39） 推定 $1.4350 | OpenAI gpt-6-luna prompt 1/completion 1 推定 $0.0096 合計推定 $0.0096"
+        self.assertEqual(B.parse_log(old), ("2027-01-03", 1.435))
+        other = self.LOG.replace("2027-01-03:", "2027-01-04:").replace("$1.4350", "$2.0000")
+        self.assertEqual(B.parse_log(other + chr(10) + self.LOG, "2027-01-03"), ("2027-01-03", 1.435))
+
+    def test_parser_rejects_missing_or_conflicting_lines(self):
+        B = self.B
+        bad = [
+            "",
+            "[費用] X の使用量を取れませんでした: HTTPError",
+            "OpenAI gpt-6-luna prompt 1/completion 1 推定 $0.0096",
+            "[費用] 2027-01-03: X 読み取り 92件（ユーザー 78・メディア 39） 推定 不明 | 総合計推定 $1.4446",
+            self.LOG.replace("$1.4350", "$-1.0000"),
+            self.LOG.replace("[費用] 2027-01-03", "[費用] 2027-02-30"),
+            self.LOG + chr(10) + self.LOG.replace("$1.4350", "$2.0000"),
+        ]
+        for text in bad:
+            with self.subTest(text=text[:100]):
+                with self.assertRaises(ValueError):
+                    B.parse_log(text)
+        with self.assertRaises(ValueError):
+            B.parse_log(self.LOG, "2027-01-04")
+
+    def test_preview_then_write_only_cost(self):
+        before = self.raw()
+        code, out, err = self.cli("2027-01-03", "1.4350")
+        self.assertEqual(code, 0, err)
+        expected = dict(self.issue)
+        expected["cost"] = {"x_usd": 1.435}
+        self.assertEqual(json.loads(out), expected)
+        self.assertEqual(self.C.validate(json.loads(out), set(), allow_legacy_featured=True), [])
+        self.assertEqual(self.raw(), before)  # 既定は書かない
+        code, out, err = self.cli("2027-01-03", "--stdin", "--write", stdin=self.LOG)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(self.raw()), expected)
+        code, out, err = self.cli("--log-line", self.LOG)
+        self.assertEqual(code, 0, err)
+        self.assertEqual(json.loads(out), expected)
+
+    def test_rejects_bad_input_and_overwriting(self):
+        before = self.raw()
+        for args in (
+            ("2027-01-03", "-1"), ("2027-01-03", "nan"), ("2027-01-03", "inf"),
+            ("../2027-01-03", "1"), ("2027-02-30", "1"), ("2027-01-04", "1"),
+            ("2027-01-03",), ("2027-01-04", "--log-line", self.LOG),
+            ("2027-01-03", "1", "--log-line", self.LOG),
+        ):
+            with self.subTest(args=args[:2]):
+                code, out, err = self.cli(*args, "--write")
+                self.assertEqual(code, 1)
+                self.assertEqual(self.raw(), before)
+        self.assertEqual(self.cli("2027-01-03", "1", "--write")[0], 0)
+        saved = self.raw()
+        self.assertEqual(self.cli("2027-01-03", "2", "--write")[0], 1)
+        self.assertEqual(self.raw(), saved)
+        self.assertEqual(self.cli("2027-01-03", "2", "--write", "--overwrite")[0], 0)
+        self.assertEqual(json.loads(self.raw())["cost"], {"x_usd": 2.0})
 
 
 if __name__ == "__main__":

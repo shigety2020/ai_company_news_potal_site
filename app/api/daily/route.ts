@@ -8,6 +8,7 @@ import {
   isCategory,
   jstDate,
   readIssue,
+  toPublicIssue,
 } from "@/lib/daily";
 
 export async function GET(req: NextRequest) {
@@ -28,5 +29,5 @@ export async function GET(req: NextRequest) {
   let issue = (await readIssue(date)) ?? emptyIssue(date);
   if (category !== null) issue = filterByCategory(issue, category);
   const { prevDate, nextDate } = await findAdjacentDates(date, today);
-  return NextResponse.json({ ...issue, prevDate, nextDate, ...(category !== null ? { category } : {}) });
+  return NextResponse.json({ ...toPublicIssue(issue), prevDate, nextDate, ...(category !== null ? { category } : {}) });
 }

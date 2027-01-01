@@ -6,3 +6,4 @@ export { CATEGORIES, filterByCategory, isCategory } from "./filter";
 export type { Category } from "./filter";
 export { issueOrdinal, listIssueSummaries } from "./issues";
 export type { IssueSummary } from "./issues";
+export { toPublicIssue } from "./public";

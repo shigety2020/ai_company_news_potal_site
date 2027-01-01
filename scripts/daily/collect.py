@@ -999,10 +999,16 @@ def validate(d, seen, pub=None, today=None, allow_legacy_featured=False):
     allow_legacy_featured は保存済みの号だけに使う。新しい号の featured には thumbnail が必須。"""
     errs = []
     keys = list(d)
-    if keys[:3] != ["date", "featured", "items"] or any(k not in ("date", "featured", "items", "collection") for k in keys):
+    if keys[:3] != ["date", "featured", "items"] or any(k not in ("date", "featured", "items", "collection", "cost") for k in keys):
         errs.append(f"top keys {keys}")
     if d.get("collection") not in (None, "no-x"):
         errs.append("collection must be no-x")
+    if "cost" in d:  # 任意。その日の X 推定費用（費用レポートが過去の日の分を足すために使う）
+        c = d["cost"]
+        v = c.get("x_usd") if isinstance(c, dict) else None
+        if (not isinstance(c, dict) or list(c) != ["x_usd"] or isinstance(v, bool)
+                or not isinstance(v, (int, float)) or v != v or v < 0 or v == float("inf")):
+            errs.append(f"bad cost {c}")
     items = d.get("items", [])
     if len(items) != TOTAL:
         errs.append(f"items {len(items)} != {TOTAL}")
@@ -1142,6 +1148,10 @@ def main():
             log(f"Zero source: {src} reason=" + ("fetch_empty" if not st.get("fetched") else str({k: v for k, v in st.items() if v})) + yt)
     log("Passed but not picked by source:", dict(Counter(c["source"] for c in cands if c["url"] not in picked_urls)))
     d = build_issue(today, featured, items, no_x)
+    try:
+        d["cost"] = cost_report.cost_record(cost_report.COUNTERS, token)  # 翌日以降の「今月の支出」に使う
+    except Exception as e:
+        log("[費用] 今日の X 推定費用を号に書けませんでした:", type(e).__name__)
     errs = validate(d, seen, pub, today)
     log("sources", Counter(i["source"] for i in items), "categories", Counter(i["category"] for i in items), "no_x", no_x)
     try:

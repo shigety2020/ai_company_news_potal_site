@@ -1262,12 +1262,43 @@ class StopYoutube(unittest.TestCase):
     def setUp(self):
         self.hosts = []
         self.usage_calls = []
+        self.credit_calls = []
         self.orig_urlopen = C.urllib.request.urlopen
         C.urllib.request.urlopen = self.fake_urlopen
         self.x_rounds = []
+        # リポジトリの金額設定に依存しない
+        import tempfile
+        self.budget_tmp = tempfile.TemporaryDirectory()
+        self.orig_budget = C.cost_report.BUDGET_CONFIG
+        self.budget_path = os.path.join(self.budget_tmp.name, "x-budget.json")
+        self.set_budget({"monthly_limit_usd": 40, "reset_day": 3,
+                         "spent_usd_as_of": {"date": "2027-01-02", "usd": 0}})
+        C.cost_report.BUDGET_CONFIG = self.budget_path
+
+    def set_budget(self, value):
+        with open(self.budget_path, "w", encoding="utf8") as f:
+            f.write(value if isinstance(value, str) else json.dumps(value))
 
     def tearDown(self):
         C.urllib.request.urlopen = self.orig_urlopen
+        C.cost_report.BUDGET_CONFIG = self.orig_budget
+        self.budget_tmp.cleanup()
+
+    def test_collection_never_stops_with_any_budget_config(self):
+        for value in (
+            {"monthly_limit_usd": None, "reset_day": None, "spent_usd_as_of": None},
+            {"monthly_limit_usd": 40, "reset_day": 3, "spent_usd_as_of": None},
+            {"monthly_limit_usd": 0.01, "reset_day": 3, "spent_usd_as_of": None},
+            "broken json",
+        ):
+            with self.subTest(value=value):
+                self.set_budget(value)
+                code, out, err = self.run_main(None)
+                self.assertIsNone(code, err)
+                d = json.loads(out)
+                self.assertEqual(len(d["items"]), 20)
+                self.assertIn("cost", d)
+                self.assertIn("[費用]", err)
 
     # --- 偽の外部サービス ---
     def fake_urlopen(self, req, timeout=None):
@@ -1277,6 +1308,10 @@ class StopYoutube(unittest.TestCase):
         if C.is_youtube_host(url):
             self.fail("YouTube / Google に出ていった: " + url)
         if host == "api.x.com":
+            if url == "https://api.x.com/2/usage/credits":  # 費用レポートの残りクレジット（1 回）
+                self.credit_calls.append((url, timeout))
+                return FakeResp(json.dumps({"data": {"total_balance": 50.0, "prepaid_balance": 50.0,
+                                                   "free_balance": 0, "free_grants": []}}))
             if url != "https://api.x.com/2/usage/tweets":
                 self.fail("想定外の X API: " + url)
             self.usage_calls.append((url, timeout))
@@ -1339,10 +1374,13 @@ class StopYoutube(unittest.TestCase):
             with self.subTest(youtube_key=key):
                 self.hosts.clear()
                 self.usage_calls.clear()
+                self.credit_calls.clear()
                 code, out, err = self.run_main(key)
                 self.assertIsNone(code, err)  # エラー終了しない
                 self.assertEqual(self.usage_calls, [("https://api.x.com/2/usage/tweets", 15)])
-                self.assertIn("X 今月 1,234 / 上限 1,000,000", err)
+                self.assertEqual(self.credit_calls, [("https://api.x.com/2/usage/credits", 15)])
+                self.assertIn("X 今月 1,234 / 投稿上限 1,000,000", err)
+                self.assertIn("X 残りクレジット $50.0000", err)
                 self.assertTrue(set(self.hosts) <= self.ALLOWED_HOSTS, set(self.hosts))
                 self.assertIn(C.YOUTUBE_STOPPED_LOG, err)
                 for bad in ("YouTube API", "旧経路", "YouTube search", "YouTube player", "YouTube watch", "YouTube feed",

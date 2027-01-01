@@ -1262,6 +1262,7 @@ class StopYoutube(unittest.TestCase):
     def setUp(self):
         self.hosts = []
         self.usage_calls = []
+        self.credit_calls = []
         self.orig_urlopen = C.urllib.request.urlopen
         C.urllib.request.urlopen = self.fake_urlopen
         self.x_rounds = []
@@ -1277,6 +1278,10 @@ class StopYoutube(unittest.TestCase):
         if C.is_youtube_host(url):
             self.fail("YouTube / Google に出ていった: " + url)
         if host == "api.x.com":
+            if url == "https://api.x.com/2/usage/credits":  # 費用レポートの残りクレジット（1 回）
+                self.credit_calls.append((url, timeout))
+                return FakeResp(json.dumps({"data": {"total_balance": 50.0, "prepaid_balance": 50.0,
+                                                   "free_balance": 0, "free_grants": []}}))
             if url != "https://api.x.com/2/usage/tweets":
                 self.fail("想定外の X API: " + url)
             self.usage_calls.append((url, timeout))
@@ -1339,10 +1344,13 @@ class StopYoutube(unittest.TestCase):
             with self.subTest(youtube_key=key):
                 self.hosts.clear()
                 self.usage_calls.clear()
+                self.credit_calls.clear()
                 code, out, err = self.run_main(key)
                 self.assertIsNone(code, err)  # エラー終了しない
                 self.assertEqual(self.usage_calls, [("https://api.x.com/2/usage/tweets", 15)])
-                self.assertIn("X 今月 1,234 / 上限 1,000,000", err)
+                self.assertEqual(self.credit_calls, [("https://api.x.com/2/usage/credits", 15)])
+                self.assertIn("X 今月 1,234 / 投稿上限 1,000,000", err)
+                self.assertIn("X 残りクレジット $50.0000", err)
                 self.assertTrue(set(self.hosts) <= self.ALLOWED_HOSTS, set(self.hosts))
                 self.assertIn(C.YOUTUBE_STOPPED_LOG, err)
                 for bad in ("YouTube API", "旧経路", "YouTube search", "YouTube player", "YouTube watch", "YouTube feed",

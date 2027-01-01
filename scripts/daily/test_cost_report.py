@@ -395,11 +395,20 @@ class Budget(unittest.TestCase):
             self.day(d.isoformat(), x_usd)
             d += dt.timedelta(days=1)
 
-    def test_committed_config_is_empty(self):
+    def test_committed_config_has_expected_keys_and_valid_values(self):
+        # あとから値を入れる PR でも朝の収集のテストが落ちないよう、空でも入力済みでも正しい形なら通す
         p = os.path.join(os.path.dirname(__file__), "..", "..", "config", "x-budget.json")
         with open(p, encoding="utf8") as f:
-            self.assertEqual(json.load(f), {"monthly_limit_usd": None, "reset_day": None})
-        self.assertEqual(R.load_budget(p), (None, None))
+            d = json.load(f)
+        self.assertEqual(set(d), {"monthly_limit_usd", "reset_day", "spent_usd_as_of"})
+        if d["monthly_limit_usd"] is not None or d["reset_day"] is not None:
+            self.assertNotEqual(R.load_budget(p), (None, None))
+        b = d["spent_usd_as_of"]
+        if b is not None:
+            self.assertIsInstance(b, dict)
+            self.assertEqual(set(b), {"date", "usd"})
+            day = dt.date.fromisoformat(b["date"])
+            self.assertEqual(R.load_baseline(day, day.day, p), (day, float(b["usd"])))
 
     def test_load_budget_valid_and_invalid(self):
         self.assertEqual(R.load_budget(self.config('{"monthly_limit_usd": 40, "reset_day": 3}')), (40.0, 3))
@@ -535,6 +544,134 @@ class Budget(unittest.TestCase):
         self.assertIn(line, summary)
         self.assertEqual(out, "")
         self.assertNotIn("SECRET", err + summary)
+
+
+class Baseline(unittest.TestCase):
+    """任意の spent_usd_as_of（X Developer Console で見た、その日までの支出）。"""
+    setUp = Budget.setUp
+    tearDown = Budget.tearDown
+    config = Budget.config
+    day = Budget.day
+    run_report = Budget.run_report
+    fill = Budget.fill
+
+    TODAY = D(2027, 1, 10)  # 今日の X 推定は $1.05
+
+    def cfg(self, baseline, limit=40, reset=3):
+        return self.config(json.dumps({"monthly_limit_usd": limit, "reset_day": reset,
+                                      "spent_usd_as_of": baseline}))
+
+    def test_baseline_in_cycle_adds_following_days_and_today(self):
+        # 1/3〜1/7 の号は無いが、基準日 1/7 の額にその日までの分が含まれるので要らない
+        self.day("2027-01-07", 99.0)   # 基準日当日は二重に足さない
+        self.day("2027-01-08", 1.0)
+        self.day("2027-01-09", 2.0)
+        cfg = self.cfg({"date": "2027-01-07", "usd": 10})
+        line, err, out = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $14.0500 / 金額上限 $40.0000", line)  # 10 + 1 + 2 + 1.05
+        self.assertNotIn("::warning", err)
+        self.assertEqual(out, "")
+
+    def test_baseline_on_cycle_start_and_zero(self):
+        cfg = self.cfg({"date": "2027-01-03", "usd": 0})
+        self.fill(D(2027, 1, 4), D(2027, 1, 10), 1.0)
+        line, _, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $7.0500 / 金額上限 $40.0000", line)
+        cfg = self.cfg({"date": "2027-01-31", "usd": 2.5}, reset=31)
+        line, _, _ = self.run_report(cfg, D(2027, 1, 31))
+        self.assertIn("X 今月の支出 $2.5000 / 金額上限 $40.0000", line)
+
+    def test_baseline_yesterday_adds_today_only(self):
+        cfg = self.cfg({"date": "2027-01-09", "usd": 10})
+        line, _, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $11.0500 / 金額上限 $40.0000", line)
+
+    def test_baseline_today_uses_baseline_only(self):
+        # 基準の額は基準日当日の分を含むので、今日の分をもう一度足さない
+        cfg = self.cfg({"date": "2027-01-10", "usd": 10})
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $10.0000 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+
+    def test_baseline_with_missing_day_is_unknown_no_warning(self):
+        cfg = self.cfg({"date": "2027-01-07", "usd": 39})
+        self.day("2027-01-09", 2.0)  # 1/8 が無い
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 不明 / 金額上限 $40.0000 | 金額上限到達予測 不明", line)
+        self.assertNotIn("::warning", err)
+        self.day("2027-01-08")  # cost が無い
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 不明 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+        self.day("2027-01-08", raw="broken")
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 不明 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+
+    def fill_cycle(self):
+        self.fill(D(2027, 1, 3), D(2027, 1, 10), 1.0)  # 7 日 + 今日 $1.05 = $8.05
+
+    def assert_ignored(self, baseline):
+        cfg = self.cfg(baseline)
+        self.assertIsNone(R.load_baseline(self.TODAY, 3, cfg))
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $8.0500 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+
+    def test_baseline_from_previous_cycle_is_ignored(self):
+        cfg = self.cfg({"date": "2027-01-02", "usd": 30})
+        # 過去の号が無ければ、前の期間の基準は使わず不明
+        line, err, _ = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 不明 / 金額上限 $40.0000", line)
+        self.assertNotIn("::warning", err)
+        self.fill_cycle()
+        self.assert_ignored({"date": "2027-01-02", "usd": 30})
+        # 月末に丸めたリセット日でも同じ
+        cfg = self.cfg({"date": "2027-02-27", "usd": 30}, reset=31)
+        self.assertIsNone(R.load_baseline(D(2027, 3, 1), 31, cfg))
+        cfg = self.cfg({"date": "2027-02-28", "usd": 30}, reset=31)
+        self.assertEqual(R.load_baseline(D(2027, 3, 1), 31, cfg), (D(2027, 2, 28), 30.0))
+
+    def test_future_or_invalid_baseline_is_ignored(self):
+        self.fill_cycle()
+        bad = [
+            {"date": "2027-01-11", "usd": 30},
+            None, [], "2027-01-07", 10, {},
+            {"date": "2027-01-07"},
+            {"usd": 10},
+            {"date": "2027-01-07", "usd": None},
+            {"date": "2027-01-07", "usd": -1},
+            {"date": "2027-01-07", "usd": "10"},
+            {"date": "2027-01-07", "usd": True},
+            {"date": "2027-01-07", "usd": float("nan")},
+            {"date": "2027-01-07", "usd": float("inf")},
+            {"date": "2027-01-07", "usd": 10 ** 400},
+            {"date": "2027-1-7", "usd": 10},
+            {"date": "20270107", "usd": 10},
+            {"date": "2027-01-07T00:00:00", "usd": 10},
+            {"date": "2027-02-30", "usd": 10},
+            {"date": 20270107, "usd": 10},
+        ]
+        for b in bad:
+            with self.subTest(b=str(b)[:80]):
+                self.assert_ignored(b)
+
+    def test_baseline_warns_without_stopping(self):
+        cfg = self.cfg({"date": "2027-01-09", "usd": 32})
+        line, err, out = self.run_report(cfg, self.TODAY)
+        self.assertIn("X 今月の支出 $33.0500", line)
+        self.assertIn("::warning title=X のお金::", err)
+        self.assertEqual(out, "")
+
+    def test_baseline_does_not_enable_empty_budget(self):
+        for text in (
+            '{"monthly_limit_usd": null, "reset_day": null, "spent_usd_as_of": null}',
+            '{"monthly_limit_usd": null, "reset_day": null, "spent_usd_as_of": {"date": "2027-01-09", "usd": 39}}',
+        ):
+            with self.subTest(text=text):
+                line, err, _ = self.run_report(self.config(text), self.TODAY)
+                self.assertIn("X 今月の支出 不明 / 金額上限 不明", line)
+                self.assertNotIn("::warning", err)
 
 
 class IssueCost(unittest.TestCase):

@@ -1,4 +1,5 @@
 {
   "monthly_limit_usd": null,
-  "reset_day": null
+  "reset_day": null,
+  "spent_usd_as_of": null
 }

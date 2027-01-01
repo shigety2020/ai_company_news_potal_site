@@ -16,6 +16,9 @@
   上限の 80% 以上、または到達予測が残り 7 日以内なら警告する。
   設定が空・無い・不正なら「不明」とだけ出し、警告は出さない。過去の日の記録が足りないときも「不明」。
   推測の数字は入れない。
+- 任意の spent_usd_as_of（{"date": "YYYY-MM-DD", "usd": 数}）は、X Developer Console に出ている
+  その日までの今月の支出（その日の分を含む）。今の期間内なら、その額 + 翌日から今日までの X 推定費用。
+  その日が今日なら、その額だけを使う。前の期間・未来の日付・不正な値なら無視する。
 - 出力は標準エラー（Actions のログ）。GITHUB_STEP_SUMMARY があれば、そこにも追記する。
   標準出力は dry-run の JSON に使うので書かない。
 - API キーやトークンは出力しない。
@@ -24,6 +27,7 @@ import datetime as dt
 import json
 import math
 import os
+import re
 import sys
 import urllib.request
 
@@ -58,6 +62,8 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 # 金額上限の設定（リクがシゲッティに確かめてから別の PR で入れる。空なら不明）
 #   monthly_limit_usd: 月の金額上限（USD、0 より大きい数）
 #   reset_day: 上限がリセットされる日（1〜31。29〜31 でその日が無い月は末日）
+#   spent_usd_as_of: 任意。X Developer Console で見た支出 {"date": "YYYY-MM-DD", "usd": 0 以上}。
+#     date の日の終わりまでの支出（date 当日の分を含む）。その日が終わってから入れる。
 BUDGET_CONFIG = os.path.join(ROOT, "config", "x-budget.json")
 DATA_DIR = os.path.join(ROOT, "data")
 COST_KEY = "cost"  # 号のファイルに書く今日の X 推定費用 {"x_usd": 1.435}
@@ -285,6 +291,34 @@ def cost_record(counters, token):
     return {"x_usd": round(today_x_cost(counters, token), 6)}
 
 
+def load_baseline(today, reset_day, path=None):
+    """config/x-budget.json の spent_usd_as_of から (日付, 支出)。
+    今の期間の始まりから今日までの日付で、値が正しいときだけ返す。
+    無い・null・不正・前の期間・未来の日付なら None（無かったものとして扱う）。"""
+    path = BUDGET_CONFIG if path is None else path
+    try:
+        with open(path, encoding="utf8") as f:
+            d = json.load(f)
+        b = d.get("spent_usd_as_of") if isinstance(d, dict) else None
+        if not isinstance(b, dict):
+            return None
+        date, usd = b.get("date"), b.get("usd")
+        if not isinstance(date, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date):
+            return None
+        day = dt.date.fromisoformat(date)
+        if isinstance(usd, bool) or not isinstance(usd, (int, float)):
+            return None
+        usd = float(usd)
+        if not math.isfinite(usd) or usd < 0:
+            return None
+        start = cycle_start(today, reset_day)
+        if start is None or not (start <= day <= today):
+            return None
+        return day, usd
+    except Exception:
+        return None
+
+
 def _day_x_cost(path):
     """過去の号のファイルから、その日の X 推定費用。記録が無ければ None。"""
     try:
@@ -299,16 +333,22 @@ def _day_x_cost(path):
     return float(v)
 
 
-def cycle_spend(today, reset_day, today_cost, data_dir=None):
+def cycle_spend(today, reset_day, today_cost, data_dir=None, baseline=None):
     """今の期間（リセット日から今日まで）の X 推定費用の合計。
     過去の日は data/YYYY-MM-DD.json の cost.x_usd、今日は today_cost。
-    どれかの日の記録が無い（ファイルが無い・cost が無い）なら None（不明）。"""
+    baseline（日付, 支出）があれば、その支出 + 翌日から今日まで。基準日が今日なら基準の支出だけ。
+    足す範囲のどれかの日の記録が無い（ファイルが無い・cost が無い）なら None（不明）。"""
     data_dir = DATA_DIR if data_dir is None else data_dir
     start = cycle_start(today, reset_day)
     if start is None or today_cost is None:
         return None
     total = float(today_cost)
     day = start
+    if baseline is not None and start <= baseline[0] <= today:
+        if baseline[0] == today:
+            return float(baseline[1])  # 基準の額は基準日当日の分も含む
+        total += float(baseline[1])
+        day = baseline[0] + dt.timedelta(days=1)
     while day < today:
         v = _day_x_cost(os.path.join(data_dir, f"{day.isoformat()}.json"))
         if v is None:
@@ -431,7 +471,8 @@ def report(date, token=None, today=None, counters=None, env=None, fetch=None, fe
     spend, spend_end = None, None
     if spend_limit is not None:
         try:
-            spend = cycle_spend(today, budget_reset, today_x_cost(c, token), data_dir)
+            baseline = load_baseline(today, budget_reset, budget_path)
+            spend = cycle_spend(today, budget_reset, today_x_cost(c, token), data_dir, baseline=baseline)
         except Exception:
             spend = None
         spend_end = predict_cap_date(today, spend, spend_limit, budget_reset)

@@ -1,5 +1,5 @@
 """費用レポートのテスト（通信なし）: python3 -m unittest scripts/daily/test_cost_report.py"""
-import datetime as dt, io, os, sys, tempfile, unittest
+import datetime as dt, io, json, os, sys, tempfile, unittest
 from contextlib import redirect_stderr, redirect_stdout
 sys.path.insert(0, os.path.dirname(__file__))
 import cost_report as R
@@ -27,7 +27,7 @@ class Format(unittest.TestCase):
             " | OpenAI gpt-6-luna prompt 100000/completion 20000 推定 $0.0200 OpenAI合計 $0.0200"
             " | 総合計推定 $1.0700"
             " | X 今月 30,840 / 投稿上限 1,000,000（3.1%） | 投稿上限到達予測 2027-03-01"
-            " | X 残りクレジット 不明 | X 金額上限 不明 | クレジット切れ予測 不明",
+            " | X 残りクレジット 不明 | X 今月の支出 不明 / 金額上限 不明 | クレジット切れ予測 不明",
         )
 
     def test_missing_usage_and_cap_are_unknown(self):
@@ -134,7 +134,7 @@ class Report(unittest.TestCase):
     def run_report(self, fetch, env=None, token="tok", fetch_credits=None):
         err, out = io.StringIO(), io.StringIO()
         # 既定：残り $100（今日の X 推定 $1.05 で約 96 日分）。金額上限は X が返さないので None
-        fc = fetch_credits or (lambda t: (100.0, None, None))
+        fc = fetch_credits or (lambda t: 100.0)
         with redirect_stderr(err), redirect_stdout(out):
             line = R.report("2026-12-30", token, today=D(2026, 12, 30), counters=counters(), env=env or {},
                             fetch=fetch, fetch_credits=fc)
@@ -150,7 +150,7 @@ class Report(unittest.TestCase):
         _, err, _ = self.run_report(lambda t: (1000, 100000, 10))
         # 金額上限は X が返さないので、お金の警告（金額上限を読めなかった）は毎回出る
         self.assertNotIn("::warning title=X の投稿上限", err)
-        self.assertIn("金額上限（spend cap）を読めませんでした", err)
+        self.assertNotIn("::warning", err)  # 設定が空なら警告しない
 
     def test_fetch_failure_is_unknown(self):
         def boom(t):
@@ -213,14 +213,14 @@ class Credits(unittest.TestCase):
 
     def test_parse_credits(self):
         self.assertEqual(R.parse_credits({"data": {"total_balance": 7.05, "prepaid_balance": 7.05,
-                                                   "free_balance": 0, "free_grants": []}}), (7.05, None, None))
-        self.assertEqual(R.parse_credits({"data": {"total_balance": "12.5"}}), (12.5, None, None))
-        self.assertEqual(R.parse_credits({}), (None, None, None))
-        self.assertEqual(R.parse_credits({"data": {}}), (None, None, None))
-        self.assertEqual(R.parse_credits({"data": {"total_balance": "x"}}), (None, None, None))
-        self.assertEqual(R.parse_credits({"data": {"total_balance": True}}), (None, None, None))
-        self.assertEqual(R.parse_credits([]), (None, None, None))
-        self.assertEqual(R.parse_credits({"data": {"total_balance": -1}}), (0.0, None, None))
+                                                   "free_balance": 0, "free_grants": []}}), 7.05)
+        self.assertEqual(R.parse_credits({"data": {"total_balance": "12.5"}}), 12.5)
+        self.assertIsNone(R.parse_credits({}))
+        self.assertIsNone(R.parse_credits({"data": {}}))
+        self.assertIsNone(R.parse_credits({"data": {"total_balance": "x"}}))
+        self.assertIsNone(R.parse_credits({"data": {"total_balance": True}}))
+        self.assertIsNone(R.parse_credits([]))
+        self.assertEqual(R.parse_credits({"data": {"total_balance": -1}}), 0.0)
 
     def test_days_boundary_8_vs_7(self):
         # 残り = 1 日の減り × 日数
@@ -230,28 +230,17 @@ class Credits(unittest.TestCase):
         self.assertEqual((end7 - self.TODAY).days, 7)
         self.assertEqual(R.credit_warning_reasons(self.TODAY, self.BURN * 8, end8), [])
         self.assertTrue(R.credit_warning_reasons(self.TODAY, self.BURN * 7, end7))
-        _, err8, _ = self.run_report(lambda t: (self.BURN * 8, None, None))
-        _, err7, _ = self.run_report(lambda t: (self.BURN * 7, None, None))
+        _, err8, _ = self.run_report(lambda t: self.BURN * 8)
+        _, err7, _ = self.run_report(lambda t: self.BURN * 7)
         self.assertNotIn("クレジットが尽きるまで", err8)
         self.assertIn("クレジットが尽きるまで残り 7 日", err7)
         self.assertIn("::warning title=X のお金::", err7)
 
-    def test_ratio_boundary_79_vs_80_when_limit_returned(self):
-        # 金額上限は今の X の応答には無い。将来返った場合の境目
-        today = D(2026, 12, 20)
-        self.assertEqual(R.money_warning_reasons(today, 100.0, 79.0, None), [])  # リセット日なし -> 予測なし、割合だけ見る
-        self.assertEqual(R.money_warning_reasons(today, 100.0, 80.0, None), ["X の金額上限の 80% を使用"])
-        line, err, _ = self.run_report(lambda t: (100.0, 100.0, 80.0))
-        self.assertIn("X 今月の支出 $80.0000 / 金額上限 $100.0000（80.0%）", line)
-        self.assertIn("金額上限の 80% を使用", err)
-        line, err, _ = self.run_report(lambda t: (100.0, 100.0, 79.0))
-        self.assertNotIn("金額上限の", err)
-
-    def test_limit_not_returned_is_unknown_and_warns(self):
-        line, err, _ = self.run_report(lambda t: (50.0, None, None))
+    def test_empty_config_is_unknown_without_warning(self):
+        line, err, _ = self.run_report(lambda t: 50.0)
         self.assertIn("X 残りクレジット $50.0000", line)
-        self.assertIn("X 金額上限 不明", line)
-        self.assertIn("金額上限（spend cap）を読めませんでした", err)
+        self.assertIn("X 今月の支出 不明 / 金額上限 不明", line)
+        self.assertNotIn("::warning", err)  # 設定が空なら警告しない
         self.assertNotIn("$40", line + err)  # 推測の上限は出さない
 
     def test_missing_balance_is_unknown_and_warns(self):
@@ -311,7 +300,7 @@ class Credits(unittest.TestCase):
             with self.subTest(name=name):
                 line, err, calls = self.real_fetch_case(outcome)
                 self.assertIn("X 残りクレジット 不明", line)
-                self.assertIn("X 金額上限 不明", line)
+                self.assertIn("X 今月の支出 不明 / 金額上限 不明", line)
                 self.assertIn("::warning title=X のお金::", err)
                 self.assertEqual(sum(1 for c in calls if c[0] == R.X_CREDITS_URL), 1)  # 再試行しない
 
@@ -327,7 +316,7 @@ class Credits(unittest.TestCase):
 
     def test_no_token_does_not_call_credits(self):
         calls = []
-        line, err, _ = self.run_report(lambda t: calls.append(t) or (1.0, None, None), token=None)
+        line, err, _ = self.run_report(lambda t: calls.append(t) or 1.0, token=None)
         self.assertEqual(calls, [])
         self.assertNotIn("残りクレジット", line)
         self.assertNotIn("::warning", err)
@@ -342,7 +331,7 @@ class Credits(unittest.TestCase):
                 seen = []
                 def credits(t):
                     seen.append(t)
-                    return (2.0, None, None)
+                    return 2.0
                 line, err, out = self.run_report(credits, env={"GITHUB_STEP_SUMMARY": p},
                                                 token=secrets["X_BEARER_TOKEN"])
                 with open(p, encoding="utf8") as f:
@@ -365,6 +354,206 @@ class Credits(unittest.TestCase):
         line = R.format_line("2026-12-30", c.x_counts(), c.openai, None, None, None)
         self.assertIn("OpenAI合計 $0.0200 | 総合計推定 $1.0700", line)
         self.assertNotIn(" 合計推定", line)
+
+
+class Budget(unittest.TestCase):
+    """金額上限（config/x-budget.json）と、号のファイルに残した日ごとの X 推定費用。"""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.dir = self.tmp.name
+        self.data = os.path.join(self.dir, "data")
+        os.mkdir(self.data)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def config(self, text):
+        p = os.path.join(self.dir, "x-budget.json")
+        with open(p, "w", encoding="utf8") as f:
+            f.write(text)
+        return p
+
+    def day(self, date, x_usd=None, raw=None):
+        d = {"date": date, "featured": None, "items": []}
+        if x_usd is not None:
+            d["cost"] = {"x_usd": x_usd}
+        with open(os.path.join(self.data, f"{date}.json"), "w", encoding="utf8") as f:
+            f.write(raw if raw is not None else json.dumps(d))
+
+    def run_report(self, cfg, today, credits=100.0, token="tok", env=None):
+        err, out = io.StringIO(), io.StringIO()
+        with redirect_stderr(err), redirect_stdout(out):
+            line = R.report(today.isoformat(), token, today=today, counters=counters(), env=env or {},
+                            fetch=lambda t: (1000, 100000, 10), fetch_credits=lambda t: credits,
+                            budget_path=cfg, data_dir=self.data)
+        return line, err.getvalue(), out.getvalue()
+
+    def fill(self, start, end_exclusive, x_usd):
+        d = start
+        while d < end_exclusive:
+            self.day(d.isoformat(), x_usd)
+            d += dt.timedelta(days=1)
+
+    def test_committed_config_is_empty(self):
+        p = os.path.join(os.path.dirname(__file__), "..", "..", "config", "x-budget.json")
+        with open(p, encoding="utf8") as f:
+            self.assertEqual(json.load(f), {"monthly_limit_usd": None, "reset_day": None})
+        self.assertEqual(R.load_budget(p), (None, None))
+
+    def test_load_budget_valid_and_invalid(self):
+        self.assertEqual(R.load_budget(self.config('{"monthly_limit_usd": 40, "reset_day": 3}')), (40.0, 3))
+        self.assertEqual(R.load_budget(self.config('{"monthly_limit_usd": 12.5, "reset_day": 31}')), (12.5, 31))
+        bad = [
+            '{"monthly_limit_usd": null, "reset_day": null}',
+            '{"monthly_limit_usd": 40}',
+            '{"reset_day": 3}',
+            '{"monthly_limit_usd": 40, "reset_day": null}',
+            '{"monthly_limit_usd": "40", "reset_day": 3}',
+            '{"monthly_limit_usd": 0, "reset_day": 3}',
+            '{"monthly_limit_usd": -5, "reset_day": 3}',
+            '{"monthly_limit_usd": true, "reset_day": 3}',
+            '{"monthly_limit_usd": 40, "reset_day": 0}',
+            '{"monthly_limit_usd": 40, "reset_day": 32}',
+            '{"monthly_limit_usd": 40, "reset_day": 3.5}',
+            '{"monthly_limit_usd": 40, "reset_day": "3"}',
+            '[40, 3]',
+            'not json',
+        ]
+        for text in bad:
+            with self.subTest(text=text):
+                self.assertEqual(R.load_budget(self.config(text)), (None, None))
+        self.assertEqual(R.load_budget(os.path.join(self.dir, "missing.json")), (None, None))
+
+    def test_empty_or_invalid_config_unknown_no_warning(self):
+        for text in ('{"monthly_limit_usd": null, "reset_day": null}', '{"monthly_limit_usd": "x", "reset_day": 3}', 'broken'):
+            with self.subTest(text=text):
+                line, err, out = self.run_report(self.config(text), D(2027, 1, 10))
+                self.assertIn("X 今月の支出 不明 / 金額上限 不明", line)
+                self.assertNotIn("::warning", err)
+                self.assertEqual(out, "")
+        line, err, _ = self.run_report(os.path.join(self.dir, "missing.json"), D(2027, 1, 10))
+        self.assertIn("金額上限 不明", line)
+        self.assertNotIn("::warning", err)
+
+    def test_cycle_sum_from_issue_files(self):
+        # リセット日 3。1/3〜1/9 の 7 日分を号のファイルから読み、今日 1/10 の分（$1.05）を足す
+        self.fill(D(2027, 1, 3), D(2027, 1, 10), 1.0)
+        self.day("2027-01-02", 99.0)  # 前の期間は入れない
+        cfg = self.config('{"monthly_limit_usd": 40, "reset_day": 3}')
+        line, err, _ = self.run_report(cfg, D(2027, 1, 10))
+        self.assertIn("X 今月の支出 $8.0500 / 金額上限 $40.0000（20.1%）", line)
+        self.assertNotIn("::warning", err)
+
+    def test_first_day_of_cycle_uses_today_only(self):
+        cfg = self.config('{"monthly_limit_usd": 40, "reset_day": 3}')
+        line, _, _ = self.run_report(cfg, D(2027, 1, 3))
+        self.assertIn("X 今月の支出 $1.0500 / 金額上限 $40.0000", line)
+
+    def test_missing_past_day_is_unknown_no_warning(self):
+        self.fill(D(2027, 1, 3), D(2027, 1, 10), 5.0)
+        os.remove(os.path.join(self.data, "2027-01-06.json"))
+        cfg = self.config('{"monthly_limit_usd": 10, "reset_day": 3}')
+        line, err, _ = self.run_report(cfg, D(2027, 1, 10))
+        self.assertIn("X 今月の支出 不明 / 金額上限 $10.0000 | 金額上限到達予測 不明", line)
+        self.assertNotIn("::warning", err)
+
+    def test_past_day_without_cost_is_unknown(self):
+        self.fill(D(2027, 1, 3), D(2027, 1, 10), 1.0)
+        self.day("2027-01-05")  # この機能より前の号（cost なし）
+        cfg = self.config('{"monthly_limit_usd": 40, "reset_day": 3}')
+        line, err, _ = self.run_report(cfg, D(2027, 1, 10))
+        self.assertIn("X 今月の支出 不明", line)
+        self.assertNotIn("::warning", err)
+        self.day("2027-01-05", raw="not json")
+        line, _, _ = self.run_report(cfg, D(2027, 1, 10))
+        self.assertIn("X 今月の支出 不明", line)
+
+    def test_ratio_boundary_79_vs_80(self):
+        # リセット日 1、今日 1/20。予測が 7 日以内にならないよう、上限を大きくして割合だけ見る
+        cfg = self.config('{"monthly_limit_usd": 100, "reset_day": 1}')
+        self.fill(D(2027, 1, 1), D(2027, 1, 20), 1.0)  # 19 日 × 1.0
+        # 79%: 今日を含めて 79.0 になるよう 1/19 を調整
+        self.day("2027-01-19", 79.0 - 18.0 - 1.05)
+        line, err, _ = self.run_report(cfg, D(2027, 1, 20))
+        self.assertIn("（79.0%）", line)
+        self.assertNotIn("金額上限の", err)
+        self.day("2027-01-19", 80.0 - 18.0 - 1.05)
+        line, err, _ = self.run_report(cfg, D(2027, 1, 20))
+        self.assertIn("（80.0%）", line)
+        self.assertIn("X の金額上限の 80% を使用", err)
+        self.assertIn("::warning title=X のお金::", err)
+
+    def test_days_boundary_8_vs_7(self):
+        # リセット日 1、今日 1/10（経過 10 日）。1 日あたり 1.0 なら、残り 8 日は上限 = 支出 + 8
+        cfg_dir = self.data
+        self.fill(D(2027, 1, 1), D(2027, 1, 10), 1.0)  # 9 日 × 1.0、今日 1.05 → 10.05
+        for left, expect in ((8, False), (7, True)):
+            with self.subTest(left=left):
+                cfg = self.config(json.dumps({"monthly_limit_usd": 10.05 + left, "reset_day": 1}))
+                line, err, _ = self.run_report(cfg, D(2027, 1, 10))
+                predicted = D(2027, 1, 10) + dt.timedelta(days=left)
+                self.assertIn(f"金額上限到達予測 {predicted.isoformat()}", line)
+                if expect:
+                    self.assertIn(f"金額上限到達まで残り {left} 日", err)
+                else:
+                    self.assertNotIn("金額上限到達まで", err)
+                    self.assertNotIn("::warning", err)
+
+    def test_reset_day_clamped_to_month_end(self):
+        # リセット日 31。2027-02 は 28 日まで。2/28 は期間の初日なので過去の日は要らない
+        cfg = self.config('{"monthly_limit_usd": 40, "reset_day": 31}')
+        line, _, _ = self.run_report(cfg, D(2027, 2, 28))
+        self.assertIn("X 今月の支出 $1.0500 / 金額上限 $40.0000", line)
+        # 2/27 は前の期間（1/31 から）。1/31〜2/26 が必要
+        line, _, _ = self.run_report(cfg, D(2027, 2, 27))
+        self.assertIn("X 今月の支出 不明", line)
+        self.fill(D(2027, 1, 31), D(2027, 2, 27), 1.0)
+        line, _, _ = self.run_report(cfg, D(2027, 2, 27))
+        self.assertIn(f"X 今月の支出 ${27 * 1.0 + 1.05:.4f}", line)
+        self.assertEqual(R.cycle_start(D(2027, 3, 1), 31), D(2027, 2, 28))
+
+    def test_no_token_counts_today_as_zero(self):
+        self.fill(D(2027, 1, 3), D(2027, 1, 10), 1.0)
+        cfg = self.config('{"monthly_limit_usd": 40, "reset_day": 3}')
+        line, _, _ = self.run_report(cfg, D(2027, 1, 10), token=None)
+        self.assertNotIn("金額上限", line)  # X を使わない収集では、お金の欄は出さない（今までどおり）
+
+    def test_cost_record(self):
+        self.assertEqual(R.cost_record(counters(), "tok"), {"x_usd": 1.05})
+        self.assertEqual(R.cost_record(counters(), None), {"x_usd": 0.0})
+
+    def test_warning_does_not_stop_and_no_secrets(self):
+        self.fill(D(2027, 1, 3), D(2027, 1, 10), 10.0)
+        cfg = self.config('{"monthly_limit_usd": 40, "reset_day": 3}')
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "s.md")
+            line, err, out = self.run_report(cfg, D(2027, 1, 10), token="AAAA-fake-SECRET", env={"GITHUB_STEP_SUMMARY": p})
+            with open(p, encoding="utf8") as f:
+                summary = f.read()
+        self.assertIn("::warning title=X のお金::", err)
+        self.assertIn(line, summary)
+        self.assertEqual(out, "")
+        self.assertNotIn("SECRET", err + summary)
+
+
+class IssueCost(unittest.TestCase):
+    def base(self):
+        return {"date": "2027-01-02", "featured": None, "items": []}
+
+    def test_validate_accepts_optional_cost(self):
+        import collect as C
+        d = self.base()
+        self.assertFalse([e for e in C.validate(d, set()) if "cost" in e or "top keys" in e])
+        d["cost"] = {"x_usd": 1.435}
+        self.assertFalse([e for e in C.validate(d, set()) if "cost" in e or "top keys" in e])
+        for bad in ({"x_usd": -1}, {"x_usd": "1"}, {"x_usd": True}, {"x_usd": 1, "y": 2}, 1.0, None, {}):
+            with self.subTest(bad=bad):
+                d["cost"] = bad
+                self.assertTrue([e for e in C.validate(d, set()) if e.startswith("bad cost")])
+        d = self.base()
+        d["other"] = 1
+        self.assertTrue([e for e in C.validate(d, set()) if e.startswith("top keys")])
 
 
 if __name__ == "__main__":

@@ -7,11 +7,15 @@
 - 今のペースで上限に届く日を予測し、残り 7 日以内、または上限の 80% 以上を使っていれば警告を出す。
   収集は止めない（この処理の失敗で収集が止まらないよう、呼び出し側でも例外を握りつぶす）。
 - X の GET /2/usage/credits を 1 回だけ呼び、残りのクレジット（total_balance、USD）を取る。
-  X はこの API で月の金額上限（spend cap）も今月の支出も返さないので、金額上限は「不明」と出し、
-  「金額上限を読めなかった」警告を出す（推測の数字は入れない）。
   残りのクレジット ÷ 1 日あたりの減り（今日の X 推定費用）で、クレジットが尽きる日を予測する。
-  残り 7 日以内なら警告する。金額上限を X が返すようになった場合に備え、上限と今月の支出が
-  応答にあれば、上限の 80% 以上・到達予測 7 日以内でも警告する。
+  残り 7 日以内なら警告する。
+- 金額上限（spend cap）は X の API が返さないので、config/x-budget.json の monthly_limit_usd と
+  reset_day を使う（Actions の変数は使わない）。今の期間（reset_day から今日まで）の各日の
+  X 推定費用を足して「今月の支出」にする。過去の日の分は、その日の号 data/YYYY-MM-DD.json に
+  書いた cost.x_usd から読む（毎朝の workflow が commit するのはその日の号だけなので）。
+  上限の 80% 以上、または到達予測が残り 7 日以内なら警告する。
+  設定が空・無い・不正なら「不明」とだけ出し、警告は出さない。過去の日の記録が足りないときも「不明」。
+  推測の数字は入れない。
 - 出力は標準エラー（Actions のログ）。GITHUB_STEP_SUMMARY があれば、そこにも追記する。
   標準出力は dry-run の JSON に使うので書かない。
 - API キーやトークンは出力しない。
@@ -49,9 +53,14 @@ X_USAGE_URL = "https://api.x.com/2/usage/tweets"
 #   応答 data: total_balance（使える残り USD、0 で下限）、prepaid_balance、free_balance、free_grants。
 #   金額上限（spend cap）と今月の支出のフィールドは無い。Bearer Token で呼べる。
 X_CREDITS_URL = "https://api.x.com/2/usage/credits"
-# 金額上限・今月の支出は、今の X の応答には無い。将来 X が返した場合だけ使う（無ければ不明）。
-SPEND_LIMIT_KEYS = ("spend_cap", "spend_limit", "spending_limit")
-SPEND_USED_KEYS = ("spend", "spend_usage", "cycle_spend", "current_spend")
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+# 金額上限の設定（リクがシゲッティに確かめてから別の PR で入れる。空なら不明）
+#   monthly_limit_usd: 月の金額上限（USD、0 より大きい数）
+#   reset_day: 上限がリセットされる日（1〜31。29〜31 でその日が無い月は末日）
+BUDGET_CONFIG = os.path.join(ROOT, "config", "x-budget.json")
+DATA_DIR = os.path.join(ROOT, "data")
+COST_KEY = "cost"  # 号のファイルに書く今日の X 推定費用 {"x_usd": 1.435}
 
 
 # ---------------- 数える（collect.py から呼ぶ） ----------------
@@ -214,17 +223,14 @@ def warning_reasons(today, usage, cap, predicted):
 
 
 def parse_credits(d):
-    """GET /2/usage/credits の応答から (残りのクレジット, 金額上限, 今月の支出)。取れないものは None。
-    金額上限と今月の支出は、今の X の応答には無いので普通は None（不明）。"""
+    """GET /2/usage/credits の応答から残りのクレジット（USD）。取れなければ None。"""
     data = d.get("data") if isinstance(d, dict) else None
     if not isinstance(data, dict):
-        return None, None, None
+        return None
     balance = _num(data.get("total_balance"))
     if balance is not None and balance < 0:
         balance = 0.0
-    limit = next((x for x in (_num(data.get(k)) for k in SPEND_LIMIT_KEYS) if x is not None and x > 0), None)
-    spent = next((x for x in (_num(data.get(k)) for k in SPEND_USED_KEYS) if x is not None and x >= 0), None)
-    return balance, limit, spent
+    return balance
 
 
 def predict_credit_end(today, balance, daily_burn):
@@ -251,13 +257,71 @@ def credit_warning_reasons(today, balance, predicted):
     return []
 
 
+def load_budget(path=None):
+    """config/x-budget.json から (金額上限, リセット日)。空・無い・不正なら (None, None)。"""
+    path = BUDGET_CONFIG if path is None else path
+    try:
+        with open(path, encoding="utf8") as f:
+            d = json.load(f)
+    except Exception:
+        return None, None
+    if not isinstance(d, dict):
+        return None, None
+    limit, reset = d.get("monthly_limit_usd"), d.get("reset_day")
+    if isinstance(limit, bool) or not isinstance(limit, (int, float)) or not math.isfinite(limit) or limit <= 0:
+        return None, None
+    if isinstance(reset, bool) or not isinstance(reset, int) or not (1 <= reset <= 31):
+        return None, None
+    return float(limit), reset
+
+
+def today_x_cost(counters, token):
+    """今日の X 推定費用。X を使わない収集は 0。"""
+    return x_cost(counters.x_counts()) if token else 0.0
+
+
+def cost_record(counters, token):
+    """号のファイルに書く今日の X 推定費用。"""
+    return {"x_usd": round(today_x_cost(counters, token), 6)}
+
+
+def _day_x_cost(path):
+    """過去の号のファイルから、その日の X 推定費用。記録が無ければ None。"""
+    try:
+        with open(path, encoding="utf8") as f:
+            d = json.load(f)
+    except Exception:
+        return None
+    c = d.get(COST_KEY) if isinstance(d, dict) else None
+    v = c.get("x_usd") if isinstance(c, dict) else None
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v < 0:
+        return None
+    return float(v)
+
+
+def cycle_spend(today, reset_day, today_cost, data_dir=None):
+    """今の期間（リセット日から今日まで）の X 推定費用の合計。
+    過去の日は data/YYYY-MM-DD.json の cost.x_usd、今日は today_cost。
+    どれかの日の記録が無い（ファイルが無い・cost が無い）なら None（不明）。"""
+    data_dir = DATA_DIR if data_dir is None else data_dir
+    start = cycle_start(today, reset_day)
+    if start is None or today_cost is None:
+        return None
+    total = float(today_cost)
+    day = start
+    while day < today:
+        v = _day_x_cost(os.path.join(data_dir, f"{day.isoformat()}.json"))
+        if v is None:
+            return None
+        total += v
+        day += dt.timedelta(days=1)
+    return total
+
+
 def money_warning_reasons(today, limit, spent, reset_day):
-    """金額上限を X が返した場合だけ：上限の 80% 以上、または到達予測が残り 7 日以内。
-    金額上限を読めなければ、そのことを警告する（収集は止めない）。"""
-    if limit is None:
-        return ["X の金額上限（spend cap）を読めませんでした（X の API は金額上限を返さないため不明）"]
-    if spent is None:
-        return ["X の今月の支出を読めませんでした（不明）"]
+    """金額上限の 80% 以上、または到達予測が残り 7 日以内。上限か支出が不明なら警告しない。"""
+    if limit is None or spent is None:
+        return []
     predicted = predict_cap_date(today, spent, limit, reset_day)
     return ["X の金額" + r for r in warning_reasons(today, spent, limit, predicted)]
 
@@ -278,7 +342,7 @@ def openai_total(openai):
 
 
 def format_line(date, x_counts, openai, usage, cap, predicted, x_used=True,
-               balance=None, credit_end=None, spend_limit=None, spend=None):
+               balance=None, credit_end=None, spend_limit=None, spend=None, spend_end=None):
     """1 行の費用レポート。"""
     if x_used:
         xc = x_cost(x_counts)
@@ -309,11 +373,11 @@ def format_line(date, x_counts, openai, usage, cap, predicted, x_used=True,
     if x_used:
         b = f"X 残りクレジット {_usd(balance) if balance is not None else UNKNOWN}"
         if spend_limit is not None:
-            sp = _usd(spend) if spend is not None else UNKNOWN
-            lim = f"X 今月の支出 {sp} / 金額上限 {_usd(spend_limit)}（{spend / spend_limit * 100:.1f}%）" if spend is not None \
-                else f"X 今月の支出 不明 / 金額上限 {_usd(spend_limit)}"
+            lim = (f"X 今月の支出 {_usd(spend)} / 金額上限 {_usd(spend_limit)}（{spend / spend_limit * 100:.1f}%）"
+                   if spend is not None else f"X 今月の支出 {UNKNOWN} / 金額上限 {_usd(spend_limit)}")
+            lim += f" | 金額上限到達予測 {spend_end.isoformat() if spend_end else UNKNOWN}"
         else:
-            lim = f"X 金額上限 {UNKNOWN}"
+            lim = f"X 今月の支出 {UNKNOWN} / 金額上限 {UNKNOWN}"
         e = f"クレジット切れ予測 {credit_end.isoformat() if credit_end else UNKNOWN}"
         cols += [b, lim, e]
     return f"[費用] {date}: " + " | ".join(cols)
@@ -334,46 +398,56 @@ def fetch_x_usage(token, timeout=15):
 
 
 def fetch_x_credits(token, timeout=15):
-    """GET /2/usage/credits を 1 回だけ呼ぶ（再試行しない）。失敗したら (None, None, None)。"""
+    """GET /2/usage/credits を 1 回だけ呼ぶ（再試行しない）。失敗したら None。"""
     if not token:
-        return None, None, None
+        return None
     try:
         req = urllib.request.Request(X_CREDITS_URL, headers={"Authorization": f"Bearer {token}"})
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return parse_credits(json.loads(r.read().decode("utf8", "ignore")))
     except Exception as e:
         print(f"[費用] X の残りクレジットを取れませんでした: {type(e).__name__}", file=sys.stderr)
-        return None, None, None
+        return None
 
 
-def report(date, token=None, today=None, counters=None, env=None, fetch=None, fetch_credits=None):
+def report(date, token=None, today=None, counters=None, env=None, fetch=None, fetch_credits=None,
+           budget_path=None, data_dir=None):
     """1 行を出して、必要なら警告を出す。戻り値は出した行。例外は呼び出し側で握りつぶす。"""
     env = os.environ if env is None else env
     c = COUNTERS if counters is None else counters
     today = today or dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
     usage, cap, reset = None, None, None
-    balance, spend_limit, spend = None, None, None
+    balance = None
     if token:
         try:
             usage, cap, reset = (fetch or fetch_x_usage)(token)
         except Exception:
             usage, cap, reset = None, None, None
         try:
-            balance, spend_limit, spend = (fetch_credits or fetch_x_credits)(token)
+            balance = (fetch_credits or fetch_x_credits)(token)
         except Exception:
-            balance, spend_limit, spend = None, None, None
+            balance = None
+    spend_limit, budget_reset = load_budget(budget_path)
+    spend, spend_end = None, None
+    if spend_limit is not None:
+        try:
+            spend = cycle_spend(today, budget_reset, today_x_cost(c, token), data_dir)
+        except Exception:
+            spend = None
+        spend_end = predict_cap_date(today, spend, spend_limit, budget_reset)
     predicted = predict_cap_date(today, usage, cap, reset)
     burn = x_cost(c.x_counts()) if token else 0.0
     credit_end = predict_credit_end(today, balance, burn)
     line = format_line(date, c.x_counts(), c.openai, usage, cap, predicted, x_used=bool(token),
-                       balance=balance, credit_end=credit_end, spend_limit=spend_limit, spend=spend)
+                       balance=balance, credit_end=credit_end, spend_limit=spend_limit, spend=spend,
+                       spend_end=spend_end)
     post_reasons = warning_reasons(today, usage, cap, predicted)
     money_reasons = []
     if token:
         if balance is None:
             money_reasons.append("X の残りクレジットを読めませんでした（不明）")
         money_reasons += credit_warning_reasons(today, balance, credit_end)
-        money_reasons += money_warning_reasons(today, spend_limit, spend, reset)
+        money_reasons += money_warning_reasons(today, spend_limit, spend, budget_reset)
     warns = []
     if post_reasons:
         warns.append(("X の投稿上限", post_reasons))
